@@ -1,0 +1,98 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:kv-cache-compression-and-long-context-memory",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why do long conversations run out of GPU memory before compute maxes out?",
+  "question_and_purpose": "Why does storing past key and value vectors exhaust GPU memory at 128K to 1M tokens, and how do GQA and Multi-Head Latent Attention restore concurrent batch capacity?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "cache",
+    "head",
+    "compress",
+    "batch",
+    "overflow"
+  ],
+  "layer_1_plain_answer": "To avoid recomputing past words on every step, models save key and value tables in GPU memory. As prompts grow to hundreds of thousands of tokens, uncompressed tables grow larger than the chip itself. Sharing heads or compressing keys and values into a small latent vector shrinks memory over twenty times. That frees room to serve many users at once.",
+  "why_ladder": {
+    "what_changed": "Replacing uncompressed Multi-Head Attention (MHA) caches with Grouped-Query Attention (GQA) and low-rank Multi-Head Latent Attention (MLA) projections.",
+    "why_it_helps": "Compressing per-token KV storage by 8x to 28x keeps long-context sequences inside fast High-Bandwidth Memory (HBM), preventing out-of-memory failures and unlocking higher batch sizes.",
+    "why_that_matters": "Without KV compression, serving 128K to 1M token contexts forces batch size to zero or stalls on slow host-RAM offloading over PCIe.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Storing compact blueprints instead of full-scale wooden mockups lets one warehouse hold twenty-eight times as many active projects.",
+    "disproof_test": "Compute per-sequence KV bytes at 128K and 1M tokens on an 80 GB GPU with 48 GB free for KV across MHA, GQA, and MLA; if MHA fits equal concurrent sequences without OOM, compression is unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A shipping yard switches from storing empty open boxes to flat-packed boxes so five times as many orders fit on the loading dock.",
+    "what_analogy_does_not_preserve": "Low-rank latent compression introduces projection compute overhead and requires absorbing projection matrices carefully during inference."
+  },
+  "concepts": [
+    {
+      "word": "cache",
+      "meaning": "Saved key and value numbers from earlier tokens in the conversation."
+    },
+    {
+      "word": "head",
+      "meaning": "One parallel attention track that attends to a slice of token features."
+    },
+    {
+      "word": "compress",
+      "meaning": "Projecting large key-value vectors into a smaller shared representation."
+    },
+    {
+      "word": "batch",
+      "meaning": "Number of user conversations served simultaneously on one GPU."
+    },
+    {
+      "word": "overflow",
+      "meaning": "Exceeding fast GPU memory and crashing or stalling on host RAM."
+    }
+  ],
+  "relationships": [
+    "KV-cache bytes scale linearly with layers, sequence length, KV heads, and batch size.",
+    "Shrinking bytes per token directly multiplies maximum concurrent sequences in fixed HBM.",
+    "Offloading large static n-gram tables hurts far less than offloading active weights or hot KV pages."
+  ],
+  "mechanism": [
+    "Measure free GPU HBM remaining after loading model weights.",
+    "Replace full per-head KV storage with grouped heads (GQA) or a shared low-rank latent vector (MLA).",
+    "Reconstruct per-head keys and values on the fly inside fast on-chip SRAM during attention.",
+    "Pack multiple compressed sequences into free HBM to maximize throughput."
+  ],
+  "boundary": "Extreme latent compression or aggressive KV quantization can degrade exact needle retrieval if the rank drops below the task's information density.",
+  "precise_terms": [
+    {
+      "term": "Grouped-Query Attention (GQA)",
+      "plain_anchor": "sharing one key-value head across a group of query heads to cut KV memory"
+    },
+    {
+      "term": "Multi-Head Latent Attention (MLA)",
+      "plain_anchor": "compressing keys and values into a small low-rank latent vector before storing in KV cache"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/kv-cache-compression-and-long-context-memory.md",
+    "source_sha256": "bf1541b9446463dcc4b58db9f75914d9568adfe65011025dfcc8fb616a98f598",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/kv-cache-compression-and-long-context-memory-2026.md: GQA arXiv:2305.13245; DeepSeek MLA arXiv:2405.04434; Raschka Dec 20 offloading notes.",
+      "labs/lab05_kv_cache_compression.py: At 128K on 48 GB free HBM, MHA needs 256.0 GB (0 batch), GQA needs 32.0 GB (1 batch), MLA needs 9.0 GB (5 batch, 28.44x compression)."
+    ],
+    "what_proof_does_not_establish": "Does not prove that MLA eliminates prefill compute bottlenecks at 1M tokens."
+  },
+  "challenge": "An architect sizes a long-context cluster using only weight memory. Adding 128K-token MHA KV cache math proves the server will run out of memory on sequence one.",
+  "transfer": {
+    "scenario": "A database server keeps full uncompressed video frames in RAM for every open session and crashes at 3 users despite 90% idle CPU.",
+    "question": "Why is CPU idle while sessions crash, and what architectural change fixes concurrency?"
+  },
+  "rubric": {
+    "strong": "Diagnoses memory-capacity saturation from per-session state and prescribes compact latent or shared representations to multiply concurrent sessions.",
+    "partial": "Notes RAM ran out without connecting session state size to batch concurrency.",
+    "misconception": "Recommends buying a faster CPU clock to fix a memory-capacity overflow."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

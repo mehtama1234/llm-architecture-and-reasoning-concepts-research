@@ -1,0 +1,98 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:rlvr-verifiable-rewards-and-test-time-compute",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why do reasoning models sometimes burn 256,000 tokens and still fail a simple puzzle?",
+  "question_and_purpose": "How do verifiable reward loops teach reasoning, and why must test-time compute budgets include stuck-detection and deterministic solver handoff?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "check",
+    "loop",
+    "stuck",
+    "cutoff",
+    "tool"
+  ],
+  "layer_1_plain_answer": "Verifiable reward training grades candidate solutions with exact code tests or math checkers instead of human guesses. Giving a model extra thinking tokens helps when each step narrows the search. When a model enters a repetitive dead end, extra tokens burn hours without solving the puzzle. Stopping stuck chains early and calling a deterministic solver saves compute and raises accuracy.",
+  "why_ladder": {
+    "what_changed": "Combining verifiable-reward training (GRPO/RLVR) with bounded test-time budgets, stuck detectors, and deterministic solver delegation.",
+    "why_it_helps": "Exact verifier signals eliminate subjective reward hacking during training, while runtime stuck cutoffs halt non-productive token loops and route hard constraint search to fast exact tools.",
+    "why_that_matters": "Unbounded reasoning chains waste massive GPU budgets on tasks that classical constraint solvers finish in milliseconds.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A mechanic spends two minutes checking a stuck bolt by hand, then stops and grabs a torque wrench instead of pulling for five hours.",
+    "disproof_test": "Compare unbounded 256K-token reasoning rollouts against a 12K-token stuck detector with deterministic solver handoff on 100 constraint puzzles; if unbounded chains match both solve rate and compute cost, stuck cutoffs are unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A navigation app switches to an offline shortest-path graph search when trial-and-error detours keep circling the same block.",
+    "what_analogy_does_not_preserve": "In open-ended reasoning without a deterministic solver, stuck cutoffs must escalate to human review or alternative retrieval rather than a constraint engine."
+  },
+  "concepts": [
+    {
+      "word": "check",
+      "meaning": "An exact automated test returning pass or fail."
+    },
+    {
+      "word": "loop",
+      "meaning": "Repeating similar reasoning steps without reducing remaining error."
+    },
+    {
+      "word": "stuck",
+      "meaning": "A state where extra generated tokens produce zero measurable progress."
+    },
+    {
+      "word": "cutoff",
+      "meaning": "A hard token or progress limit that stops runaway generation."
+    },
+    {
+      "word": "tool",
+      "meaning": "A deterministic solver or program invoked when exact search is needed."
+    }
+  ],
+  "relationships": [
+    "Deterministic checks supply noise-free training rewards for reasoning rollouts.",
+    "Test-time compute improves accuracy only while intermediate steps reduce uncertainty.",
+    "Stuck cutoffs paired with solver handoff multiply accuracy per compute dollar."
+  ],
+  "mechanism": [
+    "Generate multiple candidate reasoning traces per training prompt.",
+    "Score each trace with an isolated compiler, unit test, or exact math verifier.",
+    "Update weights toward passing traces using group-relative advantage (GRPO).",
+    "At inference time, monitor progress and trigger deterministic tool handoff at the stuck cutoff."
+  ],
+  "boundary": "RLVR requires tasks with verifiable outcomes; applying it where no exact checker exists reintroduces proxy reward hacking.",
+  "precise_terms": [
+    {
+      "term": "Group Relative Policy Optimization (GRPO)",
+      "plain_anchor": "updating model weights by comparing verified scores across a group of candidate rollouts without a separate critic network"
+    },
+    {
+      "term": "Test-Time Compute Scaling",
+      "plain_anchor": "spending extra decode or search steps during inference to raise solve probability"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/rlvr-verifiable-rewards-and-test-time-compute.md",
+    "source_sha256": "78a21886efdbacfde12bad9fedf42b1dcc3f16a47ef8c86d7b04f9ba865a202d",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/rlvr-verifiable-rewards-and-test-time-compute-2026.md: Raschka Oct 25 Qwen3 series; rlvrbook.com; GRPO arXiv:2402.03300; Nov 25 Sudoku 256K-token failure (6/10 failed).",
+      "labs/lab06_rlvr_and_test_time_budget.py: Unbounded solved 39/100 at 158,134.9 mean tokens; 12K stuck cutoff + solver handoff solved 100/100 at 9,416.9 mean tokens (16.79x less token compute)."
+    ],
+    "what_proof_does_not_establish": "Does not prove that every reasoning problem has a compact deterministic solver available for handoff."
+  },
+  "challenge": "A team raises the max reasoning token cap from 16K to 256K to fix hard failures. Measuring marginal solve rate per 10K tokens exposes where runaway loops burn budget with zero gain.",
+  "transfer": {
+    "scenario": "An automated tax assistant spends 40,000 tokens trying to balance a multi-state ledger by hand and times out.",
+    "question": "Why did raising the token limit fail, and what hybrid architecture solves it?"
+  },
+  "rubric": {
+    "strong": "Identifies non-productive token looping and prescribes a low stuck cutoff that delegates arithmetic balancing to a deterministic accounting solver.",
+    "partial": "Suggests shortening the prompt without naming deterministic tool delegation.",
+    "misconception": "Assumes doubling the token limit again will guarantee exact arithmetic convergence."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

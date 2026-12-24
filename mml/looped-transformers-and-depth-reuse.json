@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:looped-transformers-and-depth-reuse",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why does running the same middle layers twice sometimes save work and sometimes waste it?",
+  "question_and_purpose": "When does reusing middle network layers multiple times per token lower total work per correct answer instead of merely inflating per-token compute?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "layer",
+    "pass",
+    "weight",
+    "token",
+    "budget"
+  ],
+  "layer_1_plain_answer": "Running the same middle layers twice adds extra thinking steps without storing extra weights. Each token now requires more layer work before leaving the model. This saves total compute only when extra depth cuts output length or raises accuracy enough to offset the deeper pass. Otherwise, total work per solved problem goes up.",
+  "why_ladder": {
+    "what_changed": "Replacing strictly linear decoder stacks with looped transformers (such as GLM-5.4 running 28 middle layers twice for 106 passes from 78 weight layers) that reuse stored weights across passes.",
+    "why_it_helps": "Weight reuse holds memory footprint fixed while applying additional sequential transformations per token, allowing harder reasoning steps to settle in fewer output tokens.",
+    "why_that_matters": "Because every token now carries deeper compute cost, measuring only output token count hides real serving work; teams must budget looped models by total layer passes per correct answer.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A machinist runs a metal part through the same milling station twice to hit a tighter cut instead of buying a second machine, saving floor space while spending extra time per piece.",
+    "disproof_test": "Compare a looped and unlooped model of equal parameter count on total layer applications per correct answer across five benchmarks; if the looped model spends more layer passes per solved problem on every task, fixed looping fails."
+  },
+  "familiar_situation": {
+    "example": "A bakery runs dough through one roller twice to make thinner pastry instead of installing a second roller.",
+    "what_analogy_does_not_preserve": "Physical rolling has fixed mechanical friction, whereas looped neural passes also expand KV-cache and activation memory pressure during inference."
+  },
+  "concepts": [
+    {
+      "word": "layer",
+      "meaning": "One computational block that transforms token numbers in sequence."
+    },
+    {
+      "word": "pass",
+      "meaning": "One trip of a token vector through a group of layers."
+    },
+    {
+      "word": "weight",
+      "meaning": "Stored numerical parameters kept in GPU memory."
+    },
+    {
+      "word": "token",
+      "meaning": "A short word piece processed or emitted by the model."
+    },
+    {
+      "word": "budget",
+      "meaning": "Total layer passes spent to reach one correct answer."
+    }
+  ],
+  "relationships": [
+    "Reusing middle layers keeps stored weight memory fixed while multiplying per-token compute depth.",
+    "Net compute savings occur only when accuracy gains or shorter answers outweigh per-token depth cost.",
+    "Comparing raw token counts across looped and unlooped models misstates true serving cost."
+  ],
+  "mechanism": [
+    "Store a compact set of decoder layer weights in GPU memory.",
+    "Route intermediate token activations back through the designated middle layers for a second or third pass.",
+    "Project the refined final-pass activations to predict the next output token.",
+    "Evaluate total serving cost as tokens per answer multiplied by layer passes per token divided by accuracy."
+  ],
+  "boundary": "Fixed-count looping wastes compute on easy tokens that do not need extra passes and cannot stop runaway reasoning loops on its own.",
+  "precise_terms": [
+    {
+      "term": "Looped Transformer",
+      "plain_anchor": "model that runs selected decoder layers more than once per token using the same stored weights"
+    },
+    {
+      "term": "Layer Applications Per Token",
+      "plain_anchor": "total count of layer passes executed before emitting one output token"
+    },
+    {
+      "term": "Work Per Correct Answer",
+      "plain_anchor": "total layer passes spent across an answer divided by the fraction of solved tasks"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/looped-transformers-and-depth-reuse.md",
+    "source_sha256": "ff0ba14c6771f3db9a2ddb237ab6f835e87a7a3ec77e379106010cb4df7717b4",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/looped-transformers-and-depth-reuse-2026.md: GLM-5.4 (78 layers, 106 passes, +36% work/token), Inkling 2 Mini (middle 12 layers x3), Z.ai 30B ablation (AIME25 -16% work vs MMLU-Pro +10% work).",
+      "labs/lab01_looped_transformers.py: 26.42% weight memory saved vs 106 unique layers; +10.43% work/correct on MMLU-Pro pattern."
+    ],
+    "what_proof_does_not_establish": "Does not prove that adaptive per-token halting eliminates overhead on all hardware accelerators."
+  },
+  "challenge": "A team claims a looped model is cheaper because it emits 15% fewer tokens. Multiplying emitted tokens by 1.36x layer passes per token reveals whether total compute actually rose or fell.",
+  "transfer": {
+    "scenario": "A warehouse adds a second inspection pass on every outbound box using the same scanner so fewer wrong boxes ship.",
+    "question": "When does the double scan lower total labor cost per accurate shipment, and when does it raise cost?"
+  },
+  "rubric": {
+    "strong": "Computes total scan passes per accurate shipment and shows double scanning pays off only when error reduction outweighs the extra scan per box.",
+    "partial": "Notes that double scanning slows each box without comparing accuracy gains against extra passes.",
+    "misconception": "Assumes reusing the same scanner means the second pass costs zero operational time."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

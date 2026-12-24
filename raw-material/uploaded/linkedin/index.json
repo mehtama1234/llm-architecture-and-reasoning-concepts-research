@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-24T00:35:32Z",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "post_count": 58,
+  "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2024-02-11-sebastian-raschka-phd-598743797760.md",
+      "filename": "2024-02-11-sebastian-raschka-phd-598743797760.md",
+      "bytes": 3070,
+      "sha256": "2db553e1355811bad54e01329cd860f974df5e57a962e362731bed34b90de710"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2024-08-10-sebastian-raschka-phd-515615952897.md",
+      "filename": "2024-08-10-sebastian-raschka-phd-515615952897.md",
+      "bytes": 3213,
+      "sha256": "82ecffc086bf9cdcd97289deb3ad51ff216b03d0a4033e81d96871cf704db6df"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-03-17-sebastian-raschka-phd-801104519168.md",
+      "filename": "2025-03-17-sebastian-raschka-phd-801104519168.md",
+      "bytes": 1836,
+      "sha256": "07a42acacc6e5cbbebd4ca498e2184f8834e7f8c274e923a4b43fa9e8abd818b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-04-19-sebastian-raschka-phd-742178660352.md",
+      "filename": "2025-04-19-sebastian-raschka-phd-742178660352.md",
+      "bytes": 3999,
+      "sha256": "3bfc7711398faeb39a96bb9aa8a43cef6a548fe0a959089826514939f22a6e5f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-07-19-sebastian-raschka-phd-846987636737.md",
+      "filename": "2025-07-19-sebastian-raschka-phd-846987636737.md",
+      "bytes": 4222,
+      "sha256": "f6d962dc6f72fb5551c69f1598da2422772d1d7104d4248c50ff0e77f4795c95"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-09-10-sebastian-raschka-phd-105493557248.md",
+      "filename": "2025-09-10-sebastian-raschka-phd-105493557248.md",
+      "bytes": 5220,
+      "sha256": "41256bf911fc148a8927b187cd5200e6310b8f849d0605f3c0d1a81c843d431e"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-09-13-sebastian-raschka-phd-008572624897.md",
+      "filename": "2025-09-13-sebastian-raschka-phd-008572624897.md",
+      "bytes": 5212,
+      "sha256": "a1a11fc6c14223cb440ef32aa39b9d19f0c6b8a4cebbfe48e3d24869efe02bea"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-09-21-robert-rogowski-188374757376.md",
+      "filename": "2025-09-21-robert-rogowski-188374757376.md",
+      "bytes": 5108,
+      "sha256": "d2edcc5d9033979baf23f95ccb4fd95ab414a5a435202201adb306020693c8be"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-10-05-sebastian-raschka-phd-533452550144.md",
+      "filename": "2025-10-05-sebastian-raschka-phd-533452550144.md",
+      "bytes": 5866,
+      "sha256": "695564c31f3974384d60466ec9d2fe0f68ef280c66119c9b5ea3c68eafac510a"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-10-08-sebastian-raschka-phd-977099345920.md",
+      "filename": "2025-10-08-sebastian-raschka-phd-977099345920.md",
+      "bytes": 6711,
+      "sha256": "5c13a66c7da856fc0c952a2da12fd888debb95f75343deb0ea793f6fe11a6bb5"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-10-28-sebastian-raschka-phd-810781827072.md",
+      "filename": "2025-10-28-sebastian-raschka-phd-810781827072.md",
+      "bytes": 4534,
+      "sha256": "1aa5cfa9ffc23f45917945900cc247dd4287a67c6f1630046e934246695ff38a"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-11-04-sebastian-raschka-phd-908997517312.md",
+      "filename": "2025-11-04-sebastian-raschka-phd-908997517312.md",
+      "bytes": 6308,
+      "sha256": "7e07a56528a311b11a8af65f38e7afa97434988b62022736e8624a2f6d40d6d1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-11-12-sebastian-raschka-phd-525047853056.md",
+      "filename": "2025-11-12-sebastian-raschka-phd-525047853056.md",
+      "bytes": 5142,
+      "sha256": "a6bfae50f97b33cd49f11c6c77dd3de7f01a67e76ad895b7571b73f292612a2d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-11-18-sebastian-raschka-phd-322155257856.md",
+      "filename": "2025-11-18-sebastian-raschka-phd-322155257856.md",
+      "bytes": 3827,
+      "sha256": "095000288a967136f3b7e93beb54d405b9d67c1f167d3c57ce0d074895009a39"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-11-23-sebastian-raschka-phd-840494211073.md",
+      "filename": "2025-11-23-sebastian-raschka-phd-840494211073.md",
+      "bytes": 4169,
+      "sha256": "62e5d268d18aeb55917316bd48ae599b227ff096e73e246275aed4f642d7780f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-14-sebastian-raschka-phd-706782105600.md",
+      "filename": "2025-12-14-sebastian-raschka-phd-706782105600.md",
+      "bytes": 2880,
+      "sha256": "5dd57ca5f5ca657fa63f6ffdcbf18fdae4f2fc6f62d3a23d644c073e83b26da4"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-06-imry-kissos-779778310144.md",
+      "filename": "2026-01-06-imry-kissos-779778310144.md",
+      "bytes": 1289,
+      "sha256": "c617c6b885e0520babf95c5f602529044d7e037471a1e941c32394f1c1554b75"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-18-sebastian-raschka-phd-642507960320.md",
+      "filename": "2026-01-18-sebastian-raschka-phd-642507960320.md",
+      "bytes": 3389,
+      "sha256": "79991d50277eb76840f85c6caba8efc0ce9aef7579394d16b5045c3d1d9fbe40"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-31-lex-fridman-772847083521.md",
+      "filename": "2026-01-31-lex-fridman-772847083521.md",
+      "bytes": 5840,
+      "sha256": "1e5e59f9dba018445bc6349af6f9b12302b118cbb0304f4ca5feceb60674edae"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-31-sebastian-raschka-phd-946733613056.md",
+      "filename": "2026-01-31-sebastian-raschka-phd-946733613056.md",
+      "bytes": 3870,
+      "sha256": "014f90d3a201095712d574d825c2ec46c928a0a73141ec205e489af7d731fda2"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-02-06-louis-fran-ois-bouchard-441333547008.md",
+      "filename": "2026-02-06-louis-fran-ois-bouchard-441333547008.md",
+      "bytes": 2758,
+      "sha256": "acbc4a24d230107987a8c148d30119a3feab525390b8e408300d07ff3ba3996d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-02-12-sebastian-raschka-phd-512284012545.md",
+      "filename": "2026-02-12-sebastian-raschka-phd-512284012545.md",
+      "bytes": 5127,
+      "sha256": "e6147ee171ac01af544d49fa2878644ab550ce8943bd924fb476f60f24c9633c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-11-sebastian-raschka-phd-384792842240.md",
+      "filename": "2026-03-11-sebastian-raschka-phd-384792842240.md",
+      "bytes": 3869,
+      "sha256": "4c1a046b1de73009d36346c085117f40848282796de1795f9a59ff99a31f478b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-15-sebastian-raschka-phd-573891649536.md",
+      "filename": "2026-03-15-sebastian-raschka-phd-573891649536.md",
+      "bytes": 2111,
+      "sha256": "d7bcdfbd6a00a7722f8ba462d28afe8963335dd7839a3a874b407b1f991118c7"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-19-max-buckley-391304192000.md",
+      "filename": "2026-03-19-max-buckley-391304192000.md",
+      "bytes": 3227,
+      "sha256": "abdb5957f8ca16253455cb6297ddf914769a5ea2a1a40e6a0ffbbf0a7f0691b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-29-sebastian-raschka-phd-469174038528.md",
+      "filename": "2026-03-29-sebastian-raschka-phd-469174038528.md",
+      "bytes": 4128,
+      "sha256": "a72fd7e33c2884fab70d2587a2bc1ccd0bed521ecf9cda94225a57dc2f59a9f3"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-04-01-max-buckley-917736767490.md",
+      "filename": "2026-04-01-max-buckley-917736767490.md",
+      "bytes": 4175,
+      "sha256": "396af755580bba3efabc756bd7c8e5da9ebccd81b5678d31c78faf5a6256930f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-04-20-max-buckley-316655677440.md",
+      "filename": "2026-04-20-max-buckley-316655677440.md",
+      "bytes": 3389,
+      "sha256": "23983f4fa4b6046b0e200bfb35c74abee7a2de3c5374e2d0b43d1ea038ec8e9b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-16-sebastian-raschka-phd-360475258880.md",
+      "filename": "2026-05-16-sebastian-raschka-phd-360475258880.md",
+      "bytes": 2746,
+      "sha256": "26c1924c144782e884e64eb59437dc1558896891037c7a18ecadd16300b8b52d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-24-sebastian-raschka-phd-898362404865.md",
+      "filename": "2026-05-24-sebastian-raschka-phd-898362404865.md",
+      "bytes": 3050,
+      "sha256": "099e86d15cc36e7af142dfd513ac02b90925cf7c659f41dbeb7cba09b0faa9fe"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-18-sebastian-raschka-phd-187117273088.md",
+      "filename": "2026-06-18-sebastian-raschka-phd-187117273088.md",
+      "bytes": 4259,
+      "sha256": "c4ebb8d4ccfc748a89b3416881775023a455916f635acb958cd083486073103c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-30-sebastian-raschka-phd-331916357632.md",
+      "filename": "2026-06-30-sebastian-raschka-phd-331916357632.md",
+      "bytes": 2982,
+      "sha256": "d27e86e7a7c60a90c7f79ee28df47c097dbc4c4582718decb6a88c616c53daff"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-10-frederick-robinson-778543333376.md",
+      "filename": "2026-07-10-frederick-robinson-778543333376.md",
+      "bytes": 2507,
+      "sha256": "a3dfe5cc19938b08c331e20849b01fcf47bcb480e5e5e9d20a19aa022b79ccbd"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-16-sebastian-raschka-phd-926508220416.md",
+      "filename": "2026-07-16-sebastian-raschka-phd-926508220416.md",
+      "bytes": 5074,
+      "sha256": "085734267f08c1781fbd511492bc5256426c7d0e7f0cceb26289c4d969fb746e"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-18-sebastian-raschka-phd-035852992512.md",
+      "filename": "2026-07-18-sebastian-raschka-phd-035852992512.md",
+      "bytes": 4243,
+      "sha256": "ae28b76760f82fe11253d900c79af6421777904f428297c18437a1cec232b2c1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-26-sebastian-raschka-phd-318129819648.md",
+      "filename": "2026-07-26-sebastian-raschka-phd-318129819648.md",
+      "bytes": 6419,
+      "sha256": "2dd695784a5bf404ae91f93e06466f80a1d0ab05703656f0665f63474f9fe53f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-28-sebastian-raschka-phd-550315192320.md",
+      "filename": "2026-07-28-sebastian-raschka-phd-550315192320.md",
+      "bytes": 5406,
+      "sha256": "80939aa6cf5af02f5475a517e174f40fb9330f3e3b9dea26830bee9e912b4c4e"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-13-nathaniel-driggs-736826163200.md",
+      "filename": "2026-08-13-nathaniel-driggs-736826163200.md",
+      "bytes": 4149,
+      "sha256": "e192a230e0be845da7450fe5ab4813f2c072f7cd21d10241f0858ec4cd6a4bf7"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-16-giuliano-bertoti-197289648129.md",
+      "filename": "2026-08-16-giuliano-bertoti-197289648129.md",
+      "bytes": 1799,
+      "sha256": "dfb87ee5353ee5839ef91ee0d30fd3f46eb83a48626e4e6bec02f496058ccf72"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-10-suyash-649936723968.md",
+      "filename": "2026-09-10-suyash-649936723968.md",
+      "bytes": 3991,
+      "sha256": "760819d6d81f7bec26a479023dda778345a56a4f337ea8d5aab322de381dfc83"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-22-sebastian-raschka-phd-674112520192.md",
+      "filename": "2026-09-22-sebastian-raschka-phd-674112520192.md",
+      "bytes": 5446,
+      "sha256": "e8d1d8f36e38968185c003ece02eed073904549684b287a64625cdced21f34b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-29-sebastian-raschka-phd-006852870144.md",
+      "filename": "2026-09-29-sebastian-raschka-phd-006852870144.md",
+      "bytes": 3156,
+      "sha256": "f4e81d37dbfca4dc4b1030cbdffd51382b01f7e4a956366b58a7d41390026461"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-09-matthias-seeger-611023093760.md",
+      "filename": "2026-10-09-matthias-seeger-611023093760.md",
+      "bytes": 1648,
+      "sha256": "dbb9a258d77aef1350e2bfe9435d1265dcfde516e6e5ca7aec6e72fcab7ceb9d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-25-sebastian-raschka-phd-167833858048.md",
+      "filename": "2026-10-25-sebastian-raschka-phd-167833858048.md",
+      "bytes": 3594,
+      "sha256": "6155cb264a072d9f831af3774e6315a7459e8f54d944c29ab6fcd8edc4faa14c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-09-giuliano-bertoti-448145543168.md",
+      "filename": "2026-11-09-giuliano-bertoti-448145543168.md",
+      "bytes": 1633,
+      "sha256": "70b67bb8e402fbda08bf2c77ac7e4a49a0e6c065d0fd4d4a0a02623c5e859682"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-15-sebastian-raschka-phd-201582661632.md",
+      "filename": "2026-11-15-sebastian-raschka-phd-201582661632.md",
+      "bytes": 4332,
+      "sha256": "d61acf849ebf2ff6d06a753d0963fce6c7a0dca8780be38f31ef2396ea4c36ce"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-23-sebastian-raschka-phd-613363310592.md",
+      "filename": "2026-11-23-sebastian-raschka-phd-613363310592.md",
+      "bytes": 4965,
+      "sha256": "ea14ba3b84eea3a8d074ffd6ba2aeaf594a3f6d2c72891c0c5adb2dfd4afdbf8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-25-sebastian-raschka-phd-505784164352.md",
+      "filename": "2026-11-25-sebastian-raschka-phd-505784164352.md",
+      "bytes": 4792,
+      "sha256": "da88ad262c6938f858d4bfbd5e234b854048bcb1f88dfcb1888e8a651873ffa0"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-29-emile-richard-941935837184.md",
+      "filename": "2026-11-29-emile-richard-941935837184.md",
+      "bytes": 1960,
+      "sha256": "b1dfb08af7e6245d5c5145f9fcbe3d5432e80168ab8f9e0958d5441e79d4e195"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-30-dibaloke-chanda-558125387776.md",
+      "filename": "2026-11-30-dibaloke-chanda-558125387776.md",
+      "bytes": 4160,
+      "sha256": "15d613e2326291c5fc824be2cb7cf5b9e3bc2acab1b11eaddfa7db1d126c3267"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-30-seph-mard-334986104833.md",
+      "filename": "2026-11-30-seph-mard-334986104833.md",
+      "bytes": 2546,
+      "sha256": "aee9c987c6a34c46e01e4f52a7ed1e502cb8832d47fce1c4dad2fd62a21f0617"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-01-john-kaufhold-461097787393.md",
+      "filename": "2026-12-01-john-kaufhold-461097787393.md",
+      "bytes": 1150,
+      "sha256": "268d174cc1df8f82c1d5273449efc19d8ddc5c9bae5c4f6a27e8fb8ca6bb7aa0"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-01-sebastian-raschka-phd-252570234881.md",
+      "filename": "2026-12-01-sebastian-raschka-phd-252570234881.md",
+      "bytes": 4137,
+      "sha256": "05ceace4661d818ee70ec1073d17d0d13dfa9fdd5a910deb455d68d678b92fb7"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-03-sebastian-raschka-phd-015804624896.md",
+      "filename": "2026-12-03-sebastian-raschka-phd-015804624896.md",
+      "bytes": 4563,
+      "sha256": "0fa62d7a5c78a96ea34d8c0b24fc7bd3597acf3c66e236d919815e6812e484a8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-05-kirill-pokidov-769826271232.md",
+      "filename": "2026-12-05-kirill-pokidov-769826271232.md",
+      "bytes": 3237,
+      "sha256": "2b9aff17ff38994739d3b6d5e3b9c8993b8b05301e6bfb072d8a9f0f053fa4b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-09-sebastian-raschka-phd-741757841408.md",
+      "filename": "2026-12-09-sebastian-raschka-phd-741757841408.md",
+      "bytes": 4962,
+      "sha256": "5cfb57c58bcab7889a2ba491aad04db6c6c06407c8b583b54da42b58c5c6b86b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-17-matt-turck-193655169024.md",
+      "filename": "2026-12-17-matt-turck-193655169024.md",
+      "bytes": 3770,
+      "sha256": "17a6fb1190c3492025d0286cadd85a8c14374d592efbfc9d91706470fbc727fe"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-20-sebastian-raschka-phd-849837572096.md",
+      "filename": "2026-12-20-sebastian-raschka-phd-849837572096.md",
+      "bytes": 5211,
+      "sha256": "74606cc884f17f0ffbe5d46c1d7c071333fddbac662f1c4283b65640e67ff8b2"
+    }
+  ]
+}

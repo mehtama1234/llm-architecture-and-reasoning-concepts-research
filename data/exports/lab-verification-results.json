@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-24T00:40:40+00:00",
+  "lab_count": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_looped_transformers",
+      "topic": "Looped Transformers and Weight-Reuse Depth Scaling",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "base_layers": 78,
+        "looped_layer_passes": 106,
+        "per_token_work_multiplier": 1.359,
+        "weight_memory_saved_vs_106_unique_pct": 26.42,
+        "mmlu_work_per_correct_delta_pct": 10.43,
+        "aime_work_per_correct_delta_pct": 7.8
+      },
+      "takeaway": "Reusing 28 middle layers saves 26.42% weight memory vs. 106 unique layers and cuts AIME25 work per correct answer by 7.8%, but spends +10.43% more total layer work on MMLU-Pro because each token costs 1.36x depth."
+    },
+    {
+      "lab_id": "lab02_positional_embeddings",
+      "topic": "Positional Embeddings from RoPE to 1M-Token Context",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "train_context_tokens": 8192,
+        "absolute_1m_fidelity": 0.05,
+        "unscaled_rope_128k_fidelity": 0.0543,
+        "unscaled_rope_1m_fidelity": 0.0032,
+        "yarn_128k_fidelity": 0.8347,
+        "yarn_1m_fidelity": 0.715,
+        "yarn_vs_unscaled_rope_1m_multiplier": 223.44
+      },
+      "takeaway": "At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032, while YaRN band scaling preserves 0.715 (223.44x higher relative attention fidelity)."
+    },
+    {
+      "lab_id": "lab03_pretraining_vs_rlvr",
+      "topic": "Pre-Training Scaling Laws vs. RLVR Benchmark Inflection",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "base_v1_verifiable_score": 52.0,
+        "base_v2_pretraining_only_score": 60.06,
+        "rlvr_1x_tokens_verifiable_score": 71.56,
+        "rlvr_25x_tokens_verifiable_score": 85.76,
+        "unscored_workflow_total_lift_pts": 12.35,
+        "verifiable_total_lift_pts": 33.76,
+        "verifiable_to_unscored_skew_ratio": 2.73
+      },
+      "takeaway": "Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts, but unscored enterprise tasks gain only +12.35 pts (2.73x proxy skew)."
+    },
+    {
+      "lab_id": "lab04_dense_vs_moe_latency",
+      "topic": "Dense vs. Sparse MoE Serving and the Tokens-Per-Second Trap",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "dense_raw_tok_s": 21.33,
+        "moe_raw_tok_s": 90.0,
+        "moe_raw_speed_multiplier": 4.22,
+        "dense_tokens_per_task": 1860,
+        "moe_tokens_per_task": 6882,
+        "dense_wall_clock_s": 87.2,
+        "moe_wall_clock_s": 76.47,
+        "dense_spec_wall_clock_s": 34.88,
+        "moe_spec_wall_clock_s": 38.23,
+        "dense_spec_wall_time_advantage_pct": 8.76
+      },
+      "takeaway": "Sparse MoE streams 4.22x faster (90.0 vs. 21.33 tok/s), but emitting 3.7x more tokens erases nearly the entire wall-clock gap (76.47s vs. 87.2s); with 2.5x speculative decoding, the concise dense model finishes 8.76% faster (34.88s vs. 38.23s)."
+    },
+    {
+      "lab_id": "lab05_kv_cache_compression",
+      "topic": "KV-Cache Compression, GQA, MLA, and Long-Context Memory",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "free_kv_hbm_gb": 48.0,
+        "mha_128k_gb_per_seq": 256.0,
+        "gqa_128k_gb_per_seq": 32.0,
+        "mla_128k_gb_per_seq": 9.0,
+        "mha_1m_gb_per_seq": 2048.0,
+        "mla_1m_gb_per_seq": 72.0,
+        "mha_128k_max_batch": 0,
+        "gqa_128k_max_batch": 1,
+        "mla_128k_max_batch": 5,
+        "mla_vs_mha_compression_x": 28.44
+      },
+      "takeaway": "At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent fits), GQA fits 1 sequences (32.0 GB), and MLA cuts KV cache 28.44x to 9.0 GB (5 concurrent sequences; 1M context fits in 72.0 GB vs. 2048.0 GB)."
+    },
+    {
+      "lab_id": "lab06_rlvr_and_test_time_budget",
+      "topic": "RLVR Verifiable Rewards and Bounded Test-Time Compute",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "puzzles_tested": 100,
+        "unbounded_solved": 39,
+        "unbounded_mean_tokens": 158134.9,
+        "guarded_solved": 100,
+        "guarded_mean_tokens": 9416.9,
+        "deterministic_tool_handoffs": 61,
+        "token_compute_reduction_x": 16.79
+      },
+      "takeaway": "Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens; a 12K-token stuck detector with deterministic solver handoff solved 100/100 while cutting token compute 16.79x."
+    },
+    {
+      "lab_id": "lab07_open_weight_lag_economics",
+      "topic": "Open-Weight Frontier Lag and Self-Hosted Economics",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "open_weight_lag_days_range": "71-177",
+        "api_cost_per_m_tokens_usd": 10.0,
+        "self_hosted_5pct_util_usd_per_m": 55.56,
+        "self_hosted_45pct_util_usd_per_m": 6.17,
+        "breakeven_utilization_pct": 27.78,
+        "monthly_api_spend_usd": 28382.4,
+        "monthly_self_hosted_spend_usd": 17520.0,
+        "monthly_cost_savings_pct": 38.27
+      },
+      "takeaway": "At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API), but above 27.78% utilization open weights break even—cutting monthly spend by 38.27% at 45% utilization ($17520.0 vs. $28382.4)."
+    },
+    {
+      "lab_id": "lab08_harness_eval_and_autofa",
+      "topic": "Automated Failure Analysis (AutoFA) and Harness Evaluation",
+      "fundamental_limit": "information",
+      "metrics": {
+        "total_failed_traces": 500,
+        "manual_spot_check_sample": 15,
+        "manual_root_causes_found": 5,
+        "autofa_root_causes_found": 6,
+        "manual_rare_clusters_found_of_2": 1,
+        "autofa_rare_clusters_found_of_2": 2,
+        "harness_share_of_total_gain_pct": 27.33
+      },
+      "takeaway": "AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs. 1/2 from manual spot-checks), while fixed-base stage attribution proved 27.33% of total gain came from the harness rather than weights."
+    }
+  ]
+}

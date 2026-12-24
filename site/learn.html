@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>llm-architecture-and-reasoning-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --plate-bg: #f6f1e9; --plate-fill: #e7ded2; --plate-top: #f2ebe1;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+    --plate-bg: #191512; --plate-fill: #2d2520; --plate-top: #382e28;
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+    --plate-bg: #faf9f7; --plate-fill: #ebe6de; --plate-top: #f5f2ec;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.6; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2.05rem)/1.2 var(--font-display); }
+  h2 { margin: 6px 0 8px; font: 600 1.25rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  .pill--word { cursor: default; background: var(--selected-fill); border-color: var(--rust); color: var(--ink); font-size: 12px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 7px 13px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .plate { margin: 12px 0 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--plate-bg); padding: 12px 14px; }
+  .plate svg { width: 100%; height: auto; max-height: 158px; display: block; }
+  .plate figcaption { margin-top: 8px; font: 500 12px/1.4 var(--font-mono); color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .callout { padding: 11px 14px; border-radius: 8px; background: var(--selected-fill); border-left: 3.5px solid var(--rust); margin: 10px 0 14px; font-size: 0.94rem; }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 12px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 11px 13px; font-size: 0.92rem; }
+  .ladder b { display: block; font: 600 11px/1.25 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--rust); margin-bottom: 5px; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .box { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }
+  .box--warn { border-left: 3.5px solid var(--rust); }
+  .term-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+  .term-card { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }
+  .term-card strong { display: block; font-family: var(--font-display); margin-bottom: 3px; }
+  textarea { width: 100%; min-height: 78px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 7px; margin-top: 10px; }
+  .metric { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .mbar { height: 5px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 5px; }
+  .mbar > span { display: block; height: 100%; background: var(--rust); }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+  .prov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+  code { font-family: var(--font-mono); font-size: 0.86em; background: var(--sand); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">llm-architecture-and-reasoning-concepts-research<small>Signal-Desk OS · Plain-Language &amp; First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-24 · Plain Words First · 5-Rung Why-Ladder · Zero-GPU Labs</p>
+    <h1>llm-architecture-and-reasoning-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">8 validated MML packets · 8 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, everyday answers, or why-ladders (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "llm-architecture-and-reasoning-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:automated-failure-analysis-and-harness-eval", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why does reading fifteen failed logs miss the real reason an AI agent breaks?", "question_and_purpose": "How does automated failure clustering (AutoFA) paired with fixed-base stage attribution expose hidden failure modes and separate weight gains from harness gains?", "prior_understanding": "unknown", "everyday_words": ["trace", "cluster", "rare", "stage", "harness"], "layer_1_plain_answer": "When an AI agent fails five hundred times, reading fifteen random logs catches common errors but misses rarer failure groups that cause outages. Automated failure analysis scans every failed trace and groups matching root causes together. Running fixed-base checks across base weights, post-training, and tool harnesses shows which layer actually drove each improvement.", "why_ladder": {"what_changed": "Replacing manual log spot-checking with automated failure-mode clustering (NVIDIA AutoFA) and fixed-base stage attribution (Base -> SFT -> RLVR -> Harness).", "why_it_helps": "Full-trace clustering eliminates sampling blind spots across rare root causes, while stage attribution prevents teams from mistaking prompt or tool-harness fixes for weight improvements.", "why_that_matters": "Production agents fail silently on messy domain workflows when teams rely on small manual spot-checks and unattributed aggregate scores.", "fundamental_limit": "information", "simple_picture": "Sorting all five hundred returned parts into defect bins by root cause reveals a rare cracked gasket that checking fifteen random returns would miss.", "disproof_test": "Compare 15-trace manual sampling against automated full-trace clustering on 500 failed runs containing 6 unequal root-cause groups; if manual sampling finds all rare clusters reliably, automated clustering adds no coverage."}, "familiar_situation": {"example": "An airline safety team categorizes every flight-data anomaly across the whole fleet instead of reading ten random pilot reports.", "what_analogy_does_not_preserve": "Automated LLM-assisted failure clustering can still mislabel novel failure modes if its taxonomy schema is never audited by domain engineers."}, "concepts": [{"word": "trace", "meaning": "The complete step-by-step log of prompts, tool calls, and errors from one run."}, {"word": "cluster", "meaning": "A group of failed runs sharing the same underlying root cause."}, {"word": "rare", "meaning": "A low-frequency failure mode that small manual samples miss."}, {"word": "stage", "meaning": "One training or engineering layer such as base weights, SFT, RLVR, or harness."}, {"word": "harness", "meaning": "The surrounding prompts, tools, retries, and verification checks wrapping a model."}], "relationships": ["Small random log samples systematically miss low-frequency high-severity failure clusters.", "Full-trace clustering turns raw error logs into prioritized engineering fixes.", "Fixed-base stage ablations separate model-weight progress from tool-harness engineering."], "mechanism": ["Log structured inputs, tool outputs, and failure signals for every failed agent run.", "Run automated failure-analysis clustering across 100% of failed traces.", "Evaluate the same base model across Base, SFT, RLVR, and Harness configurations on domain workflows.", "Convert each top failure cluster into a permanent regression test inside CI."], "boundary": "Failure clustering only sees defects that are logged and flagged as failures; silent factual errors without automated checks remain invisible.", "precise_terms": [{"term": "Automated Failure Analysis (AutoFA)", "plain_anchor": "software pipeline that scans all failed agent traces to cluster recurring root causes automatically"}, {"term": "Fixed-Base Stage Attribution", "plain_anchor": "scoring base, SFT, RLVR, and harness layers on one shared base model to isolate where each gain came from"}], "evidence": {"source": "research/deep-surveys/automated-failure-analysis-and-harness-eval.md", "source_sha256": "1427ca74bda85124bb53942027a2bce561bdea900641145349d2a9ddad5e6160", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/automated-failure-analysis-and-harness-eval-2026.md: NVIDIA AutoFA (Nov 30, 2026); Raschka Nov 23 & Dec 9 fixed-base stage attribution.", "labs/lab08_harness_eval_and_autofa.py: AutoFA recovered 6/6 root causes and 2/2 rare clusters across 500 traces (vs 1/2 manual); harness accounted for 27.33% of total gain."], "what_proof_does_not_establish": "Does not prove that automated clustering replaces human root-cause verification on novel security incidents."}, "challenge": "A team upgrades their model weights and tool harness together, sees a 15-point jump, and attributes all gains to the new weights. Running fixed-base stage attribution separates how much came from the harness.", "transfer": {"scenario": "A support-automation team spot-checks 10 failed tickets a week and misses a 5% billing-currency bug that costs thousands daily.", "question": "Why did manual spot-checking miss the bug, and what pipeline catches it on day one?"}, "rubric": {"strong": "Explains small-sample blind spots on 5% failure clusters and prescribes automated full-trace clustering plus regression gates.", "partial": "Suggests reading more logs manually without introducing automated failure clustering.", "misconception": "Assumes retraining the base model on more general text will eliminate an unlogged currency-tool bug."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:dense-vs-moe-and-wall-clock-token-trap", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why can a model that streams four times faster still finish a task slower?", "question_and_purpose": "Why does raw tokens-per-second mislead local serving comparisons between dense and sparse Mixture-of-Experts models, and how do verbosity and speculative decoding change wall-clock time?", "prior_understanding": "unknown", "everyday_words": ["stream", "words", "clock", "memory", "draft"], "layer_1_plain_answer": "On a local machine, generating each token waits on reading model weights from memory. A sparse model reads fewer active weights and streams four times faster per second. However, if it writes four times more reasoning words to reach an answer, the user waits just as long. Adding a small fast draft checker can make the concise dense model finish first.", "why_ladder": {"what_changed": "Evaluating local dense versus sparse Mixture-of-Experts (MoE) models by wall-clock seconds per solved task (including verbosity and speculative decoding) instead of raw tokens per second.", "why_it_helps": "Wall-clock seconds per correct answer accounts for both memory-bandwidth read speed and total generated reasoning tokens, exposing verbosity traps hidden by raw streaming speed.", "why_that_matters": "Engineering teams deploying local agents waste latency and context capacity when they select verbose sparse models solely on raw tokens-per-second charts.", "fundamental_limit": "waiting_or_movement", "simple_picture": "A fast typist who writes four pages to explain a two-sentence fix finishes later than a slower typist who writes the concise answer directly.", "disproof_test": "Run a dense model and a sparse MoE model on the same 10 multi-step tasks and log both raw tok/s and wall-clock seconds to exact match; if higher raw tok/s always finishes faster with equal accuracy, verbosity does not matter."}, "familiar_situation": {"example": "A commuter takes a faster highway that is four times longer in miles and arrives after a shorter local road.", "what_analogy_does_not_preserve": "Longer highway routes do not consume finite KV-cache memory, whereas verbose reasoning tokens also crowd context windows and raise memory pressure."}, "concepts": [{"word": "stream", "meaning": "How many tokens per second appear on screen during decode."}, {"word": "words", "meaning": "Total output and reasoning tokens emitted before the final answer."}, {"word": "clock", "meaning": "Total real seconds from prompt submission to verified answer."}, {"word": "memory", "meaning": "Bandwidth speed of reading active weights from GPU or unified RAM."}, {"word": "draft", "meaning": "A tiny predictor proposing multiple tokens at once for parallel verification."}], "relationships": ["Active parameter bytes divided by memory bandwidth set the ceiling for single-user streaming speed.", "Wall-clock latency equals total emitted tokens divided by streaming speed.", "Speculative drafting multiplies dense decode speed by verifying several tokens per memory read."], "mechanism": ["Measure active weight bytes loaded per decode step for dense versus sparse MoE architectures.", "Record total reasoning plus answer tokens required to solve representative multi-step tasks.", "Apply speculative decoding (DFlash-2 or Multi-Token Prediction) to amortize weight reads across multiple tokens.", "Rank candidate models by wall-clock seconds per verified correct task."], "boundary": "At high multi-user batch sizes, serving shifts from memory-bandwidth-bound to compute-bound, changing the dense-versus-MoE crossover point.", "precise_terms": [{"term": "Mixture-of-Experts (MoE)", "plain_anchor": "architecture that activates only a small subset of stored weight blocks per token"}, {"term": "Speculative Decoding (DFlash-2 / MTP)", "plain_anchor": "drafting several candidate tokens cheaply and verifying them in one parallel forward pass"}], "evidence": {"source": "research/deep-surveys/dense-vs-moe-and-wall-clock-token-trap.md", "source_sha256": "35ae78317de589e3e43fa2b9856e3261e159128cb5aaccb3f1e029a09583b149", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/dense-vs-moe-and-wall-clock-token-trap-2026.md: Meta Muse Glimmer 1.5 vs Qwen4 35B-A3B (88 vs 46 tok/s, 297k-354k vs 186k tok, 3m43s vs 2m37s, 5/10 vs 9/10); DFlash-2 2-4x; Surogate 13.0 vs 70.4 tok/s.", "labs/lab04_dense_vs_moe_latency.py: MoE streams 4.22x faster (90.0 vs 21.33 tok/s), but 3.7x verbosity erases the lead; with 2.5x speculative decoding dense finishes 8.76% faster (34.88s vs 38.23s)."], "what_proof_does_not_establish": "Does not prove dense models beat sparse MoE models at high concurrent server batch sizes."}, "challenge": "A benchmark table highlights a 4x tokens-per-second win for Model B. Checking total tokens emitted per solved task immediately exposes whether end-to-end wall-clock latency actually improved.", "transfer": {"scenario": "A customer-support bot streams replies at 120 words per second but takes five back-and-forth turns to resolve a ticket, while a 40-word-per-second bot resolves it in one turn.", "question": "Which bot delivers lower user wait time, and what single metric catches the mistake?"}, "rubric": {"strong": "Identifies the 40-word-per-second bot as faster end-to-end and names total wall-clock seconds per resolved ticket as the decisive metric.", "partial": "Notices extra turns add delay without expressing the speed-times-length trade-off.", "misconception": "Assumes higher words-per-second always translates into shorter support resolution times."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:kv-cache-compression-and-long-context-memory", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why do long conversations run out of GPU memory before compute maxes out?", "question_and_purpose": "Why does storing past key and value vectors exhaust GPU memory at 128K to 1M tokens, and how do GQA and Multi-Head Latent Attention restore concurrent batch capacity?", "prior_understanding": "unknown", "everyday_words": ["cache", "head", "compress", "batch", "overflow"], "layer_1_plain_answer": "To avoid recomputing past words on every step, models save key and value tables in GPU memory. As prompts grow to hundreds of thousands of tokens, uncompressed tables grow larger than the chip itself. Sharing heads or compressing keys and values into a small latent vector shrinks memory over twenty times. That frees room to serve many users at once.", "why_ladder": {"what_changed": "Replacing uncompressed Multi-Head Attention (MHA) caches with Grouped-Query Attention (GQA) and low-rank Multi-Head Latent Attention (MLA) projections.", "why_it_helps": "Compressing per-token KV storage by 8x to 28x keeps long-context sequences inside fast High-Bandwidth Memory (HBM), preventing out-of-memory failures and unlocking higher batch sizes.", "why_that_matters": "Without KV compression, serving 128K to 1M token contexts forces batch size to zero or stalls on slow host-RAM offloading over PCIe.", "fundamental_limit": "waiting_or_movement", "simple_picture": "Storing compact blueprints instead of full-scale wooden mockups lets one warehouse hold twenty-eight times as many active projects.", "disproof_test": "Compute per-sequence KV bytes at 128K and 1M tokens on an 80 GB GPU with 48 GB free for KV across MHA, GQA, and MLA; if MHA fits equal concurrent sequences without OOM, compression is unnecessary."}, "familiar_situation": {"example": "A shipping yard switches from storing empty open boxes to flat-packed boxes so five times as many orders fit on the loading dock.", "what_analogy_does_not_preserve": "Low-rank latent compression introduces projection compute overhead and requires absorbing projection matrices carefully during inference."}, "concepts": [{"word": "cache", "meaning": "Saved key and value numbers from earlier tokens in the conversation."}, {"word": "head", "meaning": "One parallel attention track that attends to a slice of token features."}, {"word": "compress", "meaning": "Projecting large key-value vectors into a smaller shared representation."}, {"word": "batch", "meaning": "Number of user conversations served simultaneously on one GPU."}, {"word": "overflow", "meaning": "Exceeding fast GPU memory and crashing or stalling on host RAM."}], "relationships": ["KV-cache bytes scale linearly with layers, sequence length, KV heads, and batch size.", "Shrinking bytes per token directly multiplies maximum concurrent sequences in fixed HBM.", "Offloading large static n-gram tables hurts far less than offloading active weights or hot KV pages."], "mechanism": ["Measure free GPU HBM remaining after loading model weights.", "Replace full per-head KV storage with grouped heads (GQA) or a shared low-rank latent vector (MLA).", "Reconstruct per-head keys and values on the fly inside fast on-chip SRAM during attention.", "Pack multiple compressed sequences into free HBM to maximize throughput."], "boundary": "Extreme latent compression or aggressive KV quantization can degrade exact needle retrieval if the rank drops below the task's information density.", "precise_terms": [{"term": "Grouped-Query Attention (GQA)", "plain_anchor": "sharing one key-value head across a group of query heads to cut KV memory"}, {"term": "Multi-Head Latent Attention (MLA)", "plain_anchor": "compressing keys and values into a small low-rank latent vector before storing in KV cache"}], "evidence": {"source": "research/deep-surveys/kv-cache-compression-and-long-context-memory.md", "source_sha256": "bf1541b9446463dcc4b58db9f75914d9568adfe65011025dfcc8fb616a98f598", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/kv-cache-compression-and-long-context-memory-2026.md: GQA arXiv:2305.13245; DeepSeek MLA arXiv:2405.04434; Raschka Dec 20 offloading notes.", "labs/lab05_kv_cache_compression.py: At 128K on 48 GB free HBM, MHA needs 256.0 GB (0 batch), GQA needs 32.0 GB (1 batch), MLA needs 9.0 GB (5 batch, 28.44x compression)."], "what_proof_does_not_establish": "Does not prove that MLA eliminates prefill compute bottlenecks at 1M tokens."}, "challenge": "An architect sizes a long-context cluster using only weight memory. Adding 128K-token MHA KV cache math proves the server will run out of memory on sequence one.", "transfer": {"scenario": "A database server keeps full uncompressed video frames in RAM for every open session and crashes at 3 users despite 90% idle CPU.", "question": "Why is CPU idle while sessions crash, and what architectural change fixes concurrency?"}, "rubric": {"strong": "Diagnoses memory-capacity saturation from per-session state and prescribes compact latent or shared representations to multiply concurrent sessions.", "partial": "Notes RAM ran out without connecting session state size to batch concurrency.", "misconception": "Recommends buying a faster CPU clock to fix a memory-capacity overflow."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:looped-transformers-and-depth-reuse", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why does running the same middle layers twice sometimes save work and sometimes waste it?", "question_and_purpose": "When does reusing middle network layers multiple times per token lower total work per correct answer instead of merely inflating per-token compute?", "prior_understanding": "unknown", "everyday_words": ["layer", "pass", "weight", "token", "budget"], "layer_1_plain_answer": "Running the same middle layers twice adds extra thinking steps without storing extra weights. Each token now requires more layer work before leaving the model. This saves total compute only when extra depth cuts output length or raises accuracy enough to offset the deeper pass. Otherwise, total work per solved problem goes up.", "why_ladder": {"what_changed": "Replacing strictly linear decoder stacks with looped transformers (such as GLM-5.4 running 28 middle layers twice for 106 passes from 78 weight layers) that reuse stored weights across passes.", "why_it_helps": "Weight reuse holds memory footprint fixed while applying additional sequential transformations per token, allowing harder reasoning steps to settle in fewer output tokens.", "why_that_matters": "Because every token now carries deeper compute cost, measuring only output token count hides real serving work; teams must budget looped models by total layer passes per correct answer.", "fundamental_limit": "waiting_or_movement", "simple_picture": "A machinist runs a metal part through the same milling station twice to hit a tighter cut instead of buying a second machine, saving floor space while spending extra time per piece.", "disproof_test": "Compare a looped and unlooped model of equal parameter count on total layer applications per correct answer across five benchmarks; if the looped model spends more layer passes per solved problem on every task, fixed looping fails."}, "familiar_situation": {"example": "A bakery runs dough through one roller twice to make thinner pastry instead of installing a second roller.", "what_analogy_does_not_preserve": "Physical rolling has fixed mechanical friction, whereas looped neural passes also expand KV-cache and activation memory pressure during inference."}, "concepts": [{"word": "layer", "meaning": "One computational block that transforms token numbers in sequence."}, {"word": "pass", "meaning": "One trip of a token vector through a group of layers."}, {"word": "weight", "meaning": "Stored numerical parameters kept in GPU memory."}, {"word": "token", "meaning": "A short word piece processed or emitted by the model."}, {"word": "budget", "meaning": "Total layer passes spent to reach one correct answer."}], "relationships": ["Reusing middle layers keeps stored weight memory fixed while multiplying per-token compute depth.", "Net compute savings occur only when accuracy gains or shorter answers outweigh per-token depth cost.", "Comparing raw token counts across looped and unlooped models misstates true serving cost."], "mechanism": ["Store a compact set of decoder layer weights in GPU memory.", "Route intermediate token activations back through the designated middle layers for a second or third pass.", "Project the refined final-pass activations to predict the next output token.", "Evaluate total serving cost as tokens per answer multiplied by layer passes per token divided by accuracy."], "boundary": "Fixed-count looping wastes compute on easy tokens that do not need extra passes and cannot stop runaway reasoning loops on its own.", "precise_terms": [{"term": "Looped Transformer", "plain_anchor": "model that runs selected decoder layers more than once per token using the same stored weights"}, {"term": "Layer Applications Per Token", "plain_anchor": "total count of layer passes executed before emitting one output token"}, {"term": "Work Per Correct Answer", "plain_anchor": "total layer passes spent across an answer divided by the fraction of solved tasks"}], "evidence": {"source": "research/deep-surveys/looped-transformers-and-depth-reuse.md", "source_sha256": "ff0ba14c6771f3db9a2ddb237ab6f835e87a7a3ec77e379106010cb4df7717b4", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/looped-transformers-and-depth-reuse-2026.md: GLM-5.4 (78 layers, 106 passes, +36% work/token), Inkling 2 Mini (middle 12 layers x3), Z.ai 30B ablation (AIME25 -16% work vs MMLU-Pro +10% work).", "labs/lab01_looped_transformers.py: 26.42% weight memory saved vs 106 unique layers; +10.43% work/correct on MMLU-Pro pattern."], "what_proof_does_not_establish": "Does not prove that adaptive per-token halting eliminates overhead on all hardware accelerators."}, "challenge": "A team claims a looped model is cheaper because it emits 15% fewer tokens. Multiplying emitted tokens by 1.36x layer passes per token reveals whether total compute actually rose or fell.", "transfer": {"scenario": "A warehouse adds a second inspection pass on every outbound box using the same scanner so fewer wrong boxes ship.", "question": "When does the double scan lower total labor cost per accurate shipment, and when does it raise cost?"}, "rubric": {"strong": "Computes total scan passes per accurate shipment and shows double scanning pays off only when error reduction outweighs the extra scan per box.", "partial": "Notes that double scanning slows each box without comparing accuracy gains against extra passes.", "misconception": "Assumes reusing the same scanner means the second pass costs zero operational time."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:open-weight-lag-and-self-hosted-economics", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "When does self-hosting an open-weight model beat paying a closed frontier API?", "question_and_purpose": "How far behind closed frontier labs do open-weight models sit, and what utilization threshold flips self-hosting from more expensive to cheaper than API pricing?", "prior_understanding": "unknown", "everyday_words": ["lag", "host", "idle", "volume", "breakeven"], "layer_1_plain_answer": "Over two and a half years, leading open-weight models have consistently launched two to six months behind the top closed models. Paying for your own GPU server loses money when traffic is low because idle hardware still costs money every hour. Once sustained traffic crosses roughly twenty-eight percent utilization, self-hosting undercuts API prices and keeps private data in-house.", "why_ladder": {"what_changed": "Evaluating open-weight adoption by pairing release-date frontier lag (71 to 177 days) with utilization-dependent cost per million tokens and data-residency constraints.", "why_it_helps": "Modeling fixed hourly GPU rent against variable API spend reveals the exact utilization breakeven point where self-hosting wins financially.", "why_that_matters": "Teams either overpay for idle dedicated GPUs at low traffic or overpay for metered APIs at high steady volume.", "fundamental_limit": "sample_support", "simple_picture": "Leasing a delivery truck costs more per package than shipping by courier when you mail five boxes a day, but beats courier rates once the truck runs half full every day.", "disproof_test": "Compute effective dollars per million tokens for an 8-GPU node across 5% to 60% average utilization versus metered API pricing; if self-hosting is cheaper at 5% utilization, fixed-rent idle drag does not apply."}, "familiar_situation": {"example": "A printing shop compares owning an industrial press with fixed monthly rent against outsourcing small runs per page.", "what_analogy_does_not_preserve": "AI models also depreciate in relative capability every few months, adding model-upgrade engineering cost to self-hosted fleets."}, "concepts": [{"word": "lag", "meaning": "Days between a closed model reaching a score and an open-weight release matching it."}, {"word": "host", "meaning": "Running open model weights on your own rented or owned GPU servers."}, {"word": "idle", "meaning": "Paid server capacity sitting unused during low-traffic hours."}, {"word": "volume", "meaning": "Total millions of tokens processed per month across workloads."}, {"word": "breakeven", "meaning": "The utilization percentage where self-hosted unit cost equals API cost."}], "relationships": ["Fixed hourly GPU rent makes unit token cost spike sharply at low utilization.", "Higher sustained utilization spreads fixed server rent across more tokens, dropping unit cost below API rates.", "A 3-to-6-month peak lag is acceptable for workflows where data residency and cost per task dominate."], "mechanism": ["Measure benchmark adequacy of current open-weight models on internal domain tasks.", "Measure peak server tokens per second and average hourly traffic utilization.", "Compute self-hosted cost per million tokens as hourly node cost divided by hourly served millions of tokens.", "Route steady high-utilization workloads to self-hosted open weights and burst or frontier edge cases to APIs."], "boundary": "Sudden traffic spikes or tasks needing capabilities only present in the latest closed frontier release still require hybrid API routing.", "precise_terms": [{"term": "Open-Weight Frontier Lag", "plain_anchor": "number of days earlier a closed model first matched a newly released open-weight model's benchmark score"}, {"term": "Utilization Breakeven", "plain_anchor": "minimum average GPU occupancy required for self-hosted token cost to undercut metered API pricing"}], "evidence": {"source": "research/deep-surveys/open-weight-lag-and-self-hosted-economics.md", "source_sha256": "d17168e24953f0f931e4879e3ebf3de975db4c4be49932871c324c613f4ddeb0", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/open-weight-lag-and-self-hosted-economics-2026.md: Raschka Dec 3, 2026 lag chart (Llama 3.1 405B 71d, DeepSeek-R1 130d, Kimi K3.1 Pro 93d, Amazon Ergo 177d).", "labs/lab07_open_weight_lag_economics.py: 5% util costs $55.56/1M vs $10 API; breakeven at 27.78% util; 45% util saves 38.27% ($17,520 vs $28,382.40/month)."], "what_proof_does_not_establish": "Does not prove that one fixed breakeven percentage holds across all GPU hardware prices or quantized model sizes."}, "challenge": "An engineering lead insists self-hosting open weights is always cheaper than APIs. Plugging a 5% average daytime utilization into hourly GPU rent proves self-hosting costs 5.5x more until volume grows.", "transfer": {"scenario": "A startup with spiky weekday traffic totaling 4% average GPU utilization rents a dedicated 8-GPU cluster to save on API bills.", "question": "Why did their monthly bill triple, and what routing policy fixes it?"}, "rubric": {"strong": "Explains idle fixed-rent drag below the utilization breakeven and recommends metered APIs or serverless autoscaling until steady base load crosses breakeven.", "partial": "Notes the GPUs sit idle without quantifying utilization breakeven.", "misconception": "Assumes switching to a slightly smaller open-weight model on the same idle 8-GPU node fixes low utilization."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:positional-embeddings-rope-to-1m-context", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why do language models lose track of word order past their training length?", "question_and_purpose": "How does rotary angle encoding let attention layers track relative word distance, and why does frequency band scaling matter when stretching context to 1 million tokens?", "prior_understanding": "unknown", "everyday_words": ["position", "angle", "distance", "band", "stretch"], "layer_1_plain_answer": "Attention compares word vectors without knowing where they sit in a document. Adding fixed position numbers breaks as soon as text grows longer than training examples. Rotating vector pairs by angle encodes relative distance between words. Stretching slow rotation bands while protecting fast local bands keeps order readable up to one million tokens.", "why_ladder": {"what_changed": "Moving from learned additive position tables to Rotary Position Embedding (RoPE) and band-split frequency scaling (YaRN) to extend 8K-trained models to 128K and 1M tokens.", "why_it_helps": "Separating high-frequency local bands from low-frequency long-range bands prevents phase wrap-around collisions while preserving crisp nearby syntax matching.", "why_that_matters": "Long-document coding and governance workflows break silently when unscaled position angles wrap around past the training context boundary.", "fundamental_limit": "boundary_constraint", "simple_picture": "A clock with fast second hands for nearby moments and slow hour hands stretched gently for long weeks keeps both short and long intervals distinct.", "disproof_test": "Evaluate exact key-value retrieval at 128K and 1M tokens on an 8K-trained model with unscaled RoPE versus YaRN band scaling; if unscaled RoPE maintains equal retrieval fidelity past 16x length, frequency scaling is unnecessary."}, "familiar_situation": {"example": "A surveyor uses a short millimeter tape for bolt spacing and a long kilometer wheel for road length instead of stretching one ruler uniformly.", "what_analogy_does_not_preserve": "Physical rulers do not suffer attention-weight dilution when millions of distractor tokens compete inside a softmax sum."}, "concepts": [{"word": "position", "meaning": "The numbered slot where a token appears in a sequence."}, {"word": "angle", "meaning": "The rotation applied to query and key number pairs."}, {"word": "distance", "meaning": "The exact gap in slots between two tokens."}, {"word": "band", "meaning": "A subset of vector dimensions rotating at a chosen speed."}, {"word": "stretch", "meaning": "Rescaling rotation speed so longer texts fit inside trained angle ranges."}], "relationships": ["Rotary angles make attention dot products depend on relative token distance rather than absolute index.", "Uniformly stretching every frequency band blurs local word-order distinctions.", "Band-split scaling preserves local high-frequency resolution while expanding long-range reach."], "mechanism": ["Group each query and key vector into adjacent coordinate pairs.", "Rotate each pair by an angle proportional to token slot times its frequency band.", "Apply stronger wavelength stretching to slow long-range bands than to fast local bands.", "Fine-tune briefly on longer sequences to recalibrate attention temperature."], "boundary": "Even with clean positional angles, softmax attention still dilutes signal when hundreds of thousands of irrelevant tokens crowd the context window.", "precise_terms": [{"term": "Rotary Position Embedding (RoPE)", "plain_anchor": "rotating query and key pairs by position angles so dot products reflect relative distance"}, {"term": "YaRN Frequency Scaling", "plain_anchor": "splitting rotation dimensions into bands so long-range angles stretch without blurring local syntax"}], "evidence": {"source": "research/deep-surveys/positional-embeddings-rope-to-1m-context.md", "source_sha256": "93180d73d60ac0d686a1f113a9f6e3f10e684a64bc964c5d407ae61e64bd7921", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/positional-embeddings-rope-to-1m-context-2026.md: Raschka Nov 15, 2026 RoPE guide; arXiv:2104.09864; arXiv:2309.00071; Meta Muse Glimmer 1.5 1M-token context.", "labs/lab02_positional_embeddings.py: At 1M tokens, unscaled RoPE drops to 0.0032 fidelity while YaRN preserves 0.715 (223.44x higher)."], "what_proof_does_not_establish": "Does not prove that nominal 1M-token window support yields flat multi-hop reasoning accuracy across all positions."}, "challenge": "A vendor advertises 1M-token context by linearly scaling all RoPE frequencies. Measuring local code syntax accuracy alongside 1M-token retrieval exposes whether uniform stretching blurred nearby token order.", "transfer": {"scenario": "A logistics map compresses a 1,000-mile highway onto a 10-inch screen by shrinking every street block uniformly.", "question": "Why do turn-by-turn neighborhood instructions fail, and how does band-split scaling fix it?"}, "rubric": {"strong": "Explains that uniform shrinking destroys fine local resolution and prescribes keeping local scale sharp while compressing only long-range coordinates.", "partial": "Notes that details disappear when zoomed out without linking to multi-band frequency scaling.", "misconception": "Assumes increasing screen brightness or raw data size fixes uniform coordinate compression."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:pretraining-scaling-vs-rlvr-inflection", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why did reasoning benchmarks jump faster than base model loss after GPT-4o?", "question_and_purpose": "How do continued pre-training loss reductions, verifiable-reward post-training, and extra decode tokens each contribute to benchmark gains?", "prior_understanding": "unknown", "everyday_words": ["base", "loss", "check", "tokens", "gap"], "layer_1_plain_answer": "Pre-training loss measures how accurately a base model predicts the next word across broad text. After GPT-4o, reasoning models added verifiable-reward training and spent ten to fifty times more decode tokens per problem. Benchmarks with exact checkers jumped sharply, while unscored everyday tasks improved much more slowly. Separating these three forces prevents false buying decisions.", "why_ladder": {"what_changed": "Decomposing total benchmark gains into base pre-training log-perplexity, verifiable-reward weight updates (RLVR), and inference-time decode token expansion.", "why_it_helps": "Separating base-model loss from post-training and token budget reveals whether a score jump transfers to unscored real-world workflows or stays narrow to scored math and coding tests.", "why_that_matters": "Organizations that buy models strictly on composite verifiable benchmarks risk overpaying when their actual workload lacks automated checkers.", "fundamental_limit": "incentive_or_proxy_gap", "simple_picture": "A student improves both general reading skill and timed math-drill practice while getting five times longer on the exam; only separate tests show which factor raised the score.", "disproof_test": "Hold a base checkpoint fixed and evaluate Base, SFT, RLVR at matched tokens, and RLVR at 25x tokens on both verifiable coding tests and unscored enterprise case files; if unscored gains match verifiable gains equally, proxy skew is absent."}, "familiar_situation": {"example": "A factory tracks defect rates on one automated laser gauge while ignoring manual assembly steps that have no sensor.", "what_analogy_does_not_preserve": "In language models, verifiable post-training can still transfer some general planning habits to unscored tasks, just at a lower rate than on scored benchmarks."}, "concepts": [{"word": "base", "meaning": "The model weights produced by next-token pre-training before post-training."}, {"word": "loss", "meaning": "Per-token prediction error measured on held-out text."}, {"word": "check", "meaning": "An automated program that verifies whether a final answer is exact."}, {"word": "tokens", "meaning": "Total intermediate and final word pieces generated per question."}, {"word": "gap", "meaning": "The difference between scored benchmark gains and unscored real-work gains."}], "relationships": ["Lower base pre-training loss raises the ceiling for all downstream post-training stages.", "Verifiable rewards and extra decode tokens push scored benchmarks upward faster than unscored work.", "Fixed-base ablations isolate weight gains from test-time token inflation."], "mechanism": ["Record held-out log-perplexity of the pre-trained base checkpoint.", "Apply verifiable-reward post-training on math and code checkers.", "Compare accuracy at matched output token budgets versus expanded reasoning budgets.", "Score the same checkpoints on held-out unscored workflow rubrics to measure transfer."], "boundary": "Without fixed-base stage controls, public leaderboard charts confound base pre-training, post-training methods, and inference token budgets on one axis.", "precise_terms": [{"term": "Reinforcement Learning with Verifiable Rewards (RLVR)", "plain_anchor": "training loop that updates model weights using exact pass/fail checks from code or math verifiers"}, {"term": "Log-Perplexity", "plain_anchor": "per-token prediction loss on held-out text before post-training"}], "evidence": {"source": "research/deep-surveys/pretraining-scaling-vs-rlvr-inflection.md", "source_sha256": "336c41cbcd2f7118936ea7b18bd414d37f701ce62dc5be96d75ed57f1a4b7eb0", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/pretraining-scaling-vs-rlvr-inflection-2026.md: Raschka Nov 23 & Dec 9, 2026 analyses; Chinchilla arXiv:2203.15556; DeepSeek-R1 arXiv:2501.12948.", "labs/lab03_pretraining_vs_rlvr.py: +33.76 pts verifiable lift vs +12.35 pts unscored lift (2.73x proxy skew)."], "what_proof_does_not_establish": "Does not prove that pre-training scaling has stopped or that RLVR offers zero transfer to unscored tasks."}, "challenge": "A benchmark chart shows a 30-point jump over last year's model. Normalizing by decode tokens per answer and testing on unscored enterprise files separates genuine base progress from token-budget expansion.", "transfer": {"scenario": "A medical clinic chooses a new triage model because its public math-competition score jumped 35 points.", "question": "Why might the clinic see only a tiny gain on messy patient charts, and what test should they run first?"}, "rubric": {"strong": "Identifies verifiable-task proxy skew and decode-token inflation, and recommends testing matched-budget accuracy on real de-identified patient case files.", "partial": "Notes that math tests differ from medicine without diagnosing RLVR proxy skew or token normalization.", "misconception": "Assumes any 35-point leaderboard jump transfers one-for-one to clinical documentation."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:rlvr-verifiable-rewards-and-test-time-compute", "kind": "domain_synthesis", "domain_id": "llm-architecture-and-reasoning-concepts-research", "title": "Why do reasoning models sometimes burn 256,000 tokens and still fail a simple puzzle?", "question_and_purpose": "How do verifiable reward loops teach reasoning, and why must test-time compute budgets include stuck-detection and deterministic solver handoff?", "prior_understanding": "unknown", "everyday_words": ["check", "loop", "stuck", "cutoff", "tool"], "layer_1_plain_answer": "Verifiable reward training grades candidate solutions with exact code tests or math checkers instead of human guesses. Giving a model extra thinking tokens helps when each step narrows the search. When a model enters a repetitive dead end, extra tokens burn hours without solving the puzzle. Stopping stuck chains early and calling a deterministic solver saves compute and raises accuracy.", "why_ladder": {"what_changed": "Combining verifiable-reward training (GRPO/RLVR) with bounded test-time budgets, stuck detectors, and deterministic solver delegation.", "why_it_helps": "Exact verifier signals eliminate subjective reward hacking during training, while runtime stuck cutoffs halt non-productive token loops and route hard constraint search to fast exact tools.", "why_that_matters": "Unbounded reasoning chains waste massive GPU budgets on tasks that classical constraint solvers finish in milliseconds.", "fundamental_limit": "feedback_or_delay", "simple_picture": "A mechanic spends two minutes checking a stuck bolt by hand, then stops and grabs a torque wrench instead of pulling for five hours.", "disproof_test": "Compare unbounded 256K-token reasoning rollouts against a 12K-token stuck detector with deterministic solver handoff on 100 constraint puzzles; if unbounded chains match both solve rate and compute cost, stuck cutoffs are unnecessary."}, "familiar_situation": {"example": "A navigation app switches to an offline shortest-path graph search when trial-and-error detours keep circling the same block.", "what_analogy_does_not_preserve": "In open-ended reasoning without a deterministic solver, stuck cutoffs must escalate to human review or alternative retrieval rather than a constraint engine."}, "concepts": [{"word": "check", "meaning": "An exact automated test returning pass or fail."}, {"word": "loop", "meaning": "Repeating similar reasoning steps without reducing remaining error."}, {"word": "stuck", "meaning": "A state where extra generated tokens produce zero measurable progress."}, {"word": "cutoff", "meaning": "A hard token or progress limit that stops runaway generation."}, {"word": "tool", "meaning": "A deterministic solver or program invoked when exact search is needed."}], "relationships": ["Deterministic checks supply noise-free training rewards for reasoning rollouts.", "Test-time compute improves accuracy only while intermediate steps reduce uncertainty.", "Stuck cutoffs paired with solver handoff multiply accuracy per compute dollar."], "mechanism": ["Generate multiple candidate reasoning traces per training prompt.", "Score each trace with an isolated compiler, unit test, or exact math verifier.", "Update weights toward passing traces using group-relative advantage (GRPO).", "At inference time, monitor progress and trigger deterministic tool handoff at the stuck cutoff."], "boundary": "RLVR requires tasks with verifiable outcomes; applying it where no exact checker exists reintroduces proxy reward hacking.", "precise_terms": [{"term": "Group Relative Policy Optimization (GRPO)", "plain_anchor": "updating model weights by comparing verified scores across a group of candidate rollouts without a separate critic network"}, {"term": "Test-Time Compute Scaling", "plain_anchor": "spending extra decode or search steps during inference to raise solve probability"}], "evidence": {"source": "research/deep-surveys/rlvr-verifiable-rewards-and-test-time-compute.md", "source_sha256": "78a21886efdbacfde12bad9fedf42b1dcc3f16a47ef8c86d7b04f9ba865a202d", "inspection_scope": "complete_source_read", "source_spans": ["raw-material/frontier-sources/rlvr-verifiable-rewards-and-test-time-compute-2026.md: Raschka Oct 25 Qwen3 series; rlvrbook.com; GRPO arXiv:2402.03300; Nov 25 Sudoku 256K-token failure (6/10 failed).", "labs/lab06_rlvr_and_test_time_budget.py: Unbounded solved 39/100 at 158,134.9 mean tokens; 12K stuck cutoff + solver handoff solved 100/100 at 9,416.9 mean tokens (16.79x less token compute)."], "what_proof_does_not_establish": "Does not prove that every reasoning problem has a compact deterministic solver available for handoff."}, "challenge": "A team raises the max reasoning token cap from 16K to 256K to fix hard failures. Measuring marginal solve rate per 10K tokens exposes where runaway loops burn budget with zero gain.", "transfer": {"scenario": "An automated tax assistant spends 40,000 tokens trying to balance a multi-state ledger by hand and times out.", "question": "Why did raising the token limit fail, and what hybrid architecture solves it?"}, "rubric": {"strong": "Identifies non-productive token looping and prescribes a low stuck cutoff that delegates arithmetic balancing to a deterministic accounting solver.", "partial": "Suggests shortening the prompt without naming deterministic tool delegation.", "misconception": "Assumes doubling the token limit again will guarantee exact arithmetic convergence."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": [{"lab_id": "lab01_looped_transformers", "topic": "Looped Transformers and Weight-Reuse Depth Scaling", "fundamental_limit": "waiting_or_movement", "metrics": {"base_layers": 78, "looped_layer_passes": 106, "per_token_work_multiplier": 1.359, "weight_memory_saved_vs_106_unique_pct": 26.42, "mmlu_work_per_correct_delta_pct": 10.43, "aime_work_per_correct_delta_pct": 7.8}, "takeaway": "Reusing 28 middle layers saves 26.42% weight memory vs. 106 unique layers and cuts AIME25 work per correct answer by 7.8%, but spends +10.43% more total layer work on MMLU-Pro because each token costs 1.36x depth."}, {"lab_id": "lab02_positional_embeddings", "topic": "Positional Embeddings from RoPE to 1M-Token Context", "fundamental_limit": "boundary_constraint", "metrics": {"train_context_tokens": 8192, "absolute_1m_fidelity": 0.05, "unscaled_rope_128k_fidelity": 0.0543, "unscaled_rope_1m_fidelity": 0.0032, "yarn_128k_fidelity": 0.8347, "yarn_1m_fidelity": 0.715, "yarn_vs_unscaled_rope_1m_multiplier": 223.44}, "takeaway": "At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032, while YaRN band scaling preserves 0.715 (223.44x higher relative attention fidelity)."}, {"lab_id": "lab03_pretraining_vs_rlvr", "topic": "Pre-Training Scaling Laws vs. RLVR Benchmark Inflection", "fundamental_limit": "incentive_or_proxy_gap", "metrics": {"base_v1_verifiable_score": 52.0, "base_v2_pretraining_only_score": 60.06, "rlvr_1x_tokens_verifiable_score": 71.56, "rlvr_25x_tokens_verifiable_score": 85.76, "unscored_workflow_total_lift_pts": 12.35, "verifiable_total_lift_pts": 33.76, "verifiable_to_unscored_skew_ratio": 2.73}, "takeaway": "Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts, but unscored enterprise tasks gain only +12.35 pts (2.73x proxy skew)."}, {"lab_id": "lab04_dense_vs_moe_latency", "topic": "Dense vs. Sparse MoE Serving and the Tokens-Per-Second Trap", "fundamental_limit": "waiting_or_movement", "metrics": {"dense_raw_tok_s": 21.33, "moe_raw_tok_s": 90.0, "moe_raw_speed_multiplier": 4.22, "dense_tokens_per_task": 1860, "moe_tokens_per_task": 6882, "dense_wall_clock_s": 87.2, "moe_wall_clock_s": 76.47, "dense_spec_wall_clock_s": 34.88, "moe_spec_wall_clock_s": 38.23, "dense_spec_wall_time_advantage_pct": 8.76}, "takeaway": "Sparse MoE streams 4.22x faster (90.0 vs. 21.33 tok/s), but emitting 3.7x more tokens erases nearly the entire wall-clock gap (76.47s vs. 87.2s); with 2.5x speculative decoding, the concise dense model finishes 8.76% faster (34.88s vs. 38.23s)."}, {"lab_id": "lab05_kv_cache_compression", "topic": "KV-Cache Compression, GQA, MLA, and Long-Context Memory", "fundamental_limit": "waiting_or_movement", "metrics": {"free_kv_hbm_gb": 48.0, "mha_128k_gb_per_seq": 256.0, "gqa_128k_gb_per_seq": 32.0, "mla_128k_gb_per_seq": 9.0, "mha_1m_gb_per_seq": 2048.0, "mla_1m_gb_per_seq": 72.0, "mha_128k_max_batch": 0, "gqa_128k_max_batch": 1, "mla_128k_max_batch": 5, "mla_vs_mha_compression_x": 28.44}, "takeaway": "At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent fits), GQA fits 1 sequences (32.0 GB), and MLA cuts KV cache 28.44x to 9.0 GB (5 concurrent sequences; 1M context fits in 72.0 GB vs. 2048.0 GB)."}, {"lab_id": "lab06_rlvr_and_test_time_budget", "topic": "RLVR Verifiable Rewards and Bounded Test-Time Compute", "fundamental_limit": "feedback_or_delay", "metrics": {"puzzles_tested": 100, "unbounded_solved": 39, "unbounded_mean_tokens": 158134.9, "guarded_solved": 100, "guarded_mean_tokens": 9416.9, "deterministic_tool_handoffs": 61, "token_compute_reduction_x": 16.79}, "takeaway": "Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens; a 12K-token stuck detector with deterministic solver handoff solved 100/100 while cutting token compute 16.79x."}, {"lab_id": "lab07_open_weight_lag_economics", "topic": "Open-Weight Frontier Lag and Self-Hosted Economics", "fundamental_limit": "sample_support", "metrics": {"open_weight_lag_days_range": "71-177", "api_cost_per_m_tokens_usd": 10.0, "self_hosted_5pct_util_usd_per_m": 55.56, "self_hosted_45pct_util_usd_per_m": 6.17, "breakeven_utilization_pct": 27.78, "monthly_api_spend_usd": 28382.4, "monthly_self_hosted_spend_usd": 17520.0, "monthly_cost_savings_pct": 38.27}, "takeaway": "At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API), but above 27.78% utilization open weights break even—cutting monthly spend by 38.27% at 45% utilization ($17520.0 vs. $28382.4)."}, {"lab_id": "lab08_harness_eval_and_autofa", "topic": "Automated Failure Analysis (AutoFA) and Harness Evaluation", "fundamental_limit": "information", "metrics": {"total_failed_traces": 500, "manual_spot_check_sample": 15, "manual_root_causes_found": 5, "autofa_root_causes_found": 6, "manual_rare_clusters_found_of_2": 1, "autofa_rare_clusters_found_of_2": 2, "harness_share_of_total_gain_pct": 27.33}, "takeaway": "AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs. 1/2 from manual spot-checks), while fixed-base stage attribution proved 27.33% of total gain came from the harness rather than weights."}]};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function limitSvg(limit, title) {
+  const key = LIMITS.includes(limit) ? limit : "boundary_constraint";
+  const plates = {
+    information: {
+      caption: "Information limit: what is measured clearly vs. what stays hidden behind noise",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of information limit for ${esc(title)}: noisy inputs pass through a filter into clean verified signal while missing facts remain in a dashed rust box.">
+        <rect x="24" y="28" width="140" height="94" rx="6" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <text x="94" y="54" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--font-mono)">RAW CLAIMS</text>
+        <path d="M44 76 L62 66 L78 86 L96 68 L114 88 L134 72 L146 80" fill="none" stroke="var(--muted)" stroke-width="2"/>
+        <path d="M168 75 L234 75" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="4 3"/>
+        <polygon points="244,24 316,52 316,98 244,126" fill="var(--plate-top)" stroke="var(--rust)" stroke-width="2"/>
+        <text x="278" y="79" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">CHECK</text>
+        <path d="M320 62 L384 62" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="390" y="34" width="110" height="54" rx="6" fill="var(--plate-top)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="445" y="58" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">PINNED SIGNAL</text>
+        <text x="445" y="75" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">verified bytes</text>
+        <rect x="518" y="34" width="100" height="82" rx="6" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="568" y="68" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">UNOBSERVED</text>
+        <text x="568" y="86" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">held out</text>
+      </svg>`
+    },
+    waiting_or_movement: {
+      caption: "Waiting & movement limit: fast work queues behind a narrow transfer or handoff gate",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of waiting and movement limit for ${esc(title)}: three wide work blocks queue behind one narrow rust bottleneck gate before output.">
+        <rect x="28" y="36" width="54" height="78" rx="4" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <rect x="92" y="36" width="54" height="78" rx="4" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <rect x="156" y="36" width="54" height="78" rx="4" fill="var(--plate-top)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="119" y="132" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--font-mono)">QUEUED WORK / CAPITAL</text>
+        <path d="M214 75 L268 75" stroke="var(--rust)" stroke-width="2.5"/>
+        <rect x="272" y="22" width="108" height="32" rx="4" fill="var(--rust)"/>
+        <rect x="272" y="96" width="108" height="32" rx="4" fill="var(--rust)"/>
+        <rect x="272" y="60" width="108" height="30" rx="4" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="326" y="79" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">NARROW GATE</text>
+        <path d="M386 75 L452 75" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="460" y="48" width="152" height="54" rx="6" fill="var(--plate-top)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="536" y="72" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">ACTUAL THROUGHPUT</text>
+        <text x="536" y="89" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">paced by slowest move</text>
+      </svg>`
+    },
+    feedback_or_delay: {
+      caption: "Feedback & delay limit: late error signals arrive after the system has already drifted",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of feedback and delay limit for ${esc(title)}: an action box sends output forward while a dashed rust return loop shows delayed correction.">
+        <rect x="34" y="34" width="136" height="52" rx="6" fill="var(--plate-top)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="102" y="64" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">DECISION (t = 0)</text>
+        <path d="M170 60 L276 60" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="280" y="34" width="142" height="52" rx="6" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <text x="351" y="64" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">REAL-WORLD EFFECT</text>
+        <path d="M422 60 L506 60" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="510" y="34" width="102" height="52" rx="6" fill="var(--plate-top)" stroke="var(--rust)" stroke-width="2"/>
+        <text x="561" y="57" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">LATE SIGNAL</text>
+        <text x="561" y="73" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">t = +delay</text>
+        <path d="M561 86 L561 124 L102 124 L102 88" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="332" y="117" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">DELAY GAP → OVERSHOOT IF UNCHECKED</text>
+      </svg>`
+    },
+    sample_support: {
+      caption: "Sample support limit: thick evidence in common cases, thin or missing evidence in the tail",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of sample support limit for ${esc(title)}: tall solid bars in the center drop into a dashed rust empty zone in the rare tail.">
+        <line x1="36" y1="118" x2="604" y2="118" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <rect x="64" y="78" width="48" height="40" rx="3" fill="var(--plate-fill)" stroke="var(--line-strong)"/>
+        <rect x="124" y="42" width="48" height="76" rx="3" fill="var(--plate-top)" stroke="var(--ink)"/>
+        <rect x="184" y="28" width="48" height="90" rx="3" fill="var(--plate-top)" stroke="var(--ink)"/>
+        <rect x="244" y="48" width="48" height="70" rx="3" fill="var(--plate-fill)" stroke="var(--line-strong)"/>
+        <rect x="304" y="84" width="48" height="34" rx="3" fill="var(--plate-fill)" stroke="var(--line-strong)"/>
+        <rect x="384" y="44" width="198" height="74" rx="6" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="208" y="138" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--font-mono)">DENSE OBSERVED CASES</text>
+        <text x="483" y="77" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">THIN / UNSEEN TAIL</text>
+        <text x="483" y="95" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">averages hide rare breaks</text>
+      </svg>`
+    },
+    boundary_constraint: {
+      caption: "Boundary constraint limit: a hard physical, legal, or math wall that cannot be crossed",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of boundary constraint limit for ${esc(title)}: solid feasible bars stay inside a vertical rust boundary wall while forbidden region is dashed.">
+        <rect x="36" y="34" width="320" height="86" rx="6" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <text x="196" y="68" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700" font-family="var(--font-mono)">FEASIBLE ZONE</text>
+        <text x="196" y="88" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">budget, power, covenant, or conservation holds</text>
+        <line x1="382" y1="20" x2="382" y2="132" stroke="var(--rust)" stroke-width="4"/>
+        <text x="382" y="14" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700" font-family="var(--font-mono)">HARD WALL</text>
+        <rect x="404" y="34" width="200" height="86" rx="6" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="504" y="68" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">BLOCKED / BREACH</text>
+        <text x="504" y="88" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">must hold, reserve, or stop</text>
+      </svg>`
+    },
+    incentive_or_proxy_gap: {
+      caption: "Incentive & proxy gap: what the easy score rewards vs. what the real outcome needs",
+      svg: `<svg viewBox="0 0 640 150" role="img" aria-label="Diagram of incentive or proxy gap for ${esc(title)}: a tall proxy pillar rises above a shorter real-outcome pillar with a rust gap bracket between them.">
+        <line x1="48" y1="122" x2="592" y2="122" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <rect x="96" y="28" width="150" height="94" rx="5" fill="var(--plate-top)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="171" y="68" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">MEASURED PROXY</text>
+        <text x="171" y="86" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">what gets paid or scored</text>
+        <rect x="394" y="72" width="150" height="50" rx="5" fill="var(--plate-fill)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <text x="469" y="96" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700" font-family="var(--font-mono)">REAL OUTCOME</text>
+        <text x="469" y="111" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-mono)">what owners actually need</text>
+        <rect x="394" y="28" width="150" height="40" rx="5" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="469" y="52" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700" font-family="var(--font-mono)">UNCOVERED GAP</text>
+        <path d="M254 48 L386 48" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3"/>
+      </svg>`
+    }
+  };
+  const chosen = plates[key];
+  return `<figure class="plate">${chosen.svg}<figcaption><span>${esc(chosen.caption)}</span><span>Limit: ${esc(key.replace(/_/g, " "))}</span></figcaption></figure>`;
+}
+
+function formatTerms(terms) {
+  if (!Array.isArray(terms) || !terms.length) {
+    return '<p class="meta">No formal terms listed for this packet.</p>';
+  }
+  return '<div class="term-grid">' + terms.map(item => {
+    if (typeof item === "string") return `<div class="term-card"><strong>${esc(item)}</strong></div>`;
+    const term = item.term || item.name || "Term";
+    const plain = item.plain_anchor || item.plain_meaning || item.meaning || item.anchor || "";
+    return `<div class="term-card"><strong>${esc(term)}</strong><span class="meta">${esc(plain)}</span></div>`;
+  }).join("") + '</div>';
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed, wl.why_it_helps].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const ch = p.challenge || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const ev = p.evidence || {};
+    const rev = p.revision_data || {};
+    const words = Array.isArray(p.everyday_words) ? p.everyday_words : [];
+    const id = p.id || p.title || String(idx);
+    const sha = p.source_sha256 ? String(p.source_sha256).slice(0, 16) + "…" : "Unpinned";
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "16px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc((wl.fundamental_limit || "limit").replace(/_/g, " "))}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Plain Words &amp; 5-Rung Why-Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal Terms &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        ${limitSvg(wl.fundamental_limit, p.title || id)}
+        <p><strong>Everyday puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        ${words.length ? `<div class="row" style="margin:8px 0 10px"><span class="meta">Everyday words used:</span>${words.map(w => `<span class="pill pill--word">${esc(w)}</span>`).join("")}</div>` : ""}
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        ${p.answer_changing_condition ? `<div class="callout"><strong>When the answer changes:</strong> ${esc(p.answer_changing_condition)}</div>` : ""}
+        <p class="eyebrow" style="margin-top:12px">Deep Why-Ladder (5 questions down to the fundamental limit)</p>
+        <ol class="ladder">
+          <li><b>1 · What actually changed?</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why does that help?</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why does that matter?</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · What simple picture shows it?</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · What test would prove this wrong?</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <div class="split">
+          <div class="box">
+            <p class="eyebrow">Familiar analogy</p>
+            <p style="margin:6px 0 0">${esc(fam.example || "")}</p>
+          </div>
+          <div class="box box--warn">
+            <p class="eyebrow">Where the analogy breaks</p>
+            <p style="margin:6px 0 0">${esc(fam.what_analogy_does_not_preserve || "")}</p>
+          </div>
+        </div>
+        ${ch.objection ? `<div class="box" style="margin-bottom:12px"><p class="eyebrow">Common objection &amp; check</p><p style="margin:6px 0 4px"><strong>Objection:</strong> ${esc(ch.objection)}</p><p style="margin:0"><strong>Check:</strong> ${esc(ch.check || "")}</p></div>` : ""}
+        <div class="box">
+          <p class="eyebrow">Unfamiliar transfer puzzle</p>
+          <p style="margin:6px 0 4px">${esc(tr.scenario || "")}</p>
+          <p style="margin:0"><em>${esc(tr.question || "")}</em></p>
+          <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+          <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+            <div class="rubric">
+              <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+              <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+              <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <span class="meta">Self-grade:</span>
+              <button type="button" class="pill" data-grade="strong">Strong</button>
+              <button type="button" class="pill" data-grade="partial">Partial</button>
+              <button type="button" class="pill" data-grade="review">Review again</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p class="eyebrow">Formal terms anchored to plain meanings</p>
+        ${formatTerms(p.precise_terms)}
+        <div class="box">
+          <p class="eyebrow">Pinned source provenance &amp; evidence boundary</p>
+          <div class="prov-grid">
+            <div class="metric">Source path<b>${esc(p.source || "—")}</b></div>
+            <div class="metric">Source SHA-256<b title="${esc(p.source_sha256 || "")}">${esc(sha)}</b></div>
+            <div class="metric">Inspection scope<b>${esc(p.inspection_scope || "selected_sections_read")}</b></div>
+            <div class="metric">Claims allowed<b>${esc(rev.claims_allowed === true ? "true" : "false")}</b></div>
+          </div>
+          ${ev.what_proof_does_not_establish ? `<p class="meta" style="margin:10px 0 0"><strong>What this source does not prove:</strong> ${esc(ev.what_proof_does_not_establish)}</p>` : ""}
+        </div>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const entries = Object.entries(lab.metrics || {}).slice(0, 6);
+    const nums = entries.map(([, v]) => typeof v === "number" && Number.isFinite(v) ? Math.abs(v) : 0);
+    const maxNum = Math.max(...nums, 1);
+    const metrics = entries.map(([k, v]) => {
+      const pct = typeof v === "number" && Number.isFinite(v) ? Math.max(6, Math.round((Math.abs(v) / maxNum) * 100)) : 0;
+      const bar = pct ? `<div class="mbar"><span style="width:${pct}%"></span></div>` : "";
+      return `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b>${bar}</div>`;
+    }).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc((lab.fundamental_limit || "lab").replace(/_/g," "))}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta"><code>${esc(lab.lab_id || "")}.py</code></div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>

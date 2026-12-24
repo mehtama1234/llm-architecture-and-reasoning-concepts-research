@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big-Picture Whitepaper · Modern LLM Architecture &amp; Reasoning</title>
+  <style>
+:root {
+  --cream: #f4ede1;
+  --sheet: #fbf8f2;
+  --espresso: #3a2e26;
+  --ink: #241c17;
+  --muted: #5e5045;
+  --rust: #9b4019;
+  --crema: #e3b98f;
+  --forest: #266541;
+  --border: #dccfba;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #efe6d7; padding: 2px 6px; border-radius: 4px; font-family: Consolas, ui-monospace, monospace; font-size: 0.9em; }
+.topbar { background: var(--espresso); color: var(--cream); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar .brand { font-weight: 700; letter-spacing: 0.02em; font-size: 1.05rem; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+.topbar nav a { color: var(--crema); font-weight: 600; }
+.topbar nav a.active { color: #ffffff; text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+.hero { background: var(--sheet); border: 1px solid var(--border); border-top: 5px solid var(--rust); border-radius: 10px; padding: 28px; margin-bottom: 28px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; color: var(--rust); margin: 0 0 8px; }
+h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--espresso); line-height: 1.2; }
+h2 { margin: 32px 0 12px; font-size: 1.45rem; color: var(--espresso); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--espresso); }
+.draft-bar { display: inline-block; background: #efe6d7; border: 1px solid var(--crema); color: var(--espresso); padding: 6px 12px; border-radius: 6px; font-size: 0.84rem; margin-top: 8px; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
+.step-card { background: var(--sheet); border: 1px solid var(--border); border-left: 4px solid var(--forest); border-radius: 8px; padding: 16px; }
+.step-num { font-size: 0.78rem; font-weight: 700; color: var(--forest); text-transform: uppercase; margin-bottom: 4px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.pill { background: var(--sheet); border: 1px solid var(--border); color: var(--espresso); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+.pill[aria-pressed="true"] { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.module-card { background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.module-card.hidden { display: none; }
+.module-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.week-badge { font-size: 0.78rem; font-weight: 700; color: var(--rust); text-transform: uppercase; }
+.limit-badge { font-size: 0.75rem; font-family: Consolas, monospace; background: #e8f3ec; color: var(--forest); border: 1px solid #b5d5c1; padding: 2px 8px; border-radius: 999px; }
+.metric-strip { background: #f4ede1; border-left: 3px solid var(--rust); padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; }
+.plates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 16px; }
+.plate-card { background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 0; }
+.plate-card img { width: 100%; height: auto; display: block; }
+.plate-card figcaption { padding: 14px; font-size: 0.9rem; }
+.table-scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: #efe6d7; color: var(--espresso); font-weight: 700; }
+.tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 6px; }
+.tag-lab { background: #e8f3ec; color: var(--forest); }
+.tag-paper { background: #f3e4d8; color: var(--rust); }
+.tag-outlook { background: #3a2e26; color: var(--crema); }
+.site-footer { background: var(--espresso); color: var(--crema); padding: 18px 24px; font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.site-footer a { color: #ffffff; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LLM Architecture &amp; Reasoning · Whitepaper</div>
+    <nav>
+      <a href="index.html">Portal</a>
+      <a href="whitepaper.html" class="active">Whitepaper</a>
+      <a href="deck.html">16-Slide Deck</a>
+      <a href="learn.html">Active Workbench</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Signal-Desk OS · First-Principles Synthesis</p>
+      <h1>Modern LLM Architecture, Post-Training, and Reasoning</h1>
+      <p>Grounded in 66 SHA-256-pinned primary sources (58 LinkedIn practitioner posts from Sebastian Raschka, RLVR, and NVIDIA AutoFA + 8 frontier briefs) and 8 deterministic Zero-GPU labs.</p>
+      <div class="draft-bar"><code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code></div>
+    </section>
+
+    <h2>Start Here: How Modern Language Models Scale (In 5 Plain Steps)</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">Step 1 · Order</div>Band-scaled rotary angles (RoPE/YaRN) keep word distances clear up to 1M tokens.</div>
+      <div class="step-card"><div class="step-num">Step 2 · Weights</div>Dense, sparse MoE, and looped layers trade stored memory against per-token depth.</div>
+      <div class="step-card"><div class="step-num">Step 3 · Memory</div>GQA and MLA compress KV caches up to 28.44x so long contexts fit in GPU HBM.</div>
+      <div class="step-card"><div class="step-num">Step 4 · Checks</div>RLVR trains on exact verifiers while stuck cutoffs stop 256K-token runaway loops.</div>
+      <div class="step-card"><div class="step-num">Step 5 · Economics</div>Wall-clock seconds per answer, utilization breakeven, and AutoFA clustering govern production.</div>
+    </div>
+
+    <h2>Architectural Plates (Zero-Text 2.5D Diagrams)</h2>
+    <div class="plates-grid">
+      <figure class="plate-card"><img src="assets/llm_looped_transformer_25d.jpg" alt="2.5D diagram comparing a deep linear layer stack with a compact looped transformer reusing middle layers"><figcaption><strong>Plate 1: Looped Layer Reuse</strong> — Reusing middle weights saves 26.42% memory versus 106 unique layers while adding 1.36x depth per token.</figcaption></figure>
+      <figure class="plate-card"><img src="assets/llm_dense_vs_moe_25d.jpg" alt="2.5D diagram contrasting a monolithic dense block against routed sparse mixture-of-experts tiles"><figcaption><strong>Plate 2: Dense vs. Sparse MoE</strong> — Sparse routing streams 4.22x faster raw tok/s, but concise dense models with speculative decoding win wall-clock latency.</figcaption></figure>
+      <figure class="plate-card"><img src="assets/llm_rlvr_verifier_25d.jpg" alt="2.5D diagram of candidate reasoning paths passing through green inspection gates and copper rejection chutes"><figcaption><strong>Plate 3: RLVR Inspection Gates</strong> — Isolated verifiable checkers feed passing traces back to weights and eject invalid paths immediately.</figcaption></figure>
+    </div>
+
+    <h2>Verified Cross-Stack Metrics Chart (<span class="tag tag-lab">Lab Check</span>)</h2>
+    <div style="background:var(--sheet);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px;">
+      <svg viewBox="0 0 880 250" width="100%" role="img" aria-label="Bar chart of verified lab gains across KV compression, runaway token reduction, and self-hosted savings">
+        <rect x="0" y="0" width="880" height="250" fill="#fbf8f2"/>
+        <text x="20" y="28" font-size="15" font-weight="700" fill="#3a2e26">VERIFIED ZERO-GPU LAB INTERVENTION GAINS (LABS 01-08)</text>
+        <line x1="20" y1="38" x2="860" y2="38" stroke="#dccfba" stroke-width="1.5"/>
+        <text x="20" y="72" font-size="13" fill="#241c17">Lab 05 · MLA KV Compression (28.44x)</text>
+        <rect x="330" y="57" width="460" height="20" rx="4" fill="#266541"/>
+        <text x="800" y="72" font-size="13" font-weight="700" fill="#266541">28.44x</text>
+        <text x="20" y="114" font-size="13" fill="#241c17">Lab 06 · Stuck Cutoff Token Reduction (16.79x)</text>
+        <rect x="330" y="99" width="272" height="20" rx="4" fill="#9b4019"/>
+        <text x="612" y="114" font-size="13" font-weight="700" fill="#9b4019">16.79x</text>
+        <text x="20" y="156" font-size="13" fill="#241c17">Lab 07 · Self-Hosted Monthly Cost Cut (38.27%)</text>
+        <rect x="330" y="141" width="190" height="20" rx="4" fill="#266541"/>
+        <text x="530" y="156" font-size="13" font-weight="700" fill="#266541">-38.27%</text>
+        <text x="20" y="198" font-size="13" fill="#241c17">Lab 01 · Looped Weight Memory Saved (26.42%)</text>
+        <rect x="330" y="183" width="132" height="20" rx="4" fill="#9b4019"/>
+        <text x="472" y="198" font-size="13" font-weight="700" fill="#9b4019">-26.42%</text>
+        <text x="20" y="236" font-size="12" fill="#5e5045">Source: data/exports/lab-verification-results.json (8 deterministic CPU labs, 8/8 passing)</text>
+      </svg>
+    </div>
+
+    <h2>Master Lab Verification Ledger (<span class="tag tag-lab">Lab Check</span>)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Module &amp; Lab</th><th>Fundamental Limit</th><th>Baseline</th><th>Verified Intervention</th><th>Key Gain</th></tr></thead>
+        <tbody><tr><td><strong>Looped Transformers & Depth Reuse</strong><br><code>lab01_looped_transformers</code></td><td><code>waiting_or_movement</code></td><td>106 unique layers (0% weight saved); MMLU-Pro +10.43% work/correct</td><td>78 weights -> 106 passes: 26.42% weight memory saved; AIME25 -7.8% work/correct</td><td><strong>26.42% weight saved; task-dependent work/correct</strong></td></tr>
+<tr><td><strong>Positional Embeddings (RoPE -> 1M)</strong><br><code>lab02_positional_embeddings</code></td><td><code>boundary_constraint</code></td><td>Unscaled RoPE at 1M tokens: 0.0032 fidelity (abs: 0.05)</td><td>YaRN band scaling at 1M tokens: 0.715 fidelity (128K: 0.8347)</td><td><strong>223.44x higher 1M-token attention fidelity</strong></td></tr>
+<tr><td><strong>Pre-Training Scaling vs. RLVR Inflection</strong><br><code>lab03_pretraining_vs_rlvr</code></td><td><code>incentive_or_proxy_gap</code></td><td>Base v1 verifiable 52.0; unscored lift +12.35 pts</td><td>Base v2 + RLVR + 25x tokens: 85.76 (+33.76 pts verifiable)</td><td><strong>2.73x verifiable-to-unscored proxy skew</strong></td></tr>
+<tr><td><strong>Dense vs. MoE & Tokens-Per-Second Trap</strong><br><code>lab04_dense_vs_moe_latency</code></td><td><code>waiting_or_movement</code></td><td>MoE 90.0 tok/s (4.22x raw) but 6,882 tok -> 76.47s (spec: 38.23s)</td><td>Dense 21.33 tok/s, 1,860 tok -> 87.2s; with 2.5x DFlash-2 -> 34.88s</td><td><strong>8.76% faster wall-clock with concise dense + spec</strong></td></tr>
+<tr><td><strong>KV-Cache Compression (GQA & MLA)</strong><br><code>lab05_kv_cache_compression</code></td><td><code>waiting_or_movement</code></td><td>MHA at 128K: 256.0 GB/seq (0 fit in 48 GB free HBM)</td><td>GQA: 32.0 GB (1 fit); MLA: 9.0 GB (5 fit; 1M fits in 72.0 GB)</td><td><strong>28.44x KV memory compression</strong></td></tr>
+<tr><td><strong>RLVR & Bounded Test-Time Compute</strong><br><code>lab06_rlvr_and_test_time_budget</code></td><td><code>feedback_or_delay</code></td><td>Unbounded 256K cap: 39/100 solved, 158,134.9 mean tokens</td><td>12K stuck cutoff + solver handoff: 100/100 solved, 9,416.9 mean tokens</td><td><strong>16.79x less token compute; 100% solved</strong></td></tr>
+<tr><td><strong>Open-Weight Lag & Self-Hosted Economics</strong><br><code>lab07_open_weight_lag_economics</code></td><td><code>sample_support</code></td><td>5% GPU utilization: $55.56/1M tokens vs. $10/1M API</td><td>45% util: $6.17/1M ($17,520 vs. $28,382.40/mo); breakeven 27.78%</td><td><strong>38.27% monthly savings above 27.78% util</strong></td></tr>
+<tr><td><strong>Automated Failure Analysis (AutoFA)</strong><br><code>lab08_harness_eval_and_autofa</code></td><td><code>information</code></td><td>Manual 15-log spot check: 5/6 causes, 1/2 rare clusters</td><td>AutoFA over 500 traces: 6/6 causes, 2/2 rare; harness = 27.33% of gain</td><td><strong>100% rare-cluster recovery + stage attribution</strong></td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Next 3–5 Years (2027–2031) &amp; Commercial Opportunities (<span class="tag tag-outlook">3-5 Year Outlook</span>)</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">2027–2028 · Local Serving</div><strong>Concise Speculative Workstations:</strong> DFlash-2 and MTP let 30B–40B concise dense models beat verbose MoE models on local wall-clock task latency.</div>
+      <div class="step-card"><div class="step-num">2028–2029 · Memory &amp; Depth</div><strong>Adaptive Looped + MLA Silicon:</strong> Hardware-fused low-rank KV caches and per-token halting cut serving cost per solved task on 1M-token contexts.</div>
+      <div class="step-card"><div class="step-num">2029–2030 · Hybrid Solvers</div><strong>Bounded RLVR + Exact Tools:</strong> Runtime stuck detectors halt runaway token chains at 12K tokens and delegate exact search to deterministic solvers.</div>
+      <div class="step-card"><div class="step-num">2030–2031 · Governance</div><strong>Continuous AutoFA Suites:</strong> Automated failure clustering and fixed-base stage attribution become required deployment gates for enterprise workflows.</div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>llm-architecture-and-reasoning-concepts-research · 66 SHA-256 pinned sources · 8/8 Zero-GPU labs</span>
+    <span><a href="index.html">Portal</a> · <a href="deck.html">16-Slide Deck</a> · <a href="learn.html">Workbench</a></span>
+  </footer>
+</body>
+</html>

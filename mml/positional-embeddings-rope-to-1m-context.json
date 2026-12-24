@@ -1,0 +1,98 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:positional-embeddings-rope-to-1m-context",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why do language models lose track of word order past their training length?",
+  "question_and_purpose": "How does rotary angle encoding let attention layers track relative word distance, and why does frequency band scaling matter when stretching context to 1 million tokens?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "position",
+    "angle",
+    "distance",
+    "band",
+    "stretch"
+  ],
+  "layer_1_plain_answer": "Attention compares word vectors without knowing where they sit in a document. Adding fixed position numbers breaks as soon as text grows longer than training examples. Rotating vector pairs by angle encodes relative distance between words. Stretching slow rotation bands while protecting fast local bands keeps order readable up to one million tokens.",
+  "why_ladder": {
+    "what_changed": "Moving from learned additive position tables to Rotary Position Embedding (RoPE) and band-split frequency scaling (YaRN) to extend 8K-trained models to 128K and 1M tokens.",
+    "why_it_helps": "Separating high-frequency local bands from low-frequency long-range bands prevents phase wrap-around collisions while preserving crisp nearby syntax matching.",
+    "why_that_matters": "Long-document coding and governance workflows break silently when unscaled position angles wrap around past the training context boundary.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A clock with fast second hands for nearby moments and slow hour hands stretched gently for long weeks keeps both short and long intervals distinct.",
+    "disproof_test": "Evaluate exact key-value retrieval at 128K and 1M tokens on an 8K-trained model with unscaled RoPE versus YaRN band scaling; if unscaled RoPE maintains equal retrieval fidelity past 16x length, frequency scaling is unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A surveyor uses a short millimeter tape for bolt spacing and a long kilometer wheel for road length instead of stretching one ruler uniformly.",
+    "what_analogy_does_not_preserve": "Physical rulers do not suffer attention-weight dilution when millions of distractor tokens compete inside a softmax sum."
+  },
+  "concepts": [
+    {
+      "word": "position",
+      "meaning": "The numbered slot where a token appears in a sequence."
+    },
+    {
+      "word": "angle",
+      "meaning": "The rotation applied to query and key number pairs."
+    },
+    {
+      "word": "distance",
+      "meaning": "The exact gap in slots between two tokens."
+    },
+    {
+      "word": "band",
+      "meaning": "A subset of vector dimensions rotating at a chosen speed."
+    },
+    {
+      "word": "stretch",
+      "meaning": "Rescaling rotation speed so longer texts fit inside trained angle ranges."
+    }
+  ],
+  "relationships": [
+    "Rotary angles make attention dot products depend on relative token distance rather than absolute index.",
+    "Uniformly stretching every frequency band blurs local word-order distinctions.",
+    "Band-split scaling preserves local high-frequency resolution while expanding long-range reach."
+  ],
+  "mechanism": [
+    "Group each query and key vector into adjacent coordinate pairs.",
+    "Rotate each pair by an angle proportional to token slot times its frequency band.",
+    "Apply stronger wavelength stretching to slow long-range bands than to fast local bands.",
+    "Fine-tune briefly on longer sequences to recalibrate attention temperature."
+  ],
+  "boundary": "Even with clean positional angles, softmax attention still dilutes signal when hundreds of thousands of irrelevant tokens crowd the context window.",
+  "precise_terms": [
+    {
+      "term": "Rotary Position Embedding (RoPE)",
+      "plain_anchor": "rotating query and key pairs by position angles so dot products reflect relative distance"
+    },
+    {
+      "term": "YaRN Frequency Scaling",
+      "plain_anchor": "splitting rotation dimensions into bands so long-range angles stretch without blurring local syntax"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/positional-embeddings-rope-to-1m-context.md",
+    "source_sha256": "93180d73d60ac0d686a1f113a9f6e3f10e684a64bc964c5d407ae61e64bd7921",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/positional-embeddings-rope-to-1m-context-2026.md: Raschka Nov 15, 2026 RoPE guide; arXiv:2104.09864; arXiv:2309.00071; Meta Muse Glimmer 1.5 1M-token context.",
+      "labs/lab02_positional_embeddings.py: At 1M tokens, unscaled RoPE drops to 0.0032 fidelity while YaRN preserves 0.715 (223.44x higher)."
+    ],
+    "what_proof_does_not_establish": "Does not prove that nominal 1M-token window support yields flat multi-hop reasoning accuracy across all positions."
+  },
+  "challenge": "A vendor advertises 1M-token context by linearly scaling all RoPE frequencies. Measuring local code syntax accuracy alongside 1M-token retrieval exposes whether uniform stretching blurred nearby token order.",
+  "transfer": {
+    "scenario": "A logistics map compresses a 1,000-mile highway onto a 10-inch screen by shrinking every street block uniformly.",
+    "question": "Why do turn-by-turn neighborhood instructions fail, and how does band-split scaling fix it?"
+  },
+  "rubric": {
+    "strong": "Explains that uniform shrinking destroys fine local resolution and prescribes keeping local scale sharp while compressing only long-range coordinates.",
+    "partial": "Notes that details disappear when zoomed out without linking to multi-band frequency scaling.",
+    "misconception": "Assumes increasing screen brightness or raw data size fixes uniform coordinate compression."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

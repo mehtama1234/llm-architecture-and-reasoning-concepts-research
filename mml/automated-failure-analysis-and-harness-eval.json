@@ -1,0 +1,98 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:automated-failure-analysis-and-harness-eval",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why does reading fifteen failed logs miss the real reason an AI agent breaks?",
+  "question_and_purpose": "How does automated failure clustering (AutoFA) paired with fixed-base stage attribution expose hidden failure modes and separate weight gains from harness gains?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "trace",
+    "cluster",
+    "rare",
+    "stage",
+    "harness"
+  ],
+  "layer_1_plain_answer": "When an AI agent fails five hundred times, reading fifteen random logs catches common errors but misses rarer failure groups that cause outages. Automated failure analysis scans every failed trace and groups matching root causes together. Running fixed-base checks across base weights, post-training, and tool harnesses shows which layer actually drove each improvement.",
+  "why_ladder": {
+    "what_changed": "Replacing manual log spot-checking with automated failure-mode clustering (NVIDIA AutoFA) and fixed-base stage attribution (Base -> SFT -> RLVR -> Harness).",
+    "why_it_helps": "Full-trace clustering eliminates sampling blind spots across rare root causes, while stage attribution prevents teams from mistaking prompt or tool-harness fixes for weight improvements.",
+    "why_that_matters": "Production agents fail silently on messy domain workflows when teams rely on small manual spot-checks and unattributed aggregate scores.",
+    "fundamental_limit": "information",
+    "simple_picture": "Sorting all five hundred returned parts into defect bins by root cause reveals a rare cracked gasket that checking fifteen random returns would miss.",
+    "disproof_test": "Compare 15-trace manual sampling against automated full-trace clustering on 500 failed runs containing 6 unequal root-cause groups; if manual sampling finds all rare clusters reliably, automated clustering adds no coverage."
+  },
+  "familiar_situation": {
+    "example": "An airline safety team categorizes every flight-data anomaly across the whole fleet instead of reading ten random pilot reports.",
+    "what_analogy_does_not_preserve": "Automated LLM-assisted failure clustering can still mislabel novel failure modes if its taxonomy schema is never audited by domain engineers."
+  },
+  "concepts": [
+    {
+      "word": "trace",
+      "meaning": "The complete step-by-step log of prompts, tool calls, and errors from one run."
+    },
+    {
+      "word": "cluster",
+      "meaning": "A group of failed runs sharing the same underlying root cause."
+    },
+    {
+      "word": "rare",
+      "meaning": "A low-frequency failure mode that small manual samples miss."
+    },
+    {
+      "word": "stage",
+      "meaning": "One training or engineering layer such as base weights, SFT, RLVR, or harness."
+    },
+    {
+      "word": "harness",
+      "meaning": "The surrounding prompts, tools, retries, and verification checks wrapping a model."
+    }
+  ],
+  "relationships": [
+    "Small random log samples systematically miss low-frequency high-severity failure clusters.",
+    "Full-trace clustering turns raw error logs into prioritized engineering fixes.",
+    "Fixed-base stage ablations separate model-weight progress from tool-harness engineering."
+  ],
+  "mechanism": [
+    "Log structured inputs, tool outputs, and failure signals for every failed agent run.",
+    "Run automated failure-analysis clustering across 100% of failed traces.",
+    "Evaluate the same base model across Base, SFT, RLVR, and Harness configurations on domain workflows.",
+    "Convert each top failure cluster into a permanent regression test inside CI."
+  ],
+  "boundary": "Failure clustering only sees defects that are logged and flagged as failures; silent factual errors without automated checks remain invisible.",
+  "precise_terms": [
+    {
+      "term": "Automated Failure Analysis (AutoFA)",
+      "plain_anchor": "software pipeline that scans all failed agent traces to cluster recurring root causes automatically"
+    },
+    {
+      "term": "Fixed-Base Stage Attribution",
+      "plain_anchor": "scoring base, SFT, RLVR, and harness layers on one shared base model to isolate where each gain came from"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/automated-failure-analysis-and-harness-eval.md",
+    "source_sha256": "1427ca74bda85124bb53942027a2bce561bdea900641145349d2a9ddad5e6160",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/automated-failure-analysis-and-harness-eval-2026.md: NVIDIA AutoFA (Nov 30, 2026); Raschka Nov 23 & Dec 9 fixed-base stage attribution.",
+      "labs/lab08_harness_eval_and_autofa.py: AutoFA recovered 6/6 root causes and 2/2 rare clusters across 500 traces (vs 1/2 manual); harness accounted for 27.33% of total gain."
+    ],
+    "what_proof_does_not_establish": "Does not prove that automated clustering replaces human root-cause verification on novel security incidents."
+  },
+  "challenge": "A team upgrades their model weights and tool harness together, sees a 15-point jump, and attributes all gains to the new weights. Running fixed-base stage attribution separates how much came from the harness.",
+  "transfer": {
+    "scenario": "A support-automation team spot-checks 10 failed tickets a week and misses a 5% billing-currency bug that costs thousands daily.",
+    "question": "Why did manual spot-checking miss the bug, and what pipeline catches it on day one?"
+  },
+  "rubric": {
+    "strong": "Explains small-sample blind spots on 5% failure clusters and prescribes automated full-trace clustering plus regression gates.",
+    "partial": "Suggests reading more logs manually without introducing automated failure clustering.",
+    "misconception": "Assumes retraining the base model on more general text will eliminate an unlogged currency-tool bug."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

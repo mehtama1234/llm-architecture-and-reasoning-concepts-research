@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-24T00:47:30+00:00",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "llm-architecture-and-reasoning-concepts-research",
+  "files_scanned": 77,
+  "new_files": 76,
+  "changed_files": 0,
+  "unchanged_files": 1,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 67,
+      "new_or_changed": 66,
+      "total_kb": 235.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material\\auto-ingested\\https-magazine-sebastianraschka-com.txt",
+        "raw-material\\frontier-sources\\automated-failure-analysis-and-harness-eval-2026.md",
+        "raw-material\\frontier-sources\\dense-vs-moe-and-wall-clock-token-trap-2026.md",
+        "raw-material\\frontier-sources\\kv-cache-compression-and-long-context-memory-2026.md",
+        "raw-material\\frontier-sources\\looped-transformers-and-depth-reuse-2026.md"
+      ],
+      "all_files": [
+        "raw-material\\auto-ingested\\https-magazine-sebastianraschka-com.txt",
+        "raw-material\\frontier-sources\\automated-failure-analysis-and-harness-eval-2026.md",
+        "raw-material\\frontier-sources\\dense-vs-moe-and-wall-clock-token-trap-2026.md",
+        "raw-material\\frontier-sources\\kv-cache-compression-and-long-context-memory-2026.md",
+        "raw-material\\frontier-sources\\looped-transformers-and-depth-reuse-2026.md",
+        "raw-material\\frontier-sources\\open-weight-lag-and-self-hosted-economics-2026.md",
+        "raw-material\\frontier-sources\\positional-embeddings-rope-to-1m-context-2026.md",
+        "raw-material\\frontier-sources\\pretraining-scaling-vs-rlvr-inflection-2026.md",
+        "raw-material\\frontier-sources\\rlvr-verifiable-rewards-and-test-time-compute-2026.md",
+        "raw-material\\uploaded\\linkedin\\2024-02-11-sebastian-raschka-phd-598743797760.md",
+        "raw-material\\uploaded\\linkedin\\2024-08-10-sebastian-raschka-phd-515615952897.md",
+        "raw-material\\uploaded\\linkedin\\2025-03-17-sebastian-raschka-phd-801104519168.md",
+        "raw-material\\uploaded\\linkedin\\2025-04-19-sebastian-raschka-phd-742178660352.md",
+        "raw-material\\uploaded\\linkedin\\2025-07-19-sebastian-raschka-phd-846987636737.md",
+        "raw-material\\uploaded\\linkedin\\2025-09-10-sebastian-raschka-phd-105493557248.md",
+        "raw-material\\uploaded\\linkedin\\2025-09-13-sebastian-raschka-phd-008572624897.md",
+        "raw-material\\uploaded\\linkedin\\2025-09-21-robert-rogowski-188374757376.md",
+        "raw-material\\uploaded\\linkedin\\2025-10-05-sebastian-raschka-phd-533452550144.md",
+        "raw-material\\uploaded\\linkedin\\2025-10-08-sebastian-raschka-phd-977099345920.md",
+        "raw-material\\uploaded\\linkedin\\2025-10-28-sebastian-raschka-phd-810781827072.md",
+        "raw-material\\uploaded\\linkedin\\2025-11-04-sebastian-raschka-phd-908997517312.md",
+        "raw-material\\uploaded\\linkedin\\2025-11-12-sebastian-raschka-phd-525047853056.md",
+        "raw-material\\uploaded\\linkedin\\2025-11-18-sebastian-raschka-phd-322155257856.md",
+        "raw-material\\uploaded\\linkedin\\2025-11-23-sebastian-raschka-phd-840494211073.md",
+        "raw-material\\uploaded\\linkedin\\2025-12-14-sebastian-raschka-phd-706782105600.md",
+        "raw-material\\uploaded\\linkedin\\2026-01-06-imry-kissos-779778310144.md",
+        "raw-material\\uploaded\\linkedin\\2026-01-18-sebastian-raschka-phd-642507960320.md",
+        "raw-material\\uploaded\\linkedin\\2026-01-31-lex-fridman-772847083521.md",
+        "raw-material\\uploaded\\linkedin\\2026-01-31-sebastian-raschka-phd-946733613056.md",
+        "raw-material\\uploaded\\linkedin\\2026-02-06-louis-fran-ois-bouchard-441333547008.md",
+        "raw-material\\uploaded\\linkedin\\2026-02-12-sebastian-raschka-phd-512284012545.md",
+        "raw-material\\uploaded\\linkedin\\2026-03-11-sebastian-raschka-phd-384792842240.md",
+        "raw-material\\uploaded\\linkedin\\2026-03-15-sebastian-raschka-phd-573891649536.md",
+        "raw-material\\uploaded\\linkedin\\2026-03-19-max-buckley-391304192000.md",
+        "raw-material\\uploaded\\linkedin\\2026-03-29-sebastian-raschka-phd-469174038528.md",
+        "raw-material\\uploaded\\linkedin\\2026-04-01-max-buckley-917736767490.md",
+        "raw-material\\uploaded\\linkedin\\2026-04-20-max-buckley-316655677440.md",
+        "raw-material\\uploaded\\linkedin\\2026-05-16-sebastian-raschka-phd-360475258880.md",
+        "raw-material\\uploaded\\linkedin\\2026-05-24-sebastian-raschka-phd-898362404865.md",
+        "raw-material\\uploaded\\linkedin\\2026-06-18-sebastian-raschka-phd-187117273088.md",
+        "raw-material\\uploaded\\linkedin\\2026-06-30-sebastian-raschka-phd-331916357632.md",
+        "raw-material\\uploaded\\linkedin\\2026-07-10-frederick-robinson-778543333376.md",
+        "raw-material\\uploaded\\linkedin\\2026-07-16-sebastian-raschka-phd-926508220416.md",
+        "raw-material\\uploaded\\linkedin\\2026-07-18-sebastian-raschka-phd-035852992512.md",
+        "raw-material\\uploaded\\linkedin\\2026-07-26-sebastian-raschka-phd-318129819648.md",
+        "raw-material\\uploaded\\linkedin\\2026-07-28-sebastian-raschka-phd-550315192320.md",
+        "raw-material\\uploaded\\linkedin\\2026-08-13-nathaniel-driggs-736826163200.md",
+        "raw-material\\uploaded\\linkedin\\2026-08-16-giuliano-bertoti-197289648129.md",
+        "raw-material\\uploaded\\linkedin\\2026-09-10-suyash-649936723968.md",
+        "raw-material\\uploaded\\linkedin\\2026-09-22-sebastian-raschka-phd-674112520192.md",
+        "raw-material\\uploaded\\linkedin\\2026-09-29-sebastian-raschka-phd-006852870144.md",
+        "raw-material\\uploaded\\linkedin\\2026-10-09-matthias-seeger-611023093760.md",
+        "raw-material\\uploaded\\linkedin\\2026-10-25-sebastian-raschka-phd-167833858048.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-09-giuliano-bertoti-448145543168.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-15-sebastian-raschka-phd-201582661632.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-23-sebastian-raschka-phd-613363310592.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-25-sebastian-raschka-phd-505784164352.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-29-emile-richard-941935837184.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-30-dibaloke-chanda-558125387776.md",
+        "raw-material\\uploaded\\linkedin\\2026-11-30-seph-mard-334986104833.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-01-john-kaufhold-461097787393.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-01-sebastian-raschka-phd-252570234881.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-03-sebastian-raschka-phd-015804624896.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-05-kirill-pokidov-769826271232.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-09-sebastian-raschka-phd-741757841408.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-17-matt-turck-193655169024.md",
+        "raw-material\\uploaded\\linkedin\\2026-12-20-sebastian-raschka-phd-849837572096.md"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 21.8,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research\\deep-surveys\\automated-failure-analysis-and-harness-eval.md",
+        "research\\deep-surveys\\dense-vs-moe-and-wall-clock-token-trap.md",
+        "research\\deep-surveys\\kv-cache-compression-and-long-context-memory.md",
+        "research\\deep-surveys\\looped-transformers-and-depth-reuse.md",
+        "research\\deep-surveys\\open-weight-lag-and-self-hosted-economics.md"
+      ],
+      "all_files": [
+        "research\\deep-surveys\\automated-failure-analysis-and-harness-eval.md",
+        "research\\deep-surveys\\dense-vs-moe-and-wall-clock-token-trap.md",
+        "research\\deep-surveys\\kv-cache-compression-and-long-context-memory.md",
+        "research\\deep-surveys\\looped-transformers-and-depth-reuse.md",
+        "research\\deep-surveys\\open-weight-lag-and-self-hosted-economics.md",
+        "research\\deep-surveys\\positional-embeddings-rope-to-1m-context.md",
+        "research\\deep-surveys\\pretraining-scaling-vs-rlvr-inflection.md",
+        "research\\deep-surveys\\rlvr-verifiable-rewards-and-test-time-compute.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 2,
+      "new_or_changed": 2,
+      "total_kb": 11.1,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis\\survey\\themes-and-3-lens-survey.md",
+        "analysis\\syllabus\\unified-course-lecture-structure.md"
+      ],
+      "all_files": [
+        "analysis\\survey\\themes-and-3-lens-survey.md",
+        "analysis\\syllabus\\unified-course-lecture-structure.md"
+      ]
+    }
+  ]
+}

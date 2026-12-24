@@ -1,0 +1,98 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:dense-vs-moe-and-wall-clock-token-trap",
+  "kind": "domain_synthesis",
+  "domain_id": "llm-architecture-and-reasoning-concepts-research",
+  "title": "Why can a model that streams four times faster still finish a task slower?",
+  "question_and_purpose": "Why does raw tokens-per-second mislead local serving comparisons between dense and sparse Mixture-of-Experts models, and how do verbosity and speculative decoding change wall-clock time?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "stream",
+    "words",
+    "clock",
+    "memory",
+    "draft"
+  ],
+  "layer_1_plain_answer": "On a local machine, generating each token waits on reading model weights from memory. A sparse model reads fewer active weights and streams four times faster per second. However, if it writes four times more reasoning words to reach an answer, the user waits just as long. Adding a small fast draft checker can make the concise dense model finish first.",
+  "why_ladder": {
+    "what_changed": "Evaluating local dense versus sparse Mixture-of-Experts (MoE) models by wall-clock seconds per solved task (including verbosity and speculative decoding) instead of raw tokens per second.",
+    "why_it_helps": "Wall-clock seconds per correct answer accounts for both memory-bandwidth read speed and total generated reasoning tokens, exposing verbosity traps hidden by raw streaming speed.",
+    "why_that_matters": "Engineering teams deploying local agents waste latency and context capacity when they select verbose sparse models solely on raw tokens-per-second charts.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A fast typist who writes four pages to explain a two-sentence fix finishes later than a slower typist who writes the concise answer directly.",
+    "disproof_test": "Run a dense model and a sparse MoE model on the same 10 multi-step tasks and log both raw tok/s and wall-clock seconds to exact match; if higher raw tok/s always finishes faster with equal accuracy, verbosity does not matter."
+  },
+  "familiar_situation": {
+    "example": "A commuter takes a faster highway that is four times longer in miles and arrives after a shorter local road.",
+    "what_analogy_does_not_preserve": "Longer highway routes do not consume finite KV-cache memory, whereas verbose reasoning tokens also crowd context windows and raise memory pressure."
+  },
+  "concepts": [
+    {
+      "word": "stream",
+      "meaning": "How many tokens per second appear on screen during decode."
+    },
+    {
+      "word": "words",
+      "meaning": "Total output and reasoning tokens emitted before the final answer."
+    },
+    {
+      "word": "clock",
+      "meaning": "Total real seconds from prompt submission to verified answer."
+    },
+    {
+      "word": "memory",
+      "meaning": "Bandwidth speed of reading active weights from GPU or unified RAM."
+    },
+    {
+      "word": "draft",
+      "meaning": "A tiny predictor proposing multiple tokens at once for parallel verification."
+    }
+  ],
+  "relationships": [
+    "Active parameter bytes divided by memory bandwidth set the ceiling for single-user streaming speed.",
+    "Wall-clock latency equals total emitted tokens divided by streaming speed.",
+    "Speculative drafting multiplies dense decode speed by verifying several tokens per memory read."
+  ],
+  "mechanism": [
+    "Measure active weight bytes loaded per decode step for dense versus sparse MoE architectures.",
+    "Record total reasoning plus answer tokens required to solve representative multi-step tasks.",
+    "Apply speculative decoding (DFlash-2 or Multi-Token Prediction) to amortize weight reads across multiple tokens.",
+    "Rank candidate models by wall-clock seconds per verified correct task."
+  ],
+  "boundary": "At high multi-user batch sizes, serving shifts from memory-bandwidth-bound to compute-bound, changing the dense-versus-MoE crossover point.",
+  "precise_terms": [
+    {
+      "term": "Mixture-of-Experts (MoE)",
+      "plain_anchor": "architecture that activates only a small subset of stored weight blocks per token"
+    },
+    {
+      "term": "Speculative Decoding (DFlash-2 / MTP)",
+      "plain_anchor": "drafting several candidate tokens cheaply and verifying them in one parallel forward pass"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/dense-vs-moe-and-wall-clock-token-trap.md",
+    "source_sha256": "35ae78317de589e3e43fa2b9856e3261e159128cb5aaccb3f1e029a09583b149",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/dense-vs-moe-and-wall-clock-token-trap-2026.md: Meta Muse Glimmer 1.5 vs Qwen4 35B-A3B (88 vs 46 tok/s, 297k-354k vs 186k tok, 3m43s vs 2m37s, 5/10 vs 9/10); DFlash-2 2-4x; Surogate 13.0 vs 70.4 tok/s.",
+      "labs/lab04_dense_vs_moe_latency.py: MoE streams 4.22x faster (90.0 vs 21.33 tok/s), but 3.7x verbosity erases the lead; with 2.5x speculative decoding dense finishes 8.76% faster (34.88s vs 38.23s)."
+    ],
+    "what_proof_does_not_establish": "Does not prove dense models beat sparse MoE models at high concurrent server batch sizes."
+  },
+  "challenge": "A benchmark table highlights a 4x tokens-per-second win for Model B. Checking total tokens emitted per solved task immediately exposes whether end-to-end wall-clock latency actually improved.",
+  "transfer": {
+    "scenario": "A customer-support bot streams replies at 120 words per second but takes five back-and-forth turns to resolve a ticket, while a 40-word-per-second bot resolves it in one turn.",
+    "question": "Which bot delivers lower user wait time, and what single metric catches the mistake?"
+  },
+  "rubric": {
+    "strong": "Identifies the 40-word-per-second bot as faster end-to-end and names total wall-clock seconds per resolved ticket as the decisive metric.",
+    "partial": "Notices extra turns add delay without expressing the speed-times-length trade-off.",
+    "misconception": "Assumes higher words-per-second always translates into shorter support resolution times."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

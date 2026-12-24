@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16-Slide Keynote Deck · Modern LLM Architecture &amp; Reasoning</title>
+  <style>
+
+:root {
+  --cream: #f4ede1;
+  --sheet: #fbf8f2;
+  --espresso: #3a2e26;
+  --ink: #241c17;
+  --muted: #5e5045;
+  --rust: #9b4019;
+  --crema: #e3b98f;
+  --forest: #266541;
+  --border: #dccfba;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #efe6d7; padding: 2px 6px; border-radius: 4px; font-family: Consolas, ui-monospace, monospace; font-size: 0.9em; }
+.topbar { background: var(--espresso); color: var(--cream); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar .brand { font-weight: 700; letter-spacing: 0.02em; font-size: 1.05rem; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+.topbar nav a { color: var(--crema); font-weight: 600; }
+.topbar nav a.active { color: #ffffff; text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+.hero { background: var(--sheet); border: 1px solid var(--border); border-top: 5px solid var(--rust); border-radius: 10px; padding: 28px; margin-bottom: 28px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; color: var(--rust); margin: 0 0 8px; }
+h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--espresso); line-height: 1.2; }
+h2 { margin: 32px 0 12px; font-size: 1.45rem; color: var(--espresso); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--espresso); }
+.draft-bar { display: inline-block; background: #efe6d7; border: 1px solid var(--crema); color: var(--espresso); padding: 6px 12px; border-radius: 6px; font-size: 0.84rem; margin-top: 8px; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
+.step-card { background: var(--sheet); border: 1px solid var(--border); border-left: 4px solid var(--forest); border-radius: 8px; padding: 16px; }
+.step-num { font-size: 0.78rem; font-weight: 700; color: var(--forest); text-transform: uppercase; margin-bottom: 4px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.pill { background: var(--sheet); border: 1px solid var(--border); color: var(--espresso); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+.pill[aria-pressed="true"] { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.module-card { background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.module-card.hidden { display: none; }
+.module-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.week-badge { font-size: 0.78rem; font-weight: 700; color: var(--rust); text-transform: uppercase; }
+.limit-badge { font-size: 0.75rem; font-family: Consolas, monospace; background: #e8f3ec; color: var(--forest); border: 1px solid #b5d5c1; padding: 2px 8px; border-radius: 999px; }
+.metric-strip { background: #f4ede1; border-left: 3px solid var(--rust); padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; }
+.plates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 16px; }
+.plate-card { background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 0; }
+.plate-card img { width: 100%; height: auto; display: block; }
+.plate-card figcaption { padding: 14px; font-size: 0.9rem; }
+.table-scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: #efe6d7; color: var(--espresso); font-weight: 700; }
+.tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 6px; }
+.tag-lab { background: #e8f3ec; color: var(--forest); }
+.tag-paper { background: #f3e4d8; color: var(--rust); }
+.tag-outlook { background: #3a2e26; color: var(--crema); }
+.site-footer { background: var(--espresso); color: var(--crema); padding: 18px 24px; font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.site-footer a { color: #ffffff; }
+
+.deck-controls { background: var(--sheet); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.deck-controls button, .deck-controls select { background: var(--cream); border: 1px solid var(--border); color: var(--espresso); padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.deck-controls button.active { background: var(--espresso); color: var(--cream); }
+.deck-stage { max-width: 1060px; margin: 24px auto; padding: 0 16px; }
+.slide { display: none; background: var(--sheet); border: 1px solid var(--border); border-top: 6px solid var(--rust); border-radius: 12px; padding: 32px; min-height: 480px; flex-direction: column; justify-content: space-between; gap: 16px; }
+.slide.active { display: flex; }
+.slide-body { font-size: 1.04rem; }
+.slide-body ul, .slide-body ol { padding-left: 22px; }
+.slide-body li { margin-bottom: 8px; }
+.slide-foot { border-top: 1px solid var(--border); padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+.notes-panel { max-width: 1060px; margin: 12px auto 32px; padding: 14px 20px; background: #efe6d7; border: 1px solid var(--border); border-radius: 8px; display: none; }
+body.show-notes .notes-panel { display: block; }
+body.overview-mode .deck-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; max-width: 1280px; }
+body.overview-mode .slide { display: flex; min-height: 220px; padding: 18px; cursor: pointer; }
+@media print { .topbar, .deck-controls, .notes-panel { display: none !important; } .slide { display: flex !important; page-break-after: always; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LLM Architecture &amp; Reasoning · 16-Slide Keynote Deck</div>
+    <nav>
+      <a href="index.html">Portal</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html" class="active">16-Slide Deck</a>
+      <a href="learn.html">Active Workbench</a>
+    </nav>
+  </header>
+  <div class="deck-controls">
+    <div>
+      <button id="btnPrev" type="button">&larr; Prev</button>
+      <select id="slideSelect" aria-label="Jump to slide"></select>
+      <button id="btnNext" type="button">Next &rarr;</button>
+    </div>
+    <div>
+      <button id="btnOverview" type="button">Overview (O)</button>
+      <button id="btnNotes" type="button">Notes (N)</button>
+      <button id="btnPrint" type="button">Print / PDF</button>
+    </div>
+  </div>
+  <main class="deck-stage" id="deckStage">
+    <section class="slide active" data-slide="1" data-title="01 · Title">
+      <div class="eyebrow">First-Principles Course · 66 SHA-256 Pinned Sources · 8 Verified Zero-GPU Labs</div>
+      <h2>Modern LLM Architecture, Post-Training, and Reasoning</h2>
+      <div class="slide-body"><p>Anchored on Sebastian Raschka's 2026 LLM Architecture Gallery &amp; Reasoning-From-Scratch series, RLVR, and NVIDIA AutoFA.</p><p><code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code></p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>1 / 16</span></div>
+      <div class="slide-note-data" hidden>Welcome to the 16-slide first-principles briefing on modern LLM architectures, post-training, and local-to-cluster reasoning economics.</div>
+    </section>
+    <section class="slide" data-slide="2" data-title="02 · Start Here (5 Plain Steps)">
+      <div class="eyebrow">Zero Prior Background Required</div>
+      <h2>Start Here: How Modern Language Models Scale (In 5 Plain Steps)</h2>
+      <div class="slide-body"><ol><li><strong>Order:</strong> Band-scaled RoPE/YaRN tracks relative token distances up to 1M tokens.</li><li><strong>Weights:</strong> Dense, MoE, and looped layers trade memory footprint against per-token compute.</li><li><strong>Memory:</strong> GQA and MLA shrink KV caches up to 28.44x for concurrent serving.</li><li><strong>Checks:</strong> RLVR trains on exact verifiers while stuck cutoffs halt 256K runaway chains.</li><li><strong>Economics:</strong> Wall-clock seconds per answer, utilization breakeven, and AutoFA govern production.</li></ol></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>2 / 16</span></div>
+      <div class="slide-note-data" hidden>These five steps capture the entire physical and mathematical stack from token positions to production governance.</div>
+    </section>
+    <section class="slide" data-slide="3" data-title="03 · Looped Transformers">
+      <div class="eyebrow">Week 1 · waiting_or_movement</div>
+      <h2>Looped Transformers: Work Per Correct Answer vs. Weight Savings</h2>
+      <div class="slide-body"><p>GLM-5.4 runs 28 middle layers twice (106 passes from 78 layers of weights, +36% work/token). Inkling 2 Mini runs 12 middle layers 3x.</p><p><strong>Lab 01 Check:</strong> Saves <strong>26.42%</strong> weight memory vs. 106 unique layers and cuts AIME25 work by <strong>7.8%</strong>, but spends <strong>+10.43%</strong> more work on MMLU-Pro.</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>3 / 16</span></div>
+      <div class="slide-note-data" hidden>Always budget looped transformers in total layer passes per correct answer, not raw tokens.</div>
+    </section>
+    <section class="slide" data-slide="4" data-title="04 · Plate 1: Looped Depth">
+      <div class="eyebrow">Plate 1 · Bespoke 2.5D Architecture</div>
+      <h2>Visual Mechanism: Looped Weight Reuse vs. Linear Stack</h2>
+      <div class="slide-body"><img src='assets/llm_looped_transformer_25d.jpg' alt='Looped transformer 2.5D plate' style='max-height:360px;width:auto;border-radius:8px;border:1px solid #dccfba;'></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>4 / 16</span></div>
+      <div class="slide-note-data" hidden>Plate 1 contrasts a tall unique-weight stack against a compact looped stack reusing middle layers.</div>
+    </section>
+    <section class="slide" data-slide="5" data-title="05 · Positional Embeddings">
+      <div class="eyebrow">Week 2 · boundary_constraint</div>
+      <h2>Positional Embeddings: From RoPE to 1M-Token Context</h2>
+      <div class="slide-body"><p>Unscaled rotary angles wrap around past training length. YaRN splits high-frequency local bands from stretched low-frequency bands (used across 1M-token models like Meta Muse Glimmer 1.5).</p><p><strong>Lab 02 Check:</strong> At 1M tokens, YaRN holds <strong>0.715</strong> fidelity vs. <strong>0.0032</strong> unscaled RoPE (<strong>223.44x</strong> higher).</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>5 / 16</span></div>
+      <div class="slide-note-data" hidden>Band-split frequency scaling preserves local syntax while extending context 128x past an 8K training window.</div>
+    </section>
+    <section class="slide" data-slide="6" data-title="06 · Pre-Training vs. RLVR">
+      <div class="eyebrow">Week 3 · incentive_or_proxy_gap</div>
+      <h2>Pre-Training Scaling Laws vs. Post-GPT-4o RLVR Inflection</h2>
+      <div class="slide-body"><p>Base log-perplexity continues improving steadily. Post-4o benchmark jumps combine base scaling, verifiable-reward post-training, and 10x–50x more decode tokens.</p><p><strong>Lab 03 Check:</strong> Verifiable tasks gain <strong>+33.76 pts</strong> while unscored workflows gain <strong>+12.35 pts</strong> (<strong>2.73x</strong> proxy skew).</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>6 / 16</span></div>
+      <div class="slide-note-data" hidden>Always normalize reasoning benchmarks by decode tokens and test on unscored enterprise files.</div>
+    </section>
+    <section class="slide" data-slide="7" data-title="07 · Dense vs. MoE Latency">
+      <div class="eyebrow">Week 4 · waiting_or_movement</div>
+      <h2>Dense vs. Sparse MoE: The Tokens-Per-Second Trap</h2>
+      <div class="slide-body"><p>On local hardware, Qwen4 35B-A3B streamed ~2x–4.6x faster in tok/s than dense Muse Glimmer 1.5, yet burned ~3.7x more reasoning tokens (losing on wall-clock time and accuracy on 10 SQL graph tasks: 5/10 in 3m43s vs. 9/10 in 2m37s).</p><p><strong>Lab 04 Check:</strong> With 2.5x DFlash-2 speculative decoding, concise dense finishes <strong>8.76% faster</strong> (34.88s vs. 38.23s).</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>7 / 16</span></div>
+      <div class="slide-note-data" hidden>Wall-clock seconds per solved task beats raw streaming tokens per second.</div>
+    </section>
+    <section class="slide" data-slide="8" data-title="08 · Plate 2: Dense vs. MoE">
+      <div class="eyebrow">Plate 2 · Bespoke 2.5D Architecture</div>
+      <h2>Visual Mechanism: Monolithic Dense vs. Routed Sparse MoE</h2>
+      <div class="slide-body"><img src='assets/llm_dense_vs_moe_25d.jpg' alt='Dense vs MoE 2.5D plate' style='max-height:360px;width:auto;border-radius:8px;border:1px solid #dccfba;'></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>8 / 16</span></div>
+      <div class="slide-note-data" hidden>Plate 2 contrasts dense full-weight reads against selective sparse expert routing.</div>
+    </section>
+    <section class="slide" data-slide="9" data-title="09 · KV-Cache Compression">
+      <div class="eyebrow">Week 5 · waiting_or_movement</div>
+      <h2>KV-Cache Compression: GQA and Multi-Head Latent Attention</h2>
+      <div class="slide-body"><p>Uncompressed 128K MHA KV caches require <strong>256.0 GB</strong> per sequence—fitting <strong>0</strong> sequences in 48 GB free HBM.</p><p><strong>Lab 05 Check:</strong> GQA drops to <strong>32.0 GB</strong> (1 seq); MLA drops <strong>28.44x</strong> to <strong>9.0 GB</strong> (5 concurrent seqs; 1M context fits in 72.0 GB vs. 2,048 GB).</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>9 / 16</span></div>
+      <div class="slide-note-data" hidden>Memory capacity caps long-context batch size long before compute saturates.</div>
+    </section>
+    <section class="slide" data-slide="10" data-title="10 · RLVR & Stuck Cutoffs">
+      <div class="eyebrow">Week 6 · feedback_or_delay</div>
+      <h2>RLVR Verifiable Rewards and Stopping 256K Runaway Loops</h2>
+      <div class="slide-body"><p>GRPO/RLVR trains on deterministic checkers, but unbounded test-time chains fail when models loop (Nov 2026 Sudoku test: 6/10 burned 256K tokens and failed while a plain solver finished in seconds).</p><p><strong>Lab 06 Check:</strong> A 12K stuck cutoff + solver handoff solved <strong>100/100</strong> vs. <strong>39/100</strong> while cutting token compute <strong>16.79x</strong>.</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>10 / 16</span></div>
+      <div class="slide-note-data" hidden>Pair test-time compute budgets with stuck detectors and deterministic tool delegation.</div>
+    </section>
+    <section class="slide" data-slide="11" data-title="11 · Plate 3: RLVR Gates">
+      <div class="eyebrow">Plate 3 · Bespoke 2.5D Architecture</div>
+      <h2>Visual Mechanism: Verifiable RLVR Inspection Gates</h2>
+      <div class="slide-body"><img src='assets/llm_rlvr_verifier_25d.jpg' alt='RLVR verifier gates 2.5D plate' style='max-height:360px;width:auto;border-radius:8px;border:1px solid #dccfba;'></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>11 / 16</span></div>
+      <div class="slide-note-data" hidden>Plate 3 illustrates isolated deterministic inspection gates returning verified traces and ejecting failures.</div>
+    </section>
+    <section class="slide" data-slide="12" data-title="12 · Open-Weight Economics">
+      <div class="eyebrow">Week 7 · sample_support</div>
+      <h2>Open-Weight 2–6 Month Lag and Utilization Breakeven</h2>
+      <div class="slide-body"><p>Flagship open weights trail closed leaders by 71–177 days (Kimi K3.1 Pro 93d, Amazon Ergo 177d). Self-hosting loses money when GPUs sit idle.</p><p><strong>Lab 07 Check:</strong> 5% util costs <strong>$55.56/1M</strong> vs. $10 API; breakeven hits at <strong>27.78%</strong>; 45% util saves <strong>38.27%</strong> ($17,520 vs. $28,382.40/mo).</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>12 / 16</span></div>
+      <div class="slide-note-data" hidden>Route steady high-utilization workloads to open weights and spiky edge cases to APIs.</div>
+    </section>
+    <section class="slide" data-slide="13" data-title="13 · AutoFA & Stage Attribution">
+      <div class="eyebrow">Week 8 · information</div>
+      <h2>Automated Failure Analysis (AutoFA) & Fixed-Base Attribution</h2>
+      <div class="slide-body"><p>NVIDIA AutoFA (Nov 2026) clusters recurring failure modes across 100% of failed traces, while fixed-base ablations separate Base, SFT, RLVR, and Harness contributions.</p><p><strong>Lab 08 Check:</strong> AutoFA found <strong>6/6</strong> causes and <strong>2/2</strong> rare clusters across 500 traces (vs. 1/2 manual); harness drove <strong>27.33%</strong> of total gain.</p></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>13 / 16</span></div>
+      <div class="slide-note-data" hidden>Never ship production agents on 15-log manual spot-checks.</div>
+    </section>
+    <section class="slide" data-slide="14" data-title="14 · Master Lab Summary">
+      <div class="eyebrow">Verification Ledger · data/exports/lab-verification-results.json</div>
+      <h2>All 8 Deterministic Zero-GPU Labs (8/8 Passing)</h2>
+      <div class="slide-body"><ul><li><strong>Lab 01:</strong> 26.42% weight saved; AIME25 -7.8% vs MMLU +10.43% work/correct</li><li><strong>Lab 02:</strong> YaRN 223.44x higher 1M-token fidelity (0.715 vs 0.0032)</li><li><strong>Lab 03:</strong> 2.73x verifiable-to-unscored RLVR proxy skew</li><li><strong>Lab 04:</strong> Concise dense + DFlash-2 finishes 8.76% faster wall-clock</li><li><strong>Lab 05:</strong> MLA 28.44x KV compression (5 concurrent 128K seqs vs 0)</li><li><strong>Lab 06:</strong> 12K stuck cutoff + solver handoff cuts token compute 16.79x</li><li><strong>Lab 07:</strong> Self-hosting breaks even at 27.78% util, saves 38.27% at 45%</li><li><strong>Lab 08:</strong> AutoFA recovers 6/6 causes; harness = 27.33% of gain</li></ul></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>14 / 16</span></div>
+      <div class="slide-note-data" hidden>Every claim in this course is reproduced deterministically on a standard CPU.</div>
+    </section>
+    <section class="slide" data-slide="15" data-title="15 · 2027–2031 Outlook">
+      <div class="eyebrow">[3-5 Year Outlook]</div>
+      <h2>Next 3–5 Years (2027–2031) & Commercial Opportunities</h2>
+      <div class="slide-body"><ul><li><strong>2027–2028:</strong> Concise dense/hybrid models + speculative decoding dominate 64 GB local agent workstations.</li><li><strong>2028–2029:</strong> Hardware-fused MLA and adaptive per-token looped accelerators cut cost per solved task.</li><li><strong>2029–2030:</strong> Bounded RLVR loops with automatic 12K stuck cutoffs and deterministic solver delegation replace unbounded reasoning.</li><li><strong>2030–2031:</strong> Continuous AutoFA clustering and fixed-base attribution become standard enterprise compliance gates.</li></ul></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>15 / 16</span></div>
+      <div class="slide-note-data" hidden>Over the next 5 years, verification, memory compression, and runtime budgeting capture durable enterprise value.</div>
+    </section>
+    <section class="slide" data-slide="16" data-title="16 · Five Disproof Tests">
+      <div class="eyebrow">Closing Verification Gate · Draft Awaiting Meaning Review</div>
+      <h2>Five Disproof Tests Before Deploying Any Reasoning Model</h2>
+      <div class="slide-body"><ol><li><strong>Work-Per-Correct Audit (Lab 01):</strong> Multiply emitted tokens by layer passes per token before claiming looped savings.</li><li><strong>Wall-Clock Task Drill (Lab 04):</strong> Measure total seconds to exact match, never raw tokens per second alone.</li><li><strong>128K/1M KV Budget Check (Lab 05):</strong> Verify free HBM fits target concurrent batch size without PCIe expert thrash.</li><li><strong>Stuck-Loop Cutoff Test (Lab 06):</strong> Verify runaway reasoning halts and delegates to exact tools within budget.</li><li><strong>Full-Trace AutoFA Gate (Lab 08):</strong> Cluster 100% of failed domain traces and isolate harness vs. weight gains before launch.</li></ol></div>
+      <div class="slide-foot"><span>llm-architecture-and-reasoning-concepts-research · draft_awaiting_meaning_review</span><span>16 / 16</span></div>
+      <div class="slide-note-data" hidden>Run these five disproof tests before moving any LLM architecture or reasoning loop into production.</div>
+    </section>
+  </main>
+  <aside class="notes-panel" id="notesPanel"><strong>Speaker Notes:</strong> <span id="notesText"></span></aside>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const sel = document.getElementById('slideSelect');
+      const notes = document.getElementById('notesText');
+      let cur = 0;
+      slides.forEach((s, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = s.getAttribute('data-title');
+        sel.appendChild(opt);
+        s.addEventListener('click', () => {
+          if (document.body.classList.contains('overview-mode')) {
+            document.body.classList.remove('overview-mode');
+            document.getElementById('btnOverview').classList.remove('active');
+            show(i);
+          }
+        });
+      });
+      function show(i) {
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+        sel.value = String(cur);
+        notes.textContent = slides[cur].querySelector('.slide-note-data').textContent.trim();
+      }
+      document.getElementById('btnPrev').addEventListener('click', () => show(cur - 1));
+      document.getElementById('btnNext').addEventListener('click', () => show(cur + 1));
+      sel.addEventListener('change', () => show(parseInt(sel.value, 10)));
+      document.getElementById('btnOverview').addEventListener('click', (e) => { document.body.classList.toggle('overview-mode'); e.target.classList.toggle('active'); });
+      document.getElementById('btnNotes').addEventListener('click', (e) => { document.body.classList.toggle('show-notes'); e.target.classList.toggle('active'); });
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show(cur + 1);
+        else if (e.key === 'ArrowLeft') show(cur - 1);
+        else if (e.key === 'o' || e.key === 'O') document.getElementById('btnOverview').click();
+        else if (e.key === 'n' || e.key === 'N') document.getElementById('btnNotes').click();
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

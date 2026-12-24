@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Architecture, Attention &amp; Verifiable Reasoning · 2-Page Conference Executive Handout</title>
+  <style>
+    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --forest:#266541; --border:#dccfba; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.45; overflow-x:hidden; }
+    .topbar { background:var(--espresso); color:var(--cream); padding:10px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .topbar a, .topbar button { color:#e3b98f; background:transparent; border:1px solid #6b5748; border-radius:6px; padding:5px 10px; font-size:0.84rem; font-weight:600; text-decoration:none; cursor:pointer; }
+    .sheet { max-width:920px; margin:20px auto; background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:24px 28px; }
+    h1 { margin:0 0 6px; font-size:1.52rem; color:var(--espresso); }
+    h2 { margin:16px 0 8px; font-size:1.08rem; color:var(--espresso); border-bottom:1.5px solid var(--border); padding-bottom:4px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+    th, td { border-bottom:1px solid var(--border); padding:6px; text-align:left; vertical-align:top; }
+    th { background:var(--cream); color:var(--espresso); }
+    code { background:#efe6d7; padding:1px 4px; border-radius:3px; font-size:0.76rem; overflow-wrap:anywhere; }
+    .page-break { page-break-before:always; margin-top:18px; }
+    @media print { body { background:#fff; } .topbar { display:none; } .sheet { margin:0; max-width:none; border:none; padding:10px 14px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>LLM Architecture, Attention &amp; Verifiable Reasoning · 2-Page Conference Leave-Behind</strong></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="index.html">Portal</a><a href="deck.html">Stage Deck</a>
+      <button type="button" onclick="window.print()">Print / Save 2-Page PDF</button>
+    </div>
+  </header>
+  <main class="sheet">
+    <h1>LLM Architecture, Attention &amp; Verifiable Reasoning</h1>
+    <p style="margin:0 0 10px;font-size:0.86rem;color:var(--muted);">Sebastian Raschka + 2025-2026 Reasoning Models (GQA, MLA, MoE, Looped Transformers, RLVR, AutoFA) · <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code></p>
+    <h2>Start Here (In 5 Plain Steps)</h2>
+    <ol style="font-size:0.86rem;"><li><strong>Convert text into vectors:</strong> Tokenizers split words into numeric IDs that enter layered transformer blocks.</li><li><strong>Attend across context efficiently:</strong> Grouped-Query Attention (GQA), Multi-Head Latent Attention (MLA), and linear layers shrink key-value cache memory.</li><li><strong>Activate only needed weights:</strong> Mixture-of-Experts (MoE) routing turns on a small fraction of parameters per token.</li><li><strong>Spend compute thinking step by step:</strong> Looped layers and test-time verification trade extra inference steps for higher math and code accuracy.</li><li><strong>Verify outputs with exact checkers:</strong> Reinforcement Learning with Verifiable Rewards (RLVR) keeps only reasoning chains that pass strict tests.</li></ol>
+    <svg viewBox="0 0 680 265" width="100%" role="img" aria-label="LLM Architecture, Attention &amp; Verifiable Reasoning Evidence vs Horizon Matrix" style="max-width:680px;height:auto;display:block;margin:12px auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:8px;">
+  <text x="18" y="24" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">LLM Architecture, Attention &amp; Verifiable Reasoning: Evidence Strength vs. Adoption Horizon</text>
+  <rect x="135" y="40" width="170" height="64" fill="#e6f2ea" stroke="#b5d5c1"/>
+  <rect x="305" y="40" width="175" height="64" fill="#f4ede1" stroke="#dccfba"/>
+  <rect x="480" y="40" width="180" height="64" fill="#fbf8f2" stroke="#dccfba"/>
+  <rect x="135" y="104" width="170" height="64" fill="#e6f2ea" stroke="#b5d5c1"/>
+  <rect x="305" y="104" width="175" height="64" fill="#efe6d7" stroke="#dccfba"/>
+  <rect x="480" y="104" width="180" height="64" fill="#f4ede1" stroke="#dccfba"/>
+  <rect x="135" y="168" width="170" height="64" fill="#f4ede1" stroke="#dccfba"/>
+  <rect x="305" y="168" width="175" height="64" fill="#f6e7df" stroke="#dccfba"/>
+  <rect x="480" y="168" width="180" height="64" fill="#f6e7df" stroke="#dccfba"/>
+  <text x="125" y="76" text-anchor="end" fill="#266541" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">[Lab Check]</text>
+  <text x="125" y="140" text-anchor="end" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">[Published Paper]</text>
+  <text x="125" y="204" text-anchor="end" fill="#9b4019" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">[3-5 Yr Outlook]</text>
+  <text x="220" y="250" text-anchor="middle" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Active (2025-2026)</text>
+  <text x="392" y="250" text-anchor="middle" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Emerging (2027-2029)</text>
+  <text x="570" y="250" text-anchor="middle" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Structural (2029-2031)</text>
+  <text x="145" y="76" fill="#241c17" font-family="Segoe UI,sans-serif" font-size="10">GQA/MLA KV Cache, MoE Routing</text>
+  <text x="315" y="76" fill="#241c17" font-family="Segoe UI,sans-serif" font-size="10">RLVR Verification, Looped Depth</text>
+  <text x="490" y="76" fill="#5e5045" font-family="Segoe UI,sans-serif" font-size="10">Adaptive Test-Time Compute</text>
+  <text x="145" y="140" fill="#241c17" font-family="Segoe UI,sans-serif" font-size="10">DeepSeek MLA, Raschka 2026</text>
+  <text x="315" y="140" fill="#241c17" font-family="Segoe UI,sans-serif" font-size="10">AutoFA, Distilled Reasoners</text>
+  <text x="490" y="140" fill="#241c17" font-family="Segoe UI,sans-serif" font-size="10">Continual Memory Architectures</text>
+  <text x="145" y="204" fill="#5e5045" font-family="Segoe UI,sans-serif" font-size="10">Small-Model Reasoning Stacks</text>
+  <text x="315" y="204" fill="#9b4019" font-family="Segoe UI,sans-serif" font-size="10">Custom Verifier Pipelines</text>
+  <text x="490" y="204" fill="#9b4019" font-family="Segoe UI,sans-serif" font-size="10">Hardware-Matched Sparse LLMs</text>
+</svg>
+    <h2>8 Core Themes &amp; Subtrends</h2>
+    <div class="table-wrap"><table><thead><tr><th>Theme</th><th>Key Subtrends</th><th>Primary Limit</th></tr></thead><tbody><tr><td><strong>1. Tokenization &amp; Embeddings</strong></td><td>BPE efficiency, byte-level fallback, multilingual balance, vocabulary sizing</td><td><code>information</code></td></tr><tr><td><strong>2. Attention &amp; KV Cache</strong></td><td>GQA, Multi-Head Latent Attention (MLA), FlashAttention, KV eviction</td><td><code>waiting_or_movement</code></td></tr><tr><td><strong>3. Sparse MoE Routing</strong></td><td>Auxiliary-loss-free load balance, shared experts, capacity drops, all-to-all comms</td><td><code>waiting_or_movement</code></td></tr><tr><td><strong>4. Depth &amp; Looped Transformers</strong></td><td>Recurrent depth, test-time iteration, adaptive halting, weight sharing</td><td><code>feedback_or_delay</code></td></tr><tr><td><strong>5. Long-Context &amp; RoPE</strong></td><td>Rotary scaling, ring attention, retrieval-in-haystack, attention sinks</td><td><code>sample_support</code></td></tr><tr><td><strong>6. RLVR &amp; Reasoning Search</strong></td><td>GRPO, self-verification, backtracking, test-time compute scaling</td><td><code>incentive_or_proxy_gap</code></td></tr><tr><td><strong>7. Distillation &amp; Small Models</strong></td><td>Reasoning trace distillation, teacher-student transfer, edge deployment</td><td><code>boundary_constraint</code></td></tr><tr><td><strong>8. Evaluation &amp; Contamination</strong></td><td>Held-out benchmarks, verifier gaming, latency-accuracy Pareto frontier</td><td><code>incentive_or_proxy_gap</code></td></tr></tbody></table></div>
+    <div class="page-break"></div>
+    <h2>Verified Zero-GPU Python Labs (8/8 Passing)</h2>
+    <div class="table-wrap"><table><thead><tr><th>Lab</th><th>Limit</th><th>Verified Result <code>[Lab Check]</code></th></tr></thead><tbody><tr><td><code>lab01_looped_transformers</code></td><td><code>waiting_or_movement</code></td><td>Reusing 28 middle layers saves 26.42% weight memory vs. 106 unique layers and cuts AIME25 work per correct answer by 7.8%, but spends +10.43% more total layer work on MMLU-Pro because each token costs 1.36x depth.</td></tr><tr><td><code>lab02_positional_embeddings</code></td><td><code>boundary_constraint</code></td><td>At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032, while YaRN band scaling preserves 0.715 (223.44x higher relative attention fidelity).</td></tr><tr><td><code>lab03_pretraining_vs_rlvr</code></td><td><code>incentive_or_proxy_gap</code></td><td>Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts, but unscored enterprise tasks gain only +12.35 pts (2.73x proxy skew).</td></tr><tr><td><code>lab04_dense_vs_moe_latency</code></td><td><code>waiting_or_movement</code></td><td>Sparse MoE streams 4.22x faster (90.0 vs. 21.33 tok/s), but emitting 3.7x more tokens erases nearly the entire wall-clock gap (76.47s vs. 87.2s); with 2.5x speculative decoding, the concise dense model finishes 8.76% faster (34.88s vs. 38.23s).</td></tr><tr><td><code>lab05_kv_cache_compression</code></td><td><code>waiting_or_movement</code></td><td>At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent fits), GQA fits 1 sequences (32.0 GB), and MLA cuts KV cache 28.44x to 9.0 GB (5 concurrent sequences; 1M context fits in 72.0 GB vs. 2048.0 GB).</td></tr><tr><td><code>lab06_rlvr_and_test_time_budget</code></td><td><code>feedback_or_delay</code></td><td>Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens; a 12K-token stuck detector with deterministic solver handoff solved 100/100 while cutting token compute 16.79x.</td></tr><tr><td><code>lab07_open_weight_lag_economics</code></td><td><code>sample_support</code></td><td>At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API), but above 27.78% utilization open weights break even—cutting monthly spend by 38.27% at 45% utilization ($17520.0 vs. $28382.4).</td></tr><tr><td><code>lab08_harness_eval_and_autofa</code></td><td><code>information</code></td><td>AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs. 1/2 from manual spot-checks), while fixed-base stage attribution proved 27.33% of total gain came from the harness rather than weights.</td></tr></tbody></table></div>
+  </main>
+</body>
+</html>

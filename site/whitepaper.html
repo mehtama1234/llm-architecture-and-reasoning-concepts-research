@@ -7,286 +7,54 @@
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0;
-    background: var(--s2s-page, #f4ede1);
-    color: var(--s2s-ink, #211a16);
-    font-family: "Inter Tight", system-ui, sans-serif;
-    line-height: 1.55;
-    overflow-x: hidden;
-  }
-  .s2s-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
-  .s2s-topbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--s2s-line, #dccfba);
-    font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--s2s-muted, #54493f);
-  }
-  .s2s-topbar a { color: var(--s2s-rust, #9b4019); text-decoration: none; font-weight: 500; }
-  .s2s-hero { padding: 32px 0 24px; border-bottom: 2px solid var(--s2s-espresso, #3a2e26); }
-  .s2s-hero h1 {
-    font-family: "Fraunces", Georgia, serif; font-size: clamp(28px, 4.2vw, 44px);
-    line-height: 1.12; margin: 10px 0 12px; color: var(--s2s-espresso, #3a2e26);
-  }
-  .s2s-kicker {
-    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--s2s-rust, #9b4019); font-weight: 500;
-  }
-  .s2s-sub {
-    font-family: "Fraunces", Georgia, serif; font-size: 18px; color: var(--s2s-muted, #54493f);
-    margin: 0 0 16px; line-height: 1.4;
-  }
-  .s2s-meta-pill {
-    display: inline-block; background: var(--s2s-sand, #ece4d5); border: 1px solid var(--s2s-line, #dccfba);
-    padding: 6px 12px; border-radius: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px;
-    color: var(--s2s-espresso, #3a2e26);
-  }
-  .s2s-plates-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px; margin: 28px 0;
-  }
-  .s2s-plate {
-    margin: 0; background: var(--s2s-paper, #fbf8f2); border: 1px solid var(--s2s-line, #dccfba);
-    border-radius: 6px; padding: 10px;
-  }
-  .s2s-plate img { width: 100%; height: 170px; object-fit: cover; border-radius: 4px; display: block; }
-  .s2s-plate figcaption { font-size: 12px; color: var(--s2s-muted, #54493f); margin-top: 8px; }
-  .s2s-chapter {
-    background: var(--s2s-paper, #fbf8f2); border: 1px solid var(--s2s-line, #dccfba);
-    border-radius: 8px; padding: 24px; margin: 24px 0;
-  }
-  .s2s-chapter h2 {
-    font-family: "Fraunces", Georgia, serif; font-size: 24px; line-height: 1.2;
-    margin: 6px 0 8px; color: var(--s2s-espresso, #3a2e26);
-  }
-  .s2s-why-box {
-    background: var(--s2s-sand, #ece4d5); border-left: 4px solid var(--s2s-rust, #9b4019);
-    padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0 18px;
-  }
-  .s2s-why-label {
-    display: block; font-family: "JetBrains Mono", monospace; font-size: 10px;
-    color: var(--s2s-rust, #9b4019); letter-spacing: 0.08em; margin-bottom: 4px;
-  }
-  .s2s-why-box p { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 17px; color: var(--s2s-espresso, #3a2e26); }
-  .s2s-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .s2s-card {
-    background: var(--s2s-page, #f4ede1); border: 1px solid var(--s2s-line, #dccfba);
-    border-radius: 6px; padding: 14px 16px;
-  }
-  .s2s-card-rust { border-left: 3px solid var(--s2s-rust, #9b4019); }
-  .s2s-card h3 {
-    margin: 0 0 6px; font-family: "JetBrains Mono", monospace; font-size: 11px;
-    text-transform: uppercase; letter-spacing: 0.06em; color: var(--s2s-espresso, #3a2e26);
-  }
-  .s2s-card p { margin: 0; font-size: 14px; color: var(--s2s-ink, #211a16); }
-  .s2s-proof {
-    margin-top: 14px; padding: 10px 14px; background: var(--s2s-sand, #ece4d5);
-    border-radius: 4px; font-size: 13px; color: var(--s2s-espresso, #3a2e26);
-  }
-  .s2s-takeaway {
-    margin-top: 10px; padding: 10px 14px; background: var(--s2s-espresso, #3a2e26);
-    color: var(--s2s-paper, #fbf8f2); border-radius: 4px; font-size: 14px;
-  }
-  .s2s-takeaway strong { color: var(--s2s-peach, #e3b98f); }
-  footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--s2s-line, #dccfba);
-    font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--s2s-muted, #54493f);
-  }
-  @media print {
-    body { background: #ffffff; }
-    .s2s-chapter { break-inside: avoid; }
-  }
+  body { margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }
+  .s2s-wrap { max-width:960px; margin:0 auto; padding:36px 24px 64px; }
+  .s2s-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }
+  .s2s-topbar a { color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }
+  .s2s-hero { padding:32px 0 24px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--s2s-muted,#54493f); margin:0 0 16px; line-height:1.42; }
+  .s2s-meta-pill { display:inline-block; background:var(--s2s-sand,#ece4d5); border:1px solid var(--s2s-line,#dccfba); padding:6px 12px; border-radius:4px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:28px 0; }
+  .s2s-plate { margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }
+  .s2s-plate img { width:100%; height:170px; object-fit:cover; border-radius:4px; display:block; }
+  .s2s-plate figcaption { font-size:12px; color:var(--s2s-muted,#54493f); margin-top:8px; }
+  .s2s-chapter { background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:26px 28px; margin:24px 0; }
+  .s2s-chapter h2 { font-family:"Fraunces",Georgia,serif; font-size:25px; line-height:1.2; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-why-box { background:var(--s2s-sand,#ece4d5); border-left:4px solid var(--s2s-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }
+  .s2s-why-label { display:block; font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--s2s-rust,#9b4019); letter-spacing:0.08em; margin-bottom:4px; }
+  .s2s-why-box p { margin:0; font-family:"Fraunces",Georgia,serif; font-size:17px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-essay { margin:0 0 18px; }
+  .s2s-prose { font-size:16px; line-height:1.68; color:var(--s2s-ink,#211a16); margin:0 0 12px; }
+  .s2s-grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .s2s-card { background:var(--s2s-page,#f4ede1); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:13px 15px; }
+  .s2s-card-rust { border-left:3px solid var(--s2s-rust,#9b4019); }
+  .s2s-card h3 { margin:0 0 6px; font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-card p { margin:0; font-size:14px; color:var(--s2s-ink,#211a16); }
+  .s2s-proof { margin-top:14px; padding:10px 14px; background:var(--s2s-sand,#ece4d5); border-radius:4px; font-size:13.5px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-takeaway { margin-top:10px; padding:11px 14px; background:var(--s2s-espresso,#3a2e26); color:var(--s2s-paper,#fbf8f2); border-radius:4px; font-size:14px; }
+  .s2s-takeaway strong { color:var(--s2s-peach,#e3b98f); }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }
+  @media print { body { background:#ffffff; } .s2s-chapter { break-inside:avoid; } }
 </style>
 </head>
 <body>
 <div class="s2s-wrap">
   <nav class="s2s-topbar">
-    <span>SENSE-TO-SILICON · CANONICAL FIRST-PRINCIPLES WHITEPAPER</span>
+    <span>SENSE-TO-SILICON · HAND-WRITTEN FIRST-PRINCIPLES WHITEPAPER</span>
     <span><a href="index.html">Course Home</a> · <a href="deck.html">Keynote Deck</a></span>
   </nav>
   <header class="s2s-hero">
-    <div class="s2s-kicker">SINGLE SOURCE OF TRUTH · PULLED FROM CONTENT/FIRST-PRINCIPLES-CANONICAL.MD</div>
+    <div class="s2s-kicker">SINGLE SOURCE OF TRUTH · RENDERED FROM HAND-WRITTEN CONTENT/FIRST-PRINCIPLES-CANONICAL.MD</div>
     <h1>LLM Architecture and Verifiable Reasoning: First-Principles Canonical Reference</h1>
-    <p class="s2s-sub"><em>Every chapter below is rendered directly from one audited plain-English Markdown file with zero clichés, zero analogies, and verified local lab checks.</em></p>
-    <div class="s2s-meta-pill">review_status: draft_awaiting_meaning_review · claims_allowed: false · 10 canonical chapters · 8 verified labs</div>
+    <p class="s2s-sub"><em>Plain-English first-principles narrative written for zero prior background, grounded in verified local lab measurements.</em></p>
+    <div class="s2s-meta-pill">review_status: draft_awaiting_meaning_review · claims_allowed: false · 10 chapters · 8 verified labs</div>
   </header>
   <section class="s2s-plates-grid"><figure class="s2s-plate"><img src="assets/llm_dense_vs_moe_25d.jpg" alt="Architectural Plate 1" loading="eager"/><figcaption>Plate 01 · Architectural mechanism overview (text-free 2.5D schematic)</figcaption></figure><figure class="s2s-plate"><img src="assets/llm_looped_transformer_25d.jpg" alt="Architectural Plate 2" loading="eager"/><figcaption>Plate 02 · Architectural mechanism overview (text-free 2.5D schematic)</figcaption></figure><figure class="s2s-plate"><img src="assets/llm_rlvr_verifier_25d.jpg" alt="Architectural Plate 3" loading="eager"/><figcaption>Plate 03 · Architectural mechanism overview (text-free 2.5D schematic)</figcaption></figure></section>
-  <section style="margin:24px 0;"><svg viewBox="0 0 580 250" width="100%" role="img" aria-label="Fundamental Limits Distribution" style="max-width:580px;display:block;margin:12px auto;">
-      <rect x="0" y="0" width="580" height="250" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
-      <text x="20" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">VERIFIED LABS BY FUNDAMENTAL PHYSICAL LIMIT</text>
-      <text x="150" y="52" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Information</text><rect x="164" y="38" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="52" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="86" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Waiting / Move</text><rect x="164" y="72" width="340" height="20" rx="3" fill="#9b4019"/><text x="514" y="86" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">3 labs</text><text x="150" y="120" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Feedback / Delay</text><rect x="164" y="106" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="120" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="154" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Sample Support</text><rect x="164" y="140" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="154" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="188" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Boundary Wall</text><rect x="164" y="174" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="188" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="222" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Proxy Gap</text><rect x="164" y="208" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="222" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text>
-    </svg></section>
-  
-        <article class="s2s-chapter" id="sec-01">
-          <div class="s2s-kicker">SECTION 01 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Five Plain Steps Explain How LLM Architecture and Verifiable Reasoning Works</h2>
-          <p class="s2s-sub"><em>How memory bandwidth, sparse routing, and test-time verification govern modern language models. Every module below states what happens, why it works, why it breaks, and how to prove it wrong.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why should someone with zero background start with physical limits instead of memorizing formulas in LLM Architecture and Verifiable Reasoning?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Step 1 defines the real task. Step 2 measures the baseline. Step 3 changes one rule at a time. Step 4 checks where that rule breaks. Step 5 verifies the gain on unseen tests.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Everyday cause-and-effect steps reveal the exact mechanism before introducing technical names or equations.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Information limit: skipping plain mechanisms hides assumptions and causes teams to copy brittle recipes that fail outside demos.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Ask a newcomer to explain why a module fails after reading only the five steps and check if they predict the lab outcome.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] All 8 deterministic zero-GPU labs and 8 structured concept briefs in this repository pass automated verification.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Start with the physical bottleneck and the disproof test before trusting any benchmark score.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-02">
-          <div class="s2s-kicker">SECTION 02 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Reading fifteen failed logs miss the real reason an AI agent breaks</h2>
-          <p class="s2s-sub"><em>When an AI agent fails five hundred times, reading fifteen random logs catches common errors but misses rarer failure groups that cause outages.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why does reading fifteen failed logs miss the real reason an AI agent breaks?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Log structured inputs, tool outputs, and failure signals for every failed agent run. Run automated failure-analysis clustering across 100% of failed traces.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Full-trace clustering eliminates sampling blind spots across rare root causes, while stage attribution prevents teams from mistaking prompt or tool-harness fixes for weight improvements.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Information limit (missing or compressed facts cannot be reconstructed after they are lost). Failure clustering only sees defects that are logged and flagged as failures; silent factual errors without automated checks remain invisible.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A team upgrades their model weights and tool harness together, sees a 15-point jump, and attributes all gains to the new weights. Running fixed-base stage attribution separates how much came from the harness.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab01_looped_transformers measured base layers = 78; looped layer passes = 106. Reusing 28 middle layers saves 26.42% weight memory vs.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Reusing 28 middle layers saves 26.42% weight memory vs.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-03">
-          <div class="s2s-kicker">SECTION 03 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>A model that streams four times faster still finish a task slower</h2>
-          <p class="s2s-sub"><em>On a local machine, generating each token waits on reading model weights from memory.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why can a model that streams four times faster still finish a task slower?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Measure active weight bytes loaded per decode step for dense versus sparse MoE architectures. Record total reasoning plus answer tokens required to solve representative multi-step tasks.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Wall-clock seconds per correct answer accounts for both memory-bandwidth read speed and total generated reasoning tokens, exposing verbosity traps hidden by raw streaming speed.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit (moving data across memory, wires, or steps takes fixed time and energy). At high multi-user batch sizes, serving shifts from memory-bandwidth-bound to compute-bound, changing the dense-versus-MoE crossover point.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A benchmark table highlights a 4x tokens-per-second win for Model B. Checking total tokens emitted per solved task immediately exposes whether end-to-end wall-clock latency actually improved.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab02_positional_embeddings measured train context tokens = 8192; absolute 1m fidelity = 0.05. At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-04">
-          <div class="s2s-kicker">SECTION 04 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Long conversations run out of GPU memory before compute maxes out</h2>
-          <p class="s2s-sub"><em>To avoid recomputing past words on every step, models save key and value tables in GPU memory.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why do long conversations run out of GPU memory before compute maxes out?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Measure free GPU HBM remaining after loading model weights. Replace full per-head KV storage with grouped heads (GQA) or a shared low-rank latent vector (MLA).</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Compressing per-token KV storage by 8x to 28x keeps long-context sequences inside fast High-Bandwidth Memory (HBM), preventing out-of-memory failures and unlocking higher batch sizes.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit (moving data across memory, wires, or steps takes fixed time and energy). Extreme latent compression or aggressive KV quantization can degrade exact needle retrieval if the rank drops below the task&#x27;s information density.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>An architect sizes a long-context cluster using only weight memory. Adding 128K-token MHA KV cache math proves the server will run out of memory on sequence one.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab03_pretraining_vs_rlvr measured base v1 verifiable score = 52.00; base v2 pretraining only score = 60.06. Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-05">
-          <div class="s2s-kicker">SECTION 05 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Running the same middle layers twice sometimes save work and sometimes waste it</h2>
-          <p class="s2s-sub"><em>Running the same middle layers twice adds extra thinking steps without storing extra weights.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why does running the same middle layers twice sometimes save work and sometimes waste it?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Store a compact set of decoder layer weights in GPU memory. Route intermediate token activations back through the designated middle layers for a second or third pass.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Weight reuse holds memory footprint fixed while applying additional sequential transformations per token, allowing harder reasoning steps to settle in fewer output tokens.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit (moving data across memory, wires, or steps takes fixed time and energy). Fixed-count looping wastes compute on easy tokens that do not need extra passes and cannot stop runaway reasoning loops on its own.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A team claims a looped model is cheaper because it emits 15% fewer tokens. Multiplying emitted tokens by 1.36x layer passes per token reveals whether total compute actually rose or fell.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab04_dense_vs_moe_latency measured dense raw tok s = 21.33; moe raw tok s = 90.00. Sparse MoE streams 4.22x faster (90.0 vs.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Sparse MoE streams 4.22x faster (90.0 vs.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-06">
-          <div class="s2s-kicker">SECTION 06 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>When does self-hosting an open-weight model beat paying a closed frontier API</h2>
-          <p class="s2s-sub"><em>Over two and a half years, leading open-weight models have consistently launched two to six months behind the top closed models.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>When does self-hosting an open-weight model beat paying a closed frontier API?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Measure benchmark adequacy of current open-weight models on internal domain tasks. Measure peak server tokens per second and average hourly traffic utilization.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Modeling fixed hourly GPU rent against variable API spend reveals the exact utilization breakeven point where self-hosting wins financially.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Sample support limit (rare real-world cases absent from training data break generalization). Sudden traffic spikes or tasks needing capabilities only present in the latest closed frontier release still require hybrid API routing.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>An engineering lead insists self-hosting open weights is always cheaper than APIs. Plugging a 5% average daytime utilization into hourly GPU rent proves self-hosting costs 5.5x more until volume grows.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab05_kv_cache_compression measured free kv hbm gb = 48.00; mha 128k gb per seq = 256.00. At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-07">
-          <div class="s2s-kicker">SECTION 07 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Language models lose track of word order past their training length</h2>
-          <p class="s2s-sub"><em>Attention compares word vectors without knowing where they sit in a document.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why do language models lose track of word order past their training length?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Group each query and key vector into adjacent coordinate pairs. Rotate each pair by an angle proportional to token slot times its frequency band.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Separating high-frequency local bands from low-frequency long-range bands prevents phase wrap-around collisions while preserving crisp nearby syntax matching.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Boundary constraint (hard physical, safety, or precision walls reject invalid states). Even with clean positional angles, softmax attention still dilutes signal when hundreds of thousands of irrelevant tokens crowd the context window.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A vendor advertises 1M-token context by linearly scaling all RoPE frequencies. Measuring local code syntax accuracy alongside 1M-token retrieval exposes whether uniform stretching blurred nearby token order.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab06_rlvr_and_test_time_budget measured puzzles tested = 100; unbounded solved = 39. Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-08">
-          <div class="s2s-kicker">SECTION 08 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Why did reasoning benchmarks jump faster than base model loss after GPT-4o</h2>
-          <p class="s2s-sub"><em>Pre-training loss measures how accurately a base model predicts the next word across broad text.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why did reasoning benchmarks jump faster than base model loss after GPT-4o?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Record held-out log-perplexity of the pre-trained base checkpoint. Apply verifiable-reward post-training on math and code checkers.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Separating base-model loss from post-training and token budget reveals whether a score jump. Transfers to unscored real-world workflows or stays narrow to scored math and coding tests.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Incentive or proxy gap (optimizing a shortcut metric diverges from the true real-world goal). Without fixed-base stage controls, public leaderboard charts confound base pre-training, post-training methods, and inference token budgets on one axis.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A benchmark chart shows a 30-point jump over last year&#x27;s model. Normalizing by decode tokens per answer and testing on unscored enterprise files separates genuine base progress from token-budget expansion.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab07_open_weight_lag_economics measured api cost per m tokens usd = 10.00; self hosted 5pct util usd per m = 55.56. At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API).</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API).</div>
-        </article>
-        <article class="s2s-chapter" id="sec-09">
-          <div class="s2s-kicker">SECTION 09 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Reasoning models sometimes burn 256,000 tokens and still fail a simple puzzle</h2>
-          <p class="s2s-sub"><em>Verifiable reward training grades candidate solutions with exact code tests or math checkers instead of human guesses.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why do reasoning models sometimes burn 256,000 tokens and still fail a simple puzzle?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Generate multiple candidate reasoning traces per training prompt. Score each trace with an isolated compiler, unit test, or exact math verifier.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Exact verifier signals eliminate subjective reward hacking during training. Runtime stuck cutoffs halt non-productive token loops and route hard constraint search to fast exact tools.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Feedback or delay limit (delayed or noisy signals let small errors compound before correction). RLVR requires tasks with verifiable outcomes; applying it where no exact checker exists reintroduces proxy reward hacking.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>A team raises the max reasoning token cap from 16K to 256K to fix hard failures. Measuring marginal solve rate per 10K tokens exposes where runaway loops burn budget with zero gain.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] lab08_harness_eval_and_autofa measured total failed traces = 500; manual spot check sample = 15. AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs.</div>
-        </article>
-        <article class="s2s-chapter" id="sec-10">
-          <div class="s2s-kicker">SECTION 10 · FIRST-PRINCIPLES MECHANISM</div>
-          <h2>Memory Bandwidth and Test-Time Verification Will Govern Reasoning Gains Through 2031</h2>
-          <p class="s2s-sub"><em>[3-5 Year Outlook] Between 2027 and 2031, serving cost per verified answer will depend more on key-value cache size and routing balance than on total weight count.</em></p>
-          <div class="s2s-why-box">
-            <span class="s2s-why-label">DEEP WHY-QUESTION</span>
-            <p>Why does shrinking memory traffic per generated word matter more than shrinking total math operations during serving?</p>
-          </div>
-          <div class="s2s-grid-2">
-            <div class="s2s-card"><h3>What Happens</h3><p>Generating one word at a time reads billions of stored weights and past attention keys from memory for just a few math steps.</p></div>
-            <div class="s2s-card"><h3>Why It Works</h3><p>Grouped attention, sparse expert routing, and quantized caches cut the bytes moved per word so chips stay busy.</p></div>
-            <div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: if sparse experts route unevenly across chips, fast processors sit idle waiting for the busiest chip.</p></div>
-            <div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Measure words per second and energy per solved task as context length grows from four thousand to sixty-four thousand words.</p></div>
-          </div>
-          <div class="s2s-proof"><strong>Verified Proof:</strong> [3-5 Year Outlook] Grounded in 8 audited first-principles modules and 8 deterministic local lab checks.</div>
-          <div class="s2s-takeaway"><strong>Takeaway:</strong> Optimize bytes moved per verified answer, not parameter counts on a spec sheet.</div>
-        </article>
-  <footer>Generated directly from content/first-principles-canonical.md using official Sense-to-Silicon (s2s) tokens and self-hosted Fraunces, Inter Tight, and JetBrains Mono fonts.</footer>
+  <section style="margin:24px 0;"><svg viewBox="0 0 580 250" width="100%" role="img" aria-label="Fundamental Limits Distribution" style="max-width:580px;display:block;margin:12px auto;"><rect x="0" y="0" width="580" height="250" rx="8" fill="#fbf8f2" stroke="#dccfba"/><text x="20" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">VERIFIED LABS BY FUNDAMENTAL PHYSICAL LIMIT</text><text x="150" y="52" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Information</text><rect x="164" y="38" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="52" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="86" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Waiting / Move</text><rect x="164" y="72" width="340" height="20" rx="3" fill="#9b4019"/><text x="514" y="86" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">3 labs</text><text x="150" y="120" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Feedback / Delay</text><rect x="164" y="106" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="120" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="154" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Sample Support</text><rect x="164" y="140" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="154" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="188" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Boundary Wall</text><rect x="164" y="174" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="188" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text><text x="150" y="222" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">Proxy Gap</text><rect x="164" y="208" width="113" height="20" rx="3" fill="#3a2e26"/><text x="287" y="222" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">1 labs</text></svg></section>
+  <article class="s2s-chapter" id="sec-01"><div class="s2s-kicker">CHAPTER 01 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Five Plain Steps Explain What Actually Governs Language Model Speed and Reasoning</h2><p class="s2s-sub"><em>Modern language model cost and accuracy are governed by memory bandwidth, attention cache size, and bounded verification—not raw parameter count alone.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why does a beginner need to understand memory movement and verification before comparing model parameter counts or headline benchmark scores?</p></div><div class="s2s-essay"><p class='s2s-prose'>Most public comparisons focus on total parameter count and raw tokens per second. Those two numbers hide the real physical walls inside a server rack. When a language model generates text one token at a time, the chip spends most of its time hauling stored weights and past attention keys across memory wires rather than doing math.</p><p class='s2s-prose'>This course explains modern architecture in five plain steps. Step 1 measures how many bytes move per generated word. Step 2 shrinks the attention cache so long documents fit on real GPUs. Step 3 checks whether extra reasoning tokens actually solve harder problems or just stall in loops. Step 4 separates benchmark gains from real workflow value. Step 5 measures how much reliability comes from the surrounding software harness rather than the weights.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Every architectural choice trades memory bandwidth, cache size, and decode length against verified task completion time and cost.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Measuring bytes moved and wall-clock time per solved task exposes hidden bottlenecks that parameter counts conceal.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: ignoring memory traffic and verbose token loops leads teams to buy hardware that sits idle waiting on data.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Ask a newcomer to read these five steps and predict why a model streaming 4x faster per token can still finish a task slower.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] All 8 deterministic zero-GPU simulations in this repository quantify memory, latency, reasoning, and self-hosting economics directly.</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Judge every language model architecture by wall-clock time and dollar cost per verified solved task.</div></article><article class="s2s-chapter" id="sec-02"><div class="s2s-kicker">CHAPTER 02 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Reusing Middle Transformer Layers Saves Weight Memory at a Per-Token Depth Cost</h2><p class="s2s-sub"><em>Looping 28 middle layers saved 26.42% weight memory and cut AIME25 work per correct answer by 7.8%, but spent 10.43% more layer work on broad MMLU-Pro questions.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why does running the same transformer layers twice help hard multi-step math while costing extra compute on routine factual questions?</p></div><div class="s2s-essay"><p class='s2s-prose'>Standard transformers stack unique layers from bottom to top, so making a model deeper forces you to store and load more unique weights. Looped transformers take a different path: they pass hidden states through a shared middle block more than once. That weight reuse cuts total memory footprint significantly compared to stacking unique layers.</p><p class='s2s-prose'>The trade-off is strictly physical. Every single token now travels through more layer passes, multiplying compute per token by about one-third. On hard multi-step math problems, extra depth raises accuracy enough to lower total work per solved problem. On easy factual lookups that never needed extra depth, every token pays the extra compute tax anyway.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Hidden states loop through a shared block of middle layers multiple times, trading extra compute passes per token for lower stored weight memory.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Weight reuse gives difficult reasoning tokens deeper sequential computation without enlarging the model&#x27;s weight footprint.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: fixed looping forces simple factual tokens to pay full extra layer depth when no extra reasoning was needed.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Measure total layer work per correct answer for a looped model versus a standard stack on hard math problems and broad factual questions.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab01_looped_transformers` saved 26.42% weight memory and cut AIME25 work per win by 7.8%, while spending +10.43% extra work on MMLU-Pro (1.36x depth per token).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Weight reuse pays off on hard multi-step reasoning, but needs adaptive early exit to avoid over-spending on simple tokens.</div></article><article class="s2s-chapter" id="sec-03"><div class="s2s-kicker">CHAPTER 03 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Frequency Band Scaling Preserves Attention Fidelity Across One-Million-Token Contexts</h2><p class="s2s-sub"><em>At 1M tokens (128x past an 8K training boundary), unscaled RoPE attention fidelity collapsed to 0.0032, while YaRN band scaling held 0.715 (223.44x higher).</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why does a transformer trained on 8,000-word windows suddenly lose track of word order when given a 1,000,000-word document?</p></div><div class="s2s-essay"><p class='s2s-prose'>Transformers read all words in parallel, so they rely on positional rotations—Rotary Position Embeddings (RoPE)—to tell how far apart two words sit. Fast-rotating dimensions track nearby words, while slow-rotating dimensions track distant paragraphs.</p><p class='s2s-prose'>When you feed a document 128 times longer than the training window without adjustment, the slow dimensions spin into angles the network never saw during training and attention collapses. YaRN solves this by scaling frequency bands selectively: it leaves high-frequency local bands untouched so nearby grammar stays sharp, while smoothly stretching low-frequency bands to cover the full million-token span.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Frequency-aware scaling stretches slow positional rotation bands across long windows while preserving fast local bands intact.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Local syntax keeps exact training angles while distant document positions stay smoothly inside the learned angular range.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Boundary constraint: extrapolating unscaled rotary angles far past the training context breaks relative distance signals completely.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Measure relative attention fidelity at 128K and 1M tokens for absolute positions, unscaled RoPE, and YaRN band scaling trained at 8K.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab02_positional_embeddings` saw unscaled RoPE drop to 0.0032 fidelity at 1M tokens, while YaRN held 0.715 (223.44x higher fidelity).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Long-context reliability requires band-selective frequency scaling; naive extrapolation fails sharply past the training window.</div></article><article class="s2s-chapter" id="sec-04"><div class="s2s-kicker">CHAPTER 04 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Verifiable RLVR Lifts Benchmarks Nearly Three Times Faster Than Unscored Enterprise Work</h2><p class="s2s-sub"><em>Continued pre-training, RLVR, and 25x decode tokens lifted verifiable scores +33.76 points, yet unscored enterprise workflows rose only +12.35 points (2.73x proxy skew).</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why do headline math and coding leaderboard jumps often feel much larger than the actual improvement teams see on messy daily business tasks?</p></div><div class="s2s-essay"><p class='s2s-prose'>Modern post-training stacks three distinct levers: continued pre-training on high-quality text, reinforcement learning with verifiable rewards (RLVR), and longer test-time thinking chains. Because math proofs and unit-tested code offer automatic yes-or-no grading, RLVR can run millions of training rounds directly against those exact tasks.</p><p class='s2s-prose'>Messy enterprise workflows—writing nuanced legal memos, reconciling ambiguous customer emails, or planning open-ended projects—rarely have automatic graders. Those tasks benefit mostly from the underlying pre-training base rather than RLVR specialization. Mistaking a 33-point math leaderboard jump for a universal 33-point business gain leads to misaligned budgets.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>RLVR and long decode chains produce rapid gains on automatically verifiable domains while open-ended unscored tasks improve much more slowly.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Exact verifiers supply dense, noise-free reinforcement signal on math and code that ambiguous human tasks lack.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Incentive or proxy gap: public leaderboards overweight verifiable puzzles and conceal the smaller lift on ungraded workflows.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Track identical model checkpoints across continued pre-training, RLVR, and long decoding on both verifiable benchmarks and internal unscored workflows.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab03_pretraining_vs_rlvr` measured +33.76 points on verifiable benchmarks versus +12.35 points on unscored workflows (2.73x proxy skew).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Always evaluate new model releases on your own real internal workflows, not solely on verifiable public leaderboards.</div></article><article class="s2s-chapter" id="sec-05"><div class="s2s-kicker">CHAPTER 05 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Raw Tokens Per Second Hides Wall-Clock Loss When Verbose Models Emit More Words</h2><p class="s2s-sub"><em>Sparse MoE streamed 4.22x faster (90.0 vs 21.33 tok/s) yet emitted 3.7x more tokens; with speculative decoding, the concise dense model finished 8.76% faster overall.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why can a sparse Mixture-of-Experts model stream words four times faster per second and still lose to a dense model on total time to answer?</p></div><div class="s2s-essay"><p class='s2s-prose'>Sparse Mixture-of-Experts (MoE) models activate only a small fraction of their weights on each token. Moving fewer weight bytes from GPU memory lets them stream tokens dramatically faster per second than a large dense model.</p><p class='s2s-prose'>However, users do not care about tokens per second—they care about when the finished answer arrives. If a chatty sparse model generates nearly four times as many reasoning tokens to solve the same task, its raw speed advantage vanishes almost completely. When the concise dense model adds speculative decoding to verify several draft tokens in parallel, it crosses the finish line first.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Sparse activation boosts raw token streaming speed, while verbosity multiplies total tokens needed and erases wall-clock savings.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Speculative decoding batches multiple draft tokens into one memory read, unlocking parallel GPU compute on concise dense models.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: total wall-clock latency equals total generated tokens divided by token rate; raising both cancels the win.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Measure both tokens per second and total wall-clock seconds to task completion for dense versus sparse MoE with and without speculative decoding.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab04_dense_vs_moe_latency` showed MoE at 90.0 vs 21.33 tok/s (4.22x) but 6,882 vs 1,860 tokens; with speculative decoding, dense finished in 34.88s vs 38.23s (8.76% faster).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Benchmark total seconds and dollars to a finished correct answer—never raw tokens per second alone.</div></article><article class="s2s-chapter" id="sec-06"><div class="s2s-kicker">CHAPTER 06 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Compressing the Key-Value Cache Unlocks Concurrent Long-Context Serving on Real GPUs</h2><p class="s2s-sub"><em>At 128K tokens on an 80 GB GPU, standard MHA needed 256.0 GB per request (0 fit), GQA fit 1 request (32.0 GB), and MLA shrank cache 28.44x to 9.0 GB (5 concurrent requests).</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why does a long conversation crash an 80-gigabyte GPU with out-of-memory errors even when the model weights take up less than half the chip?</p></div><div class="s2s-essay"><p class='s2s-prose'>To avoid re-reading every earlier word from scratch, transformers store past attention keys and values in GPU memory—the KV cache. In standard Multi-Head Attention (MHA), every attention head stores its own full key and value vectors for every token. At 128,000 tokens, a single user&#x27;s cache balloons to 256 gigabytes and cannot fit on an 80-gigabyte card at all.</p><p class='s2s-prose'>Grouped-Query Attention (GQA) shares key-value heads across groups, shrinking the cache eightfold so one long sequence fits. Multi-Head Latent Attention (MLA) compresses keys and values into a tiny low-rank latent vector, cutting memory 28.44 times so five 128K users share one card cleanly—and even a one-million-token sequence fits in 72 gigabytes instead of two terabytes.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Compressing attention keys and values into shared groups or low-rank latent vectors shrinks per-token GPU memory dramatically.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Smaller caches let GPUs hold multiple long-context users in memory simultaneously, raising hardware utilization and slashing serving cost.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: uncompressed caches exhaust high-bandwidth memory and starve the chip&#x27;s math units on batch size one.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Compute exact KV-cache gigabytes and maximum concurrent users on an 80 GB GPU at 128K and 1M context for MHA, GQA, and MLA.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab05_kv_cache_compression` cut 128K cache from 256.0 GB (MHA, 0 fit) to 32.0 GB (GQA, 1 fit) and 9.0 GB (MLA, 5 fit; 28.44x compression).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Long-context serving economics depend directly on KV-cache compression; MLA turns impossible memory bills into high-batch serving.</div></article><article class="s2s-chapter" id="sec-07"><div class="s2s-kicker">CHAPTER 07 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Bounding Test-Time Thinking Chains With Tool Handoffs Cuts Compute Nearly Seventeen Times</h2><p class="s2s-sub"><em>Unbounded 256K-token chains solved only 39/100 puzzles at 158,135 mean tokens; a 12K stuck detector with deterministic tool handoff solved 100/100 while cutting tokens 16.79x.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why does letting a reasoning model think for hundreds of thousands of tokens often waste huge compute without solving the problem?</p></div><div class="s2s-essay"><p class='s2s-prose'>Test-time compute helps when a model explores genuinely new solution branches. Once a model gets stuck repeating a broken assumption, letting it generate another 100,000 tokens rarely rescues the answer. Instead, it burns money and fills the context window with circular dead ends.</p><p class='s2s-prose'>Putting a strict budget guard on thinking chains solves both cost and accuracy. When a 12,000-token stuck detector notices repeated reasoning loops, it halts text generation and hands the structured sub-problem to a deterministic code interpreter or exact solver. Every puzzle gets solved cleanly at a fraction of the token cost.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>A lightweight monitor watches token budget and loop repetition, halting stalled chains early and routing exact sub-problems to deterministic tools.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Deterministic solvers finish exact math and logic steps in milliseconds instead of burning tens of thousands of speculative tokens.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Feedback or delay limit: without an external loop detector or tool handoff, reasoning chains spiral in self-confirming dead ends.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Run 100 hard puzzles with unbounded 256K-token chains versus a 12K-token stuck detector paired with deterministic solver handoffs.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab06_rlvr_and_test_time_budget` jumped from 39/100 solved (158,134.9 mean tokens) to 100/100 solved (9,416.9 mean tokens)—a 16.79x token compute reduction.</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Cap thinking budgets and hand stalled exact sub-problems to deterministic tools rather than paying for unbounded token spirals.</div></article><article class="s2s-chapter" id="sec-08"><div class="s2s-kicker">CHAPTER 08 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Self-Hosting Open Weights Beats API Pricing Only Above 27.8% GPU Utilization</h2><p class="s2s-sub"><em>At 5% utilization self-hosting cost \$55.56 per million tokens versus a \$10.00 API, yet at 45% utilization open weights cut monthly spend 38.27% (\$17,520 vs \$28,382).</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why do teams often lose money when they switch from a hosted API to self-hosted open-weight GPUs too early?</p></div><div class="s2s-essay"><p class='s2s-prose'>Hosted APIs charge strictly per token used, so idle night hours cost zero dollars. Dedicated GPU servers charge the exact same hourly rent whether they serve zero requests or run at full capacity. At low five-percent utilization, paying for idle silicon makes self-hosted tokens more than five times pricier than a frontier API.</p><p class='s2s-prose'>Once sustained traffic crosses the breakeven utilization threshold—just under twenty-eight percent in our verified cost model—fixed GPU rent spreads across enough tokens to beat per-token API pricing decisively. Teams must also weigh the 71-to-177-day open-weight frontier capability lag against privacy, latency control, and monthly savings.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Dedicated GPU costs divide across actual traffic volume, making APIs cheaper at bursty low usage and self-hosting cheaper at steady high utilization.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>High utilization amortizes fixed GPU cluster rent below per-token API margins while granting full control over weights and data privacy.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Sample support limit: sizing dedicated clusters for rare peak spikes leaves GPUs idle most of the week and destroys unit economics.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Model monthly spend across 5%, 28%, and 45% GPU utilization comparing per-token API billing against dedicated open-weight hosting.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab07_open_weight_lag_economics` found breakeven at 27.78% utilization; at 45% utilization self-hosting saved 38.27% (\$17,520.0 vs \$28,382.4/month).</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Use APIs for bursty traffic below 28% utilization, and self-host open weights once steady baseline volume amortizes GPU rent.</div></article><article class="s2s-chapter" id="sec-09"><div class="s2s-kicker">CHAPTER 09 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Automated Failure Analysis Catches Rare Bugs and Proves Harness Impact</h2><p class="s2s-sub"><em>AutoFA recovered 6/6 failure clusters across 500 traces (catching 2/2 rare bugs vs 1/2 manually), and fixed-base attribution proved 27.33% of total gain came from the harness.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why do manual spot-checks miss rare production failures, and why do teams mistakenly credit model weights for gains created by their software harness?</p></div><div class="s2s-essay"><p class='s2s-prose'>When an application logs 500 failed runs, an engineer reading fifteen random traces will see the most common bugs and easily miss rare, high-severity failure clusters. Automated Failure Analysis (AutoFA) clusters every failed trace systematically, surfacing both frequent and rare root causes across the entire log.</p><p class='s2s-prose'>Equally important is clean attribution. Upgrading a model and tweaking prompts, retries, and tool schemas in the same week makes it impossible to know what actually drove the accuracy jump. Holding the base weights fixed while measuring each harness step separately reveals that more than a quarter of total reliability comes from the harness alone.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Automated trace clustering classifies all failed runs into root-cause groups, while fixed-base ablation separates harness gains from weight gains.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Full-log clustering catches rare bugs that small manual samples miss, and fixed-base controls prevent wasted model migrations.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Information limit: reading only a tiny manual sample of logs leaves rare systemic failures invisible until customers report them.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Compare root causes found by a 15-trace manual review versus full 500-trace automated clustering, and measure fixed-weight harness lift.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [Lab Check] `lab08_harness_eval_and_autofa` found 6/6 root causes (2/2 rare clusters vs 1/2 manual) and proved 27.33% of total gain came from the harness.</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Cluster every failed trace automatically and measure harness lift separately before paying for a heavier base model.</div></article><article class="s2s-chapter" id="sec-10"><div class="s2s-kicker">CHAPTER 10 · HAND-WRITTEN FIRST PRINCIPLES</div><h2>Memory-Efficient Serving and Bounded Verification Will Govern Reasoning Through 2031</h2><p class="s2s-sub"><em>[3-5 Year Outlook] Between 2027 and 2031, cost per verified answer will depend more on KV-cache compression, adaptive depth, and tool handoffs than on raw parameter counts.</em></p><div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>Why will architecture efficiency and bounded verification beat raw model size for lowering real-world AI serving cost over the next five years?</p></div><div class="s2s-essay"><p class='s2s-prose'>Every year, training larger dense parameter counts yields smaller returns per dollar of electricity and memory bandwidth. Meanwhile, architectural innovations that cut bytes moved per answer—latent KV compression, speculative decoding, adaptive looped depth, and early handoffs to deterministic solvers—compound directly on existing silicon.</p><p class='s2s-prose'>Over the next three to five years, winning teams will route easy tokens through fast concise paths, compress long contexts, and cap runaway thinking loops early. They will self-host open weights on steady baseline traffic while keeping frontier APIs for peak spikes.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Production stacks combine latent cache compression, bounded tool-assisted reasoning, and hybrid API-plus-open-weight routing to minimize cost per verified outcome.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Cutting bytes moved and wasted reasoning tokens directly attacks the physical memory-bandwidth wall of modern GPUs.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>Waiting or movement limit: shipping verbose, uncompressed models scales memory bills faster than customer value.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Track wall-clock latency and total dollars per verified solved task over twelve months between raw largest-model deployments and compressed tool-bounded stacks.</p></div></div><div class="s2s-proof"><strong>Verified Proof:</strong> [3-5 Year Outlook] Grounded in 8 audited architectural simulations covering looped depth, YaRN, RLVR skew, MoE latency, MLA cache, bounded compute, self-hosting, and AutoFA.</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Optimize bytes moved and tool handoffs per verified answer—that is where durable architectural advantage lives.</div></article>
+  <footer>Rendered directly from hand-written content/first-principles-canonical.md using official Sense-to-Silicon (s2s) tokens and self-hosted Fraunces, Inter Tight, and JetBrains Mono fonts.</footer>
 </div>
 </body>
 </html>

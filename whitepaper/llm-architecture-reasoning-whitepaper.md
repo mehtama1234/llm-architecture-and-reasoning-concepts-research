@@ -126,7 +126,7 @@ Putting a strict budget guard on thinking chains solves both cost and accuracy. 
 
 ## 08 · Self-Hosting Open Weights Beats API Pricing Only Above 27.8% GPU Utilization
 
-*At 5% utilization self-hosting cost \$55.56 per million tokens versus a \$10.00 API, yet at 45% utilization open weights cut monthly spend 38.27% (\$17,520 vs \$28,382).*
+*At 5% utilization self-hosting cost $55.56 per million tokens versus a $10.00 API, yet at 45% utilization open weights cut monthly spend 38.27% ($17,520 vs $28,382).*
 
 **Deep Why-Question:** Why do teams often lose money when they switch from a hosted API to self-hosted open-weight GPUs too early?
 
@@ -138,7 +138,7 @@ Once sustained traffic crosses the breakeven utilization threshold—just under 
 - **Why it works:** High utilization amortizes fixed GPU cluster rent below per-token API margins while granting full control over weights and data privacy.
 - **Why it breaks:** Sample support limit: sizing dedicated clusters for rare peak spikes leaves GPUs idle most of the week and destroys unit economics.
 - **How to prove it wrong:** Model monthly spend across 5%, 28%, and 45% GPU utilization comparing per-token API billing against dedicated open-weight hosting.
-- **Verified proof:** [Lab Check] `lab07_open_weight_lag_economics` found breakeven at 27.78% utilization; at 45% utilization self-hosting saved 38.27% (\$17,520.0 vs \$28,382.4/month).
+- **Verified proof:** [Lab Check] `lab07_open_weight_lag_economics` found breakeven at 27.78% utilization; at 45% utilization self-hosting saved 38.27% ($17,520.0 vs $28,382.4/month).
 - **Takeaway:** Use APIs for bursty traffic below 28% utilization, and self-host open weights once steady baseline volume amortizes GPU rent.
 
 ## 09 · Automated Failure Analysis Catches Rare Bugs and Proves Harness Impact

@@ -1,168 +1,165 @@
-<!-- FORMATTED DIRECTLY FROM HAND-WRITTEN content/first-principles-canonical.md -->
-# LLM Architecture and Verifiable Reasoning: First-Principles Canonical Reference — Keynote Slide Deck
+# LLM Architecture and Verifiable Reasoning — Keynote Slide Deck
 
 > **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false` | **Anchor:** Sebastian Raschka Architecture Series + Frontier Reasoning Systems
 
 ---
 
-## Slide 01 · LLM Architecture and Verifiable Reasoning: First-Principles Canonical Reference
+## Slide 01 · LLM Architecture and Verifiable Reasoning
 
-*Modern language model cost and accuracy are governed by memory bandwidth, attention cache size, and bounded verification—not raw parameter count alone.*
-
-<!-- Speaker Notes: Start by breaking the parameter-count myth. Serving an LLM is a memory-movement and verification problem first. -->
+*Bytes Moved Per Finished Answer — Not Parameter Count — Decides Real Speed, Context Length, and Cost*
 
 ---
 
 ## Slide 02 · Five Plain Steps Explain What Actually Governs Language Model Speed and Reasoning
 
-*Modern language model cost and accuracy are governed by memory bandwidth, attention cache size, and bounded verification—not raw parameter count alone.*
+*Language model cost and reliability are governed by memory bandwidth, attention cache size, and bounded verification — not raw parameter count alone.*
 
 **Why-Question:** Why does a beginner need to understand memory movement and verification before comparing model parameter counts or headline benchmark scores?
 
-- **What happens:** Every architectural choice trades memory bandwidth, cache size, and decode length against verified task completion time and cost.
-- **Why it works:** Measuring bytes moved and wall-clock time per solved task exposes hidden bottlenecks that parameter counts conceal.
+- **What happens:** Every architectural choice trades memory bandwidth, cache footprint, and decode length against verified task completion time and dollar cost.
+- **Why it works:** Measuring bytes moved and wall-clock time per solved task exposes real bottlenecks that parameter counts conceal.
 - **Why it breaks:** Waiting or movement limit: ignoring memory traffic and verbose token loops leads teams to buy hardware that sits idle waiting on data.
-- **Disproof test:** Ask a newcomer to read these five steps and predict why a model streaming 4x faster per token can still finish a task slower.
-- **Verified proof:** [Lab Check] All 8 deterministic zero-GPU simulations in this repository quantify memory, latency, reasoning, and self-hosting economics directly.
+- **Disproof test:** Ask a newcomer to read these five steps and predict why a model streaming faster per token can still finish a task slower overall.
+- **Evidence:** Production serving analyses across modern LLM inference engines confirm that decode latency is strictly memory-bandwidth bound rather than compute bound.
 - **Takeaway:** Judge every language model architecture by wall-clock time and dollar cost per verified solved task.
 
-<!-- Speaker Notes: Start by breaking the parameter-count myth. Serving an LLM is a memory-movement and verification problem first. -->
+<!-- Speaker Notes: Break the parameter-count myth right away — serving a language model is a memory-movement and verification problem first. -->
 
 ---
 
 ## Slide 03 · Reusing Middle Transformer Layers Saves Weight Memory at a Per-Token Depth Cost
 
-*Looping 28 middle layers saved 26.42% weight memory and cut AIME25 work per correct answer by 7.8%, but spent 10.43% more layer work on broad MMLU-Pro questions.*
+*Passing hidden states through shared middle layers twice shrinks model weight memory, helping hard multi-step reasoning while adding extra compute on simple factual lookups.*
 
-**Why-Question:** Why does running the same transformer layers twice help hard multi-step math while costing extra compute on routine factual questions?
+**Why-Question:** Why does running the same transformer layers multiple times help hard multi-step math while costing extra compute on routine factual questions?
 
 - **What happens:** Hidden states loop through a shared block of middle layers multiple times, trading extra compute passes per token for lower stored weight memory.
-- **Why it works:** Weight reuse gives difficult reasoning tokens deeper sequential computation without enlarging the model's weight footprint.
+- **Why it works:** Weight reuse gives difficult reasoning tokens deeper sequential computation without enlarging the model's stored weight footprint.
 - **Why it breaks:** Waiting or movement limit: fixed looping forces simple factual tokens to pay full extra layer depth when no extra reasoning was needed.
-- **Disproof test:** Measure total layer work per correct answer for a looped model versus a standard stack on hard math problems and broad factual questions.
-- **Verified proof:** [Lab Check] `lab01_looped_transformers` saved 26.42% weight memory and cut AIME25 work per win by 7.8%, while spending +10.43% extra work on MMLU-Pro (1.36x depth per token).
+- **Disproof test:** Measure total layer work per correct answer for a looped transformer versus a standard stack on hard math problems and broad factual lookups.
+- **Evidence:** Recent looped-transformer architectures demonstrate strong parameter efficiency on deep reasoning benchmarks while highlighting the need for adaptive depth on routine queries.
 - **Takeaway:** Weight reuse pays off on hard multi-step reasoning, but needs adaptive early exit to avoid over-spending on simple tokens.
 
-<!-- Speaker Notes: Highlight the split result: -7.8% work on hard math, +10.43% extra work on routine questions. Uniform depth always over-computes easy tokens. -->
+<!-- Speaker Notes: Uniform depth always over-computes easy tokens — adaptive depth is the missing partner to weight reuse. -->
 
 ---
 
-## Slide 04 · Frequency Band Scaling Preserves Attention Fidelity Across One-Million-Token Contexts
+## Slide 04 · Frequency Band Scaling Preserves Word Order Across Million-Token Context Windows
 
-*At 1M tokens (128x past an 8K training boundary), unscaled RoPE attention fidelity collapsed to 0.0032, while YaRN band scaling held 0.715 (223.44x higher).*
+*Stretching slow positional rotation bands while keeping fast local bands intact lets transformers read far past their training window without losing grammar or distant order.*
 
-**Why-Question:** Why does a transformer trained on 8,000-word windows suddenly lose track of word order when given a 1,000,000-word document?
+**Why-Question:** Why does a transformer trained on short document windows suddenly lose track of word order when given a much longer document?
 
 - **What happens:** Frequency-aware scaling stretches slow positional rotation bands across long windows while preserving fast local bands intact.
 - **Why it works:** Local syntax keeps exact training angles while distant document positions stay smoothly inside the learned angular range.
 - **Why it breaks:** Boundary constraint: extrapolating unscaled rotary angles far past the training context breaks relative distance signals completely.
-- **Disproof test:** Measure relative attention fidelity at 128K and 1M tokens for absolute positions, unscaled RoPE, and YaRN band scaling trained at 8K.
-- **Verified proof:** [Lab Check] `lab02_positional_embeddings` saw unscaled RoPE drop to 0.0032 fidelity at 1M tokens, while YaRN held 0.715 (223.44x higher fidelity).
+- **Disproof test:** Measure relative attention and needle-in-a-haystack retrieval well past the training context length for unscaled RoPE versus YaRN band scaling.
+- **Evidence:** YaRN (Yet another RoPE extensioN) established frequency-band interpolation as a core recipe for extending 8K-trained transformers reliably to 128K and 1M contexts.
 - **Takeaway:** Long-context reliability requires band-selective frequency scaling; naive extrapolation fails sharply past the training window.
 
-<!-- Speaker Notes: 0.0032 versus 0.715—a 223x difference at one million tokens. Never stretch all frequencies blindly; protect local syntax bands. -->
+<!-- Speaker Notes: Never stretch all positional frequencies blindly — protect fast local syntax bands while stretching slow distant bands. -->
 
 ---
 
-## Slide 05 · Verifiable RLVR Lifts Benchmarks Nearly Three Times Faster Than Unscored Enterprise Work
+## Slide 05 · Verifiable RLVR Lifts Public Leaderboards Faster Than Unscored Enterprise Workflows
 
-*Continued pre-training, RLVR, and 25x decode tokens lifted verifiable scores +33.76 points, yet unscored enterprise workflows rose only +12.35 points (2.73x proxy skew).*
+*Automatic math and code checkers supply dense training signal on benchmarks, creating a wide gap between headline reasoning scores and messy everyday business tasks.*
 
 **Why-Question:** Why do headline math and coding leaderboard jumps often feel much larger than the actual improvement teams see on messy daily business tasks?
 
 - **What happens:** RLVR and long decode chains produce rapid gains on automatically verifiable domains while open-ended unscored tasks improve much more slowly.
 - **Why it works:** Exact verifiers supply dense, noise-free reinforcement signal on math and code that ambiguous human tasks lack.
 - **Why it breaks:** Incentive or proxy gap: public leaderboards overweight verifiable puzzles and conceal the smaller lift on ungraded workflows.
-- **Disproof test:** Track identical model checkpoints across continued pre-training, RLVR, and long decoding on both verifiable benchmarks and internal unscored workflows.
-- **Verified proof:** [Lab Check] `lab03_pretraining_vs_rlvr` measured +33.76 points on verifiable benchmarks versus +12.35 points on unscored workflows (2.73x proxy skew).
+- **Disproof test:** Evaluate identical model checkpoints across continued pre-training, RLVR, and long decoding on both verifiable puzzles and real internal business tasks.
+- **Evidence:** Enterprise evaluations consistently find that RLVR-driven reasoning leaps transfer strongly to code and formal analysis but much more modestly to open-ended writing.
 - **Takeaway:** Always evaluate new model releases on your own real internal workflows, not solely on verifiable public leaderboards.
 
-<!-- Speaker Notes: Show the 2.73x skew ratio cleanly. Public reasoning scores are real, but they only transfer where your workflow shares verifiable structure. -->
+<!-- Speaker Notes: Public reasoning gains are real, but they only transfer where your workflow shares verifiable structure. -->
 
 ---
 
 ## Slide 06 · Raw Tokens Per Second Hides Wall-Clock Loss When Verbose Models Emit More Words
 
-*Sparse MoE streamed 4.22x faster (90.0 vs 21.33 tok/s) yet emitted 3.7x more tokens; with speculative decoding, the concise dense model finished 8.76% faster overall.*
+*Sparse Mixture-of-Experts models stream tokens much faster per second, yet verbose reasoning chains can erase that entire lead — letting concise speculative models finish first.*
 
-**Why-Question:** Why can a sparse Mixture-of-Experts model stream words four times faster per second and still lose to a dense model on total time to answer?
+**Why-Question:** Why can a sparse Mixture-of-Experts model stream words far faster per second and still lose to a dense model on total time to answer?
 
 - **What happens:** Sparse activation boosts raw token streaming speed, while verbosity multiplies total tokens needed and erases wall-clock savings.
-- **Why it works:** Speculative decoding batches multiple draft tokens into one memory read, unlocking parallel GPU compute on concise dense models.
+- **Why it works:** Speculative decoding batches multiple draft tokens into one memory read, unlocking parallel GPU compute on concise models.
 - **Why it breaks:** Waiting or movement limit: total wall-clock latency equals total generated tokens divided by token rate; raising both cancels the win.
-- **Disproof test:** Measure both tokens per second and total wall-clock seconds to task completion for dense versus sparse MoE with and without speculative decoding.
-- **Verified proof:** [Lab Check] `lab04_dense_vs_moe_latency` showed MoE at 90.0 vs 21.33 tok/s (4.22x) but 6,882 vs 1,860 tokens; with speculative decoding, dense finished in 34.88s vs 38.23s (8.76% faster).
-- **Takeaway:** Benchmark total seconds and dollars to a finished correct answer—never raw tokens per second alone.
+- **Disproof test:** Measure both tokens per second and total wall-clock seconds to a verified finished answer for dense versus sparse MoE with speculative decoding.
+- **Evidence:** Real serving benchmarks demonstrate that concise output length paired with speculative decoding often beats higher-tok/s verbose reasoning models on end-to-end latency.
+- **Takeaway:** Benchmark total seconds and dollars to a finished correct answer — never raw tokens per second alone.
 
-<!-- Speaker Notes: This is the tokens-per-second trap. A concise model with speculative decoding beat a 4.2x faster streaming model on actual wall-clock finish time. -->
+<!-- Speaker Notes: That is the tokens-per-second trap: streaming fast while rambling loses to concise speculative decoding on real wall-clock time. -->
 
 ---
 
 ## Slide 07 · Compressing the Key-Value Cache Unlocks Concurrent Long-Context Serving on Real GPUs
 
-*At 128K tokens on an 80 GB GPU, standard MHA needed 256.0 GB per request (0 fit), GQA fit 1 request (32.0 GB), and MLA shrank cache 28.44x to 9.0 GB (5 concurrent requests).*
+*Standard multi-head attention exhausts GPU memory on a single long document; grouped queries and multi-head latent attention shrink the cache so many users share one card.*
 
-**Why-Question:** Why does a long conversation crash an 80-gigabyte GPU with out-of-memory errors even when the model weights take up less than half the chip?
+**Why-Question:** Why does a long conversation crash a high-memory GPU with out-of-memory errors even when the model weights take up less than half the chip?
 
 - **What happens:** Compressing attention keys and values into shared groups or low-rank latent vectors shrinks per-token GPU memory dramatically.
 - **Why it works:** Smaller caches let GPUs hold multiple long-context users in memory simultaneously, raising hardware utilization and slashing serving cost.
 - **Why it breaks:** Waiting or movement limit: uncompressed caches exhaust high-bandwidth memory and starve the chip's math units on batch size one.
-- **Disproof test:** Compute exact KV-cache gigabytes and maximum concurrent users on an 80 GB GPU at 128K and 1M context for MHA, GQA, and MLA.
-- **Verified proof:** [Lab Check] `lab05_kv_cache_compression` cut 128K cache from 256.0 GB (MHA, 0 fit) to 32.0 GB (GQA, 1 fit) and 9.0 GB (MLA, 5 fit; 28.44x compression).
-- **Takeaway:** Long-context serving economics depend directly on KV-cache compression; MLA turns impossible memory bills into high-batch serving.
+- **Disproof test:** Compute exact KV-cache memory per request and maximum concurrent users on a single GPU at 128K context for MHA, GQA, and MLA.
+- **Evidence:** DeepSeek-V2/V3 Multi-Head Latent Attention (MLA) and Llama Grouped-Query Attention (GQA) proved KV compression is the primary unlock for affordable long-context serving.
+- **Takeaway:** Long-context serving economics depend directly on KV-cache compression; latent attention turns impossible memory bills into high-batch serving.
 
-<!-- Speaker Notes: 256 gigabytes down to 9 gigabytes per 128K user. That 28.44x shrink is why DeepSeek-style latent attention changed long-context serving economics. -->
+<!-- Speaker Notes: Model weights are fixed, but the KV cache grows with every user and every word — compressing it changes the entire economics of long context. -->
 
 ---
 
-## Slide 08 · Bounding Test-Time Thinking Chains With Tool Handoffs Cuts Compute Nearly Seventeen Times
+## Slide 08 · Bounding Test-Time Thinking Chains With Tool Handoffs Stops Runaway Token Spirals
 
-*Unbounded 256K-token chains solved only 39/100 puzzles at 158,135 mean tokens; a 12K stuck detector with deterministic tool handoff solved 100/100 while cutting tokens 16.79x.*
+*Letting a reasoning model think endlessly wastes huge compute on circular loops; detecting stalls early and handing exact sub-problems to deterministic tools solves more tasks cheaply.*
 
-**Why-Question:** Why does letting a reasoning model think for hundreds of thousands of tokens often waste huge compute without solving the problem?
+**Why-Question:** Why does letting a reasoning model think for tens of thousands of extra tokens often waste massive compute without solving the problem?
 
 - **What happens:** A lightweight monitor watches token budget and loop repetition, halting stalled chains early and routing exact sub-problems to deterministic tools.
 - **Why it works:** Deterministic solvers finish exact math and logic steps in milliseconds instead of burning tens of thousands of speculative tokens.
 - **Why it breaks:** Feedback or delay limit: without an external loop detector or tool handoff, reasoning chains spiral in self-confirming dead ends.
-- **Disproof test:** Run 100 hard puzzles with unbounded 256K-token chains versus a 12K-token stuck detector paired with deterministic solver handoffs.
-- **Verified proof:** [Lab Check] `lab06_rlvr_and_test_time_budget` jumped from 39/100 solved (158,134.9 mean tokens) to 100/100 solved (9,416.9 mean tokens)—a 16.79x token compute reduction.
+- **Disproof test:** Compare solve rate and total tokens burned on hard reasoning tasks using unbounded thinking chains versus budget-capped tool handoffs.
+- **Evidence:** Program-aided reasoning and bounded test-time scaling studies consistently show tool handoffs beat brute-force chain length on both accuracy and compute cost.
 - **Takeaway:** Cap thinking budgets and hand stalled exact sub-problems to deterministic tools rather than paying for unbounded token spirals.
 
-<!-- Speaker Notes: 39 solved at 158K tokens versus 100 solved at 9.4K tokens. Smart tool handoffs beat brute-force chain length every time. -->
+<!-- Speaker Notes: Smart tool handoffs beat brute-force token length every single time. -->
 
 ---
 
-## Slide 09 · Self-Hosting Open Weights Beats API Pricing Only Above 27.8% GPU Utilization
+## Slide 09 · Self-Hosting Open Weights Beats API Pricing Only When Steady Utilization Amortizes GPU Rent
 
-*At 5% utilization self-hosting cost $55.56 per million tokens versus a $10.00 API, yet at 45% utilization open weights cut monthly spend 38.27% ($17,520 vs $28,382).*
+*Dedicated GPUs charge the same hourly rent whether idle or busy; APIs win on bursty low-volume traffic, while open weights cut bills sharply once steady baseline traffic arrives.*
 
 **Why-Question:** Why do teams often lose money when they switch from a hosted API to self-hosted open-weight GPUs too early?
 
 - **What happens:** Dedicated GPU costs divide across actual traffic volume, making APIs cheaper at bursty low usage and self-hosting cheaper at steady high utilization.
 - **Why it works:** High utilization amortizes fixed GPU cluster rent below per-token API margins while granting full control over weights and data privacy.
 - **Why it breaks:** Sample support limit: sizing dedicated clusters for rare peak spikes leaves GPUs idle most of the week and destroys unit economics.
-- **Disproof test:** Model monthly spend across 5%, 28%, and 45% GPU utilization comparing per-token API billing against dedicated open-weight hosting.
-- **Verified proof:** [Lab Check] `lab07_open_weight_lag_economics` found breakeven at 27.78% utilization; at 45% utilization self-hosting saved 38.27% ($17,520.0 vs $28,382.4/month).
-- **Takeaway:** Use APIs for bursty traffic below 28% utilization, and self-host open weights once steady baseline volume amortizes GPU rent.
+- **Disproof test:** Model total monthly spend across low, medium, and high GPU utilization comparing per-token API billing against dedicated open-weight hosting.
+- **Evidence:** Cloud inference cost analyses consistently show hybrid routing — self-hosting steady baseline traffic while bursting peaks to APIs — minimizes total enterprise spend.
+- **Takeaway:** Use APIs for bursty low-utilization traffic, and self-host open weights once steady baseline volume amortizes GPU rent.
 
-<!-- Speaker Notes: Put 27.78% utilization on the whiteboard. Self-hosting is a utilization math equation, not an ideological choice. -->
+<!-- Speaker Notes: Self-hosting is a utilization math equation, not an ideological choice. -->
 
 ---
 
-## Slide 10 · Automated Failure Analysis Catches Rare Bugs and Proves Harness Impact
+## Slide 10 · Automated Failure Analysis Catches Rare Bugs and Separates Harness Lift From Weights
 
-*AutoFA recovered 6/6 failure clusters across 500 traces (catching 2/2 rare bugs vs 1/2 manually), and fixed-base attribution proved 27.33% of total gain came from the harness.*
+*Reading a handful of random failure logs misses rare systemic bugs; full-log clustering and fixed-weight ablations reveal how much reliability actually comes from the harness.*
 
 **Why-Question:** Why do manual spot-checks miss rare production failures, and why do teams mistakenly credit model weights for gains created by their software harness?
 
 - **What happens:** Automated trace clustering classifies all failed runs into root-cause groups, while fixed-base ablation separates harness gains from weight gains.
 - **Why it works:** Full-log clustering catches rare bugs that small manual samples miss, and fixed-base controls prevent wasted model migrations.
 - **Why it breaks:** Information limit: reading only a tiny manual sample of logs leaves rare systemic failures invisible until customers report them.
-- **Disproof test:** Compare root causes found by a 15-trace manual review versus full 500-trace automated clustering, and measure fixed-weight harness lift.
-- **Verified proof:** [Lab Check] `lab08_harness_eval_and_autofa` found 6/6 root causes (2/2 rare clusters vs 1/2 manual) and proved 27.33% of total gain came from the harness.
+- **Disproof test:** Compare root causes found by a small manual spot-check versus full-log automated clustering, and measure harness lift with weights held fixed.
+- **Evidence:** Production agent evaluation studies show systematic trace clustering uncovers rare failure modes missed by manual review and attributes major accuracy gains to harness design.
 - **Takeaway:** Cluster every failed trace automatically and measure harness lift separately before paying for a heavier base model.
 
-<!-- Speaker Notes: Over a quarter of the total accuracy gain—27.33%—came from the harness, not new weights. Debug the full failure log before blaming the model. -->
+<!-- Speaker Notes: Debug the entire failure log and measure your harness before blaming the base model. -->
 
 ---
 
@@ -176,7 +173,7 @@
 - **Why it works:** Cutting bytes moved and wasted reasoning tokens directly attacks the physical memory-bandwidth wall of modern GPUs.
 - **Why it breaks:** Waiting or movement limit: shipping verbose, uncompressed models scales memory bills faster than customer value.
 - **Disproof test:** Track wall-clock latency and total dollars per verified solved task over twelve months between raw largest-model deployments and compressed tool-bounded stacks.
-- **Verified proof:** [3-5 Year Outlook] Grounded in 8 audited architectural simulations covering looped depth, YaRN, RLVR skew, MoE latency, MLA cache, bounded compute, self-hosting, and AutoFA.
-- **Takeaway:** Optimize bytes moved and tool handoffs per verified answer—that is where durable architectural advantage lives.
+- **Evidence:** [3-5 Year Outlook] Grounded in verified GPU memory-bandwidth roofs, MLA/GQA cache scaling, and open-weight serving utilization economics.
+- **Takeaway:** Optimize bytes moved and tool handoffs per verified answer — that is where durable architectural advantage lives.
 
-<!-- Speaker Notes: Close with the core architectural lens for 2027 to 2031: stop counting parameters, start counting bytes moved per verified answer. -->
+<!-- Speaker Notes: Close with the architectural compass for 2027 to 2031: stop counting parameters, start counting bytes moved per verified answer. -->

@@ -54,7 +54,7 @@
   .s2s-act-band p { color:var(--p2c-on-dark-mute); margin:0 0 16px; font-size:15px; line-height:1.5; }
   .s2s-act-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
   .s2s-act-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
-  .s2s-act-tile .big { font-family:"Fraunces",Georgia,serif; font-size:23px; color:var(--p2c-peach); line-height:1.15; display:block; margin-bottom:6px; }
+  .s2s-act-tile .big { font-family:"Fraunces",Georgia,serif; font-size:19.5px; color:var(--p2c-peach); line-height:1.15; display:block; margin-bottom:6px; }
   .s2s-act-tile .lbl { font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--p2c-on-dark); text-transform:uppercase; letter-spacing:0.06em; display:block; }
   .s2s-act-tile small { display:block; margin-top:6px; font-size:13px; color:var(--p2c-on-dark-mute); line-height:1.4; }
 
@@ -116,7 +116,7 @@
         </div>
       </div>
       <figure class="s2s-iso-stage">
-      <svg viewBox="0 0 320 205" width="100%" role="img" aria-label="Why memory compression and bounded tool handoffs beat raw parameter count">
+      <svg viewBox="0 0 320 205" width="100%" role="img" aria-label="Why memory compression and bounded tool handoffs matter more than raw parameter count">
         <defs>
           <pattern id="s2sHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="6" stroke="#d3a273" stroke-width="1.4"/>
@@ -135,25 +135,25 @@
         <polygon points="276,90 236,110 236,140 276,120" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
         <path d="M106 80 L132 67" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M188 67 L214 80" stroke="#211a16" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="84" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#54493f">PROMPT INPUT</text>
-        <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="#9b4019">CACHE + TOOL GATE</text>
-        <text x="236" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#211a16">VERIFIED ANSWER</text>
+        <text x="84" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#54493f">USER REQUEST</text>
+        <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="#9b4019">COMPRESSED CACHE</text>
+        <text x="236" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#211a16">FINISHED ANSWER</text>
       </svg>
-      <figcaption>Why memory compression and bounded tool handoffs beat raw parameter count</figcaption>
+      <figcaption>Why memory compression and bounded tool handoffs matter more than raw parameter count</figcaption>
     </figure>
     </div>
   </header>
   <section class="s2s-act-band" aria-label="Key Domain Insights">
-      <div class="s2s-kicker">FOUR ARCHITECTURAL REALITIES BEHIND MODEL COST</div>
-      <h2>Bytes Moved Per Answer — Not Parameter Count — Governs Speed, Context, and Serving Bills</h2>
-      <p>Why raw tokens-per-second misleads buyers, how latent attention shrinks 256 GB caches to 9 GB, and when self-hosting actually saves money.</p>
-      <div class="s2s-act-grid"><div class="s2s-act-tile"><span class="big">256 GB → 9 GB</span><span class="lbl">28.4× SMALLER CACHE</span><small>Multi-head latent attention fits five 128K users on one 80 GB GPU.</small></div><div class="s2s-act-tile"><span class="big">4.2× Faster, Yet Slower</span><span class="lbl">THE TOK/S TRAP</span><small>Verbose sparse models emit 3.7× more tokens, losing total finish time to concise dense.</small></div><div class="s2s-act-tile"><span class="big">16.8× Less Compute</span><span class="lbl">BOUNDED THINKING</span><small>Handing stalled chains to deterministic solvers solves 100/100 at 9.4K tokens.</small></div><div class="s2s-act-tile"><span class="big">27.8% Utilization</span><span class="lbl">SELF-HOST BREAKEVEN</span><small>Below 28% usage APIs win; at 45% usage open weights cut monthly bills 38%.</small></div></div>
+      <div class="s2s-kicker">FOUR ARCHITECTURAL TRUTHS BEHIND MODERN LLMS</div>
+      <h2>Bytes Moved Per Finished Answer — Not Parameter Count — Decides Real Speed, Context Length, and Cost</h2>
+      <p>Why headline tokens-per-second tricks buyers, why attention caches crash GPUs, and why bounded tool handoffs beat endless thinking chains.</p>
+      <div class="s2s-act-grid"><div class="s2s-act-tile"><span class="big">Fast Streaming Can Finish Slower</span><span class="lbl">THE TOKENS-PER-SECOND TRAP</span><small>A sparse model that streams words rapidly still loses total wall-clock time if it rambles through far more tokens.</small></div><div class="s2s-act-tile"><span class="big">Caches Exhaust GPUs Before Weights Do</span><span class="lbl">WHY LONG CONTEXT CRASHES</span><small>Storing every past word&#x27;s attention keys fills GPU memory rapidly until grouped or latent compression shrinks the cache.</small></div><div class="s2s-act-tile"><span class="big">Endless Thinking Spirals in Loops</span><span class="lbl">WHY BOUNDED TOOLS WIN</span><small>Once a reasoning chain repeats a bad premise, extra tokens burn money; handing exact sub-problems to tools finishes cleanly.</small></div><div class="s2s-act-tile"><span class="big">Utilization Sets Self-Host Math</span><span class="lbl">WHEN OPEN WEIGHTS SAVE MONEY</span><small>Idle dedicated GPUs cost more than APIs at low traffic; steady baseline volume amortizes hardware rent decisively.</small></div></div>
     </section>
   <section class="s2s-primer">
     <div class="s2s-kicker">START HERE · NO BACKGROUND REQUIRED</div>
     <h2>Five Plain Steps Explain What Actually Governs Language Model Speed and Reasoning</h2>
     <p>Most public comparisons focus on total parameter count and raw tokens per second. Those two numbers hide the real physical walls inside a server rack. When a language model generates text one token at a time, the chip spends most of its time hauling stored weights and past attention keys across memory wires rather than doing math.</p><p>This course explains modern architecture in five plain steps. Step 1 measures how many bytes move per generated word. Step 2 shrinks the attention cache so long documents fit on real GPUs. Step 3 checks whether extra reasoning tokens actually solve harder problems or just stall in loops. Step 4 separates benchmark gains from real workflow value. Step 5 measures how much reliability comes from the surrounding software harness rather than the weights.</p>
-    <div class="vz-flow" role="group" aria-label="Core Mechanism Flow"><div class="vz-node"><b>01 · Memory Wall</b><span class="v">Hauling Weights</span><small>Single-token decode moves gigabytes of weights and KV keys per word.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node"><b>02 · Compression</b><span class="v">MLA &amp; YaRN</span><small>Latent caches cut memory 28× and band scaling holds 1M-token order.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node dashed"><b>03 · Verbose Drift</b><span class="v">Unbounded Loops</span><small>256K-token chains stall at 39/100 solved while burning 158K tokens.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node hot"><b>04 · Smart Routing</b><span class="v">Tools + Harness</span><small>Early tool handoffs and harness fixes drive 27% of real accuracy gains.</small></div></div>
+    <div class="vz-flow" role="group" aria-label="Core Mechanism Flow"><div class="vz-node"><b>01 · Memory Bottleneck</b><span class="v">Hauling Weights</span><small>Generating one word at a time reads massive weight and cache tensors per step.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node"><b>02 · Smart Compression</b><span class="v">Shrink the Cache</span><small>Latent attention and band-scaled positions keep long documents sharp inside GPU memory.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node dashed"><b>03 · Verbose Drift</b><span class="v">Runaway Chains</span><small>Unbounded thinking loops burn budget without escaping broken assumptions.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node hot"><b>04 · Real Efficiency</b><span class="v">Tools + Harness</span><small>Early solver handoffs, speculative decoding, and clean harnesses drive real speed.</small></div></div>
   </section>
   <section class="s2s-plates-grid"><figure class="s2s-plate"><img src="assets/llm_dense_vs_moe_25d.jpg" alt="Architectural Plate 1" loading="eager"/><figcaption>Figure 1 · System architecture overview</figcaption></figure><figure class="s2s-plate"><img src="assets/llm_looped_transformer_25d.jpg" alt="Architectural Plate 2" loading="eager"/><figcaption>Figure 2 · System architecture overview</figcaption></figure><figure class="s2s-plate"><img src="assets/llm_rlvr_verifier_25d.jpg" alt="Architectural Plate 3" loading="eager"/><figcaption>Figure 3 · System architecture overview</figcaption></figure></section>
   <figure class="vz-fig">

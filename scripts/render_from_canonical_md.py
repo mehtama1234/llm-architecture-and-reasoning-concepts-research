@@ -24,63 +24,62 @@ LABS_PATH = REPO_DIR / "data" / "exports" / "lab-verification-results.json"
 SLUG = "llm-architecture-reasoning"
 AHA = {
   "eyebrow": "LANGUAGE MODEL ARCHITECTURE & SERVING",
-  "band_kicker": "FOUR ARCHITECTURAL REALITIES BEHIND MODEL COST",
-  "band_head": "Bytes Moved Per Answer — Not Parameter Count — Governs Speed, Context, and Serving Bills",
-  "band_sub": "Why raw tokens-per-second misleads buyers, how latent attention shrinks 256 GB caches to 9 GB, and when self-hosting actually saves money.",
+  "band_kicker": "FOUR ARCHITECTURAL TRUTHS BEHIND MODERN LLMS",
+  "band_head": "Bytes Moved Per Finished Answer — Not Parameter Count — Decides Real Speed, Context Length, and Cost",
+  "band_sub": "Why headline tokens-per-second tricks buyers, why attention caches crash GPUs, and why bounded tool handoffs beat endless thinking chains.",
   "tiles": [
     [
-      "256 GB → 9 GB",
-      "28.4× SMALLER CACHE",
-      "Multi-head latent attention fits five 128K users on one 80 GB GPU."
+      "Fast Streaming Can Finish Slower",
+      "THE TOKENS-PER-SECOND TRAP",
+      "A sparse model that streams words rapidly still loses total wall-clock time if it rambles through far more tokens."
     ],
     [
-      "4.2× Faster, Yet Slower",
-      "THE TOK/S TRAP",
-      "Verbose sparse models emit 3.7× more tokens, losing total finish time to concise dense."
+      "Caches Exhaust GPUs Before Weights Do",
+      "WHY LONG CONTEXT CRASHES",
+      "Storing every past word's attention keys fills GPU memory rapidly until grouped or latent compression shrinks the cache."
     ],
     [
-      "16.8× Less Compute",
-      "BOUNDED THINKING",
-      "Handing stalled chains to deterministic solvers solves 100/100 at 9.4K tokens."
+      "Endless Thinking Spirals in Loops",
+      "WHY BOUNDED TOOLS WIN",
+      "Once a reasoning chain repeats a bad premise, extra tokens burn money; handing exact sub-problems to tools finishes cleanly."
     ],
     [
-      "27.8% Utilization",
-      "SELF-HOST BREAKEVEN",
-      "Below 28% usage APIs win; at 45% usage open weights cut monthly bills 38%."
+      "Utilization Sets Self-Host Math",
+      "WHEN OPEN WEIGHTS SAVE MONEY",
+      "Idle dedicated GPUs cost more than APIs at low traffic; steady baseline volume amortizes hardware rent decisively."
     ]
   ],
   "flow": [
     [
-      "01 · Memory Wall",
+      "01 · Memory Bottleneck",
       "Hauling Weights",
-      "Single-token decode moves gigabytes of weights and KV keys per word."
+      "Generating one word at a time reads massive weight and cache tensors per step."
     ],
     [
-      "02 · Compression",
-      "MLA & YaRN",
-      "Latent caches cut memory 28× and band scaling holds 1M-token order."
+      "02 · Smart Compression",
+      "Shrink the Cache",
+      "Latent attention and band-scaled positions keep long documents sharp inside GPU memory."
     ],
     [
       "03 · Verbose Drift",
-      "Unbounded Loops",
-      "256K-token chains stall at 39/100 solved while burning 158K tokens.",
+      "Runaway Chains",
+      "Unbounded thinking loops burn budget without escaping broken assumptions.",
       "dashed"
     ],
     [
-      "04 · Smart Routing",
+      "04 · Real Efficiency",
       "Tools + Harness",
-      "Early tool handoffs and harness fixes drive 27% of real accuracy gains.",
+      "Early solver handoffs, speculative decoding, and clean harnesses drive real speed.",
       "hot"
     ]
   ],
   "iso_labels": [
-    "PROMPT INPUT",
-    "CACHE + TOOL GATE",
-    "VERIFIED ANSWER"
+    "USER REQUEST",
+    "COMPRESSED CACHE",
+    "FINISHED ANSWER"
   ],
-  "iso_caption": "Why memory compression and bounded tool handoffs beat raw parameter count"
+  "iso_caption": "Why memory compression and bounded tool handoffs matter more than raw parameter count"
 }
-
 
 def parse_canonical_md(path: Path):
     txt = path.read_text(encoding="utf-8")

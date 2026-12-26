@@ -24,41 +24,41 @@ LABS_PATH = REPO_DIR / "data" / "exports" / "lab-verification-results.json"
 SLUG = "llm-architecture-reasoning"
 AHA = {
   "eyebrow": "LANGUAGE MODEL ARCHITECTURE & SERVING",
-  "band_kicker": "FOUR ARCHITECTURAL TRUTHS BEHIND MODERN LLMS",
+  "band_kicker": "FOUR ARCHITECTURAL TRUTHS BEHIND LANGUAGE MODELS",
   "band_head": "Bytes Moved Per Finished Answer — Not Parameter Count — Decides Real Speed, Context Length, and Cost",
-  "band_sub": "Why headline tokens-per-second tricks buyers, why attention caches crash GPUs, and why bounded tool handoffs beat endless thinking chains.",
+  "band_sub": "Why headline words-per-second tricks buyers, why saved context memory overflows chips, and why bounded tool handoffs beat endless thinking chains.",
   "tiles": [
     [
       "Fast Streaming Can Finish Slower",
-      "THE TOKENS-PER-SECOND TRAP",
-      "A sparse model that streams words rapidly still loses total wall-clock time if it rambles through far more tokens."
+      "THE WORDS-PER-SECOND TRAP",
+      "A sparse model that streams words rapidly still loses total wall-clock time if it rambles through far more words."
     ],
     [
-      "Caches Exhaust GPUs Before Weights Do",
+      "Saved Memory Fills Chips Before Weights Do",
       "WHY LONG CONTEXT CRASHES",
-      "Storing every past word's attention keys fills GPU memory rapidly until grouped or latent compression shrinks the cache."
+      "Storing every past word's lookup notes fills chip memory rapidly until grouped sharing or compact summaries shrink the footprint."
     ],
     [
       "Endless Thinking Spirals in Loops",
       "WHY BOUNDED TOOLS WIN",
-      "Once a reasoning chain repeats a bad premise, extra tokens burn money; handing exact sub-problems to tools finishes cleanly."
+      "Once a reasoning chain repeats a bad premise, extra steps burn money; handing exact sub-problems to tools finishes cleanly."
     ],
     [
-      "Utilization Sets Self-Host Math",
+      "Busy Hours Set Self-Host Math",
       "WHEN OPEN WEIGHTS SAVE MONEY",
-      "Idle dedicated GPUs cost more than APIs at low traffic; steady baseline volume amortizes hardware rent decisively."
+      "Idle dedicated chips cost more than pay-per-use services at low traffic; steady daily demand spreads fixed hardware rent across enough answers."
     ]
   ],
   "flow": [
     [
       "01 · Memory Bottleneck",
       "Hauling Weights",
-      "Generating one word at a time reads massive weight and cache tensors per step."
+      "Generating one word at a time reads massive weight tables and saved history per step."
     ],
     [
       "02 · Smart Compression",
       "Shrink the Cache",
-      "Latent attention and band-scaled positions keep long documents sharp inside GPU memory."
+      "Compact memory summaries and scaled position markers keep long documents sharp inside chip memory."
     ],
     [
       "03 · Verbose Drift",
@@ -69,7 +69,7 @@ AHA = {
     [
       "04 · Real Efficiency",
       "Tools + Harness",
-      "Early solver handoffs, speculative decoding, and clean harnesses drive real speed.",
+      "Early tool handoffs, draft-and-verify decoding, and clean test harnesses drive real speed.",
       "hot"
     ]
   ],
@@ -222,7 +222,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     <div class="s2s-kicker">DEEP FIRST-PRINCIPLES CONCEPTS · CLICK ANY TOPIC TO READ THE FULL MECHANISM</div>
     <div class="s2s-mod-grid">{"".join(chapter_cards)}</div>
   </section>
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""
@@ -324,7 +324,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
   {plate_html}
   {build_lab_scorecard_figure(labs, sections)}
   {"".join(sec_blocks)}
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""

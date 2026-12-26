@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mastery Check · Language Model Architecture &amp; Verifiable Reasoning</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--p2c-page); color: var(--p2c-ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.56; overflow-x: hidden; }
+  .s2s-wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 56px; }
+  .s2s-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--p2c-mute); }
+  .s2s-nav-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .s2s-nav a { color: var(--p2c-rust); text-decoration: none; font-weight: 500; }
+  .s2s-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .s2s-nav a.is-active { color: var(--p2c-esp); background: var(--p2c-tint); border: 1px solid var(--p2c-line); padding: 4px 10px; border-radius: 999px; }
+
+  .s2s-hero { padding: 24px 0 20px; border-bottom: 2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p2c-rust); font-weight: 500; }
+  .s2s-hero h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.8vw, 40px); line-height: 1.12; margin: 8px 0 10px; color: var(--p2c-esp); }
+  .s2s-sub { font-family: "Fraunces", Georgia, serif; font-size: 17.5px; color: var(--p2c-mute); margin: 0; max-width: 780px; line-height: 1.44; }
+
+  .quiz-shell { margin: 24px 0 28px; }
+  .quiz-progress-bar { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+  .quiz-progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--p2c-esp); }
+  .quiz-wall-pill { background: var(--p2c-sand); border: 1px solid var(--p2c-line); color: var(--p2c-esp); padding: 3px 10px; border-radius: 999px; font-size: 11px; }
+  .quiz-track { height: 10px; background: var(--p2c-sand); border: 1px solid var(--p2c-line); border-radius: 999px; overflow: hidden; }
+  .quiz-fill { height: 100%; background: var(--p2c-esp); border-radius: 999px; transition: width 0.25s ease; }
+
+  .quiz-card { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 12px; padding: 24px 26px; }
+  .quiz-q-kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-rust); margin-bottom: 8px; }
+  .quiz-q-title { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 25px); line-height: 1.28; color: var(--p2c-esp); margin: 0 0 18px; }
+
+  .quiz-options { display: grid; gap: 10px; }
+  .quiz-opt { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; min-height: 52px; border-radius: 8px; border: 1.5px solid var(--p2c-line); background: var(--p2c-page); color: var(--p2c-ink); font-family: "Inter Tight", system-ui, sans-serif; font-size: 15px; line-height: 1.45; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--p2c-rust); background: var(--p2c-tint); }
+  .quiz-opt:focus-visible { outline: 2px solid var(--p2c-rust); outline-offset: 2px; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt-key { flex: 0 0 28px; height: 28px; border-radius: 6px; background: var(--p2c-sand); border: 1px solid var(--p2c-line); color: var(--p2c-esp); font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .quiz-opt-body { flex: 1 1 auto; min-width: 0; }
+  .quiz-opt-tag { display: inline-block; margin-left: 8px; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; }
+
+  .quiz-opt.is-right-picked { background: var(--p2c-esp); border-color: var(--p2c-esp); color: var(--p2c-on-dark); }
+  .quiz-opt.is-right-picked .quiz-opt-key { background: var(--p2c-peach); border-color: var(--p2c-peach); color: var(--p2c-ink); }
+  .quiz-opt.is-right-reveal { background: var(--p2c-sand); border-color: var(--p2c-esp); color: var(--p2c-ink); }
+  .quiz-opt.is-right-reveal .quiz-opt-key { background: var(--p2c-esp); border-color: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-opt.is-right-reveal .quiz-opt-tag { background: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-opt.is-wrong-picked { background: var(--p2c-tint); border-color: var(--p2c-rust); color: var(--p2c-ink); }
+  .quiz-opt.is-wrong-picked .quiz-opt-key { background: var(--p2c-rust); border-color: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-opt.is-wrong-picked .quiz-opt-tag { background: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-opt.is-muted { opacity: 0.62; }
+
+  .quiz-feedback { margin-top: 20px; border-radius: 10px; padding: 18px 20px; border: 1px solid var(--p2c-line); border-left: 4px solid var(--p2c-esp); background: var(--p2c-sand); }
+  .quiz-feedback.is-wrong { border-color: var(--p2c-rust); border-left-width: 4px; background: var(--p2c-tint); }
+  .quiz-fb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .quiz-fb-pill { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; font-weight: 500; background: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-feedback.is-wrong .quiz-fb-pill { background: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .quiz-fb-box { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 8px; padding: 12px 14px; }
+  .quiz-fb-box h3 { margin: 0 0 6px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .quiz-fb-box.is-wall h3 { color: var(--p2c-rust); }
+  .quiz-fb-box p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--p2c-ink); }
+
+  .quiz-fb-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--p2c-line); }
+  .quiz-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .s2s-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; min-height: 42px; border-radius: 6px; font-family: "JetBrains Mono", monospace; font-size: 12px; text-decoration: none; font-weight: 500; cursor: pointer; border: 1px solid transparent; }
+  .s2s-btn-primary { background: var(--p2c-rust); color: var(--p2c-paper); border-color: var(--p2c-rust); }
+  .s2s-btn-primary:hover { background: #813312; }
+  .s2s-btn-dark { background: var(--p2c-esp); color: var(--p2c-on-dark); border-color: var(--p2c-esp); }
+  .s2s-btn-dark:hover { background: var(--p2c-esp-2); }
+  .s2s-btn-outline { background: var(--p2c-paper); color: var(--p2c-esp); border-color: var(--p2c-line); }
+  .s2s-btn-outline:hover { border-color: var(--p2c-rust); color: var(--p2c-rust); }
+
+  .score-hero { background: var(--p2c-esp); color: var(--p2c-on-dark); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; border: 1px solid var(--p2c-esp-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .score-hero .s2s-kicker { color: var(--p2c-peach); }
+  .score-hero h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 32px); margin: 6px 0 8px; color: var(--p2c-on-dark); line-height: 1.18; }
+  .score-hero p { margin: 0; color: var(--p2c-on-dark-mute); font-size: 15px; max-width: 560px; }
+  .score-dial { background: var(--p2c-esp-2); border: 1px solid rgba(227, 185, 143, 0.35); border-radius: 10px; padding: 16px 22px; text-align: center; min-width: 150px; }
+  .score-dial .big { display: block; font-family: "Fraunces", Georgia, serif; font-size: 38px; line-height: 1.05; color: var(--p2c-peach); font-variant-numeric: tabular-nums; }
+  .score-dial small { display: block; margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-on-dark-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .wall-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .wall-panel { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 18px 20px; }
+  .wall-panel.is-revisit { border-top: 3px solid var(--p2c-rust); }
+  .wall-panel.is-strong { border-top: 3px solid var(--p2c-esp); }
+  .wall-panel h3 { margin: 0 0 12px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .wall-panel.is-revisit h3 { color: var(--p2c-rust); }
+  .wall-item { padding: 10px 12px; border-radius: 8px; background: var(--p2c-page); border: 1px solid var(--p2c-line); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .wall-item:last-child { margin-bottom: 0; }
+  .wall-item.is-weak { background: var(--p2c-tint); border-color: var(--p2c-rust); }
+  .wall-item b { font-size: 14px; color: var(--p2c-esp); font-weight: 500; }
+  .wall-item span { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-mute); white-space: nowrap; }
+  .wall-item.is-weak span { color: var(--p2c-rust); }
+
+  .review-list { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  .review-list h3 { margin: 0 0 12px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .review-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid var(--p2c-line); font-size: 14px; }
+  .review-row:first-of-type { border-top: 0; padding-top: 0; }
+  .review-status { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .review-status.is-pass { background: var(--p2c-esp); color: var(--p2c-peach); }
+  .review-status.is-miss { background: var(--p2c-tint); color: var(--p2c-rust); border: 1px solid var(--p2c-rust); }
+  .review-row a { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-rust); text-decoration: none; font-weight: 500; }
+  .review-row a:hover { text-decoration: underline; }
+
+  .score-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .is-hidden { display: none; }
+
+  footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-mute); line-height: 1.55; }
+
+  @media (max-width: 760px) {
+    .s2s-wrap { padding: 18px 16px 40px; }
+    .quiz-card { padding: 18px 16px; }
+    .quiz-fb-grid { grid-template-columns: 1fr; }
+    .wall-grid { grid-template-columns: 1fr; }
+    .score-hero { padding: 20px 18px; }
+    .score-dial { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span>LANGUAGE MODEL ARCHITECTURE &amp; SERVING</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html" class="is-active" aria-current="page">Mastery Check</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY CHECK · 8 SCENARIOS</div>
+    <h1>Language Model Architecture &amp; Verifiable Reasoning</h1>
+    <p class="s2s-sub">Test your instinct on memory traffic, saved attention history, adaptive depth, and bounded tool checks. Every answer explains the physical or logical wall behind it.</p>
+  </header>
+
+  <main class="quiz-shell" id="quizApp">
+    <section id="quizStage" aria-label="Active scenario question">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-meta">
+          <span id="progressLabel">Question 1 of 8</span>
+          <span class="quiz-wall-pill" id="wallLabel">Adaptive Depth &amp; Word Order</span>
+        </div>
+        <div class="quiz-track" aria-hidden="true">
+          <div class="quiz-fill" id="progressFill" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <article class="quiz-card">
+        <div class="quiz-q-kicker" id="chapterLabel">SCENARIO 01 · CHAPTER 02</div>
+        <h2 class="quiz-q-title" id="questionText"></h2>
+        <div class="quiz-options" id="optionsBox"></div>
+
+        <div class="quiz-feedback is-hidden" id="feedbackBox" role="region" aria-live="polite">
+          <div class="quiz-fb-head">
+            <span class="quiz-fb-pill" id="fbPill"></span>
+          </div>
+          <div class="quiz-fb-grid">
+            <div class="quiz-fb-box">
+              <h3>Why the right choice holds</h3>
+              <p id="fbRight"></p>
+            </div>
+            <div class="quiz-fb-box is-wall">
+              <h3>What wall the other choices hit</h3>
+              <p id="fbWall"></p>
+            </div>
+          </div>
+          <div class="quiz-fb-actions">
+            <div class="quiz-links">
+              <a class="s2s-btn s2s-btn-outline" id="chapterLink" href="whitepaper.html#sec-02">Read Chapter 02</a>
+              <a class="s2s-btn s2s-btn-outline" href="playground.html">Open Live Simulator</a>
+            </div>
+            <button type="button" class="s2s-btn s2s-btn-dark" id="nextBtn">Next Question &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="scoreStage" class="is-hidden" aria-label="First-Principles Mastery Scorecard">
+      <div class="score-hero">
+        <div>
+          <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY SCORECARD</div>
+          <h2 id="scoreTitle"></h2>
+          <p id="scoreSummary"></p>
+        </div>
+        <div class="score-dial">
+          <span class="big" id="scoreFraction">0 / 8</span>
+          <small id="scorePercent">0% mastery</small>
+        </div>
+      </div>
+
+      <div class="wall-grid">
+        <div class="wall-panel is-strong">
+          <h3>Strong Root Walls</h3>
+          <div id="strongWalls"></div>
+        </div>
+        <div class="wall-panel is-revisit">
+          <h3>Walls to Revisit</h3>
+          <div id="weakWalls"></div>
+        </div>
+      </div>
+
+      <div class="review-list">
+        <h3>Scenario-by-Scenario Review</h3>
+        <div id="reviewRows"></div>
+      </div>
+
+      <div class="score-actions">
+        <button type="button" class="s2s-btn s2s-btn-primary" id="retakeBtn">Retake Mastery Check</button>
+        <a class="s2s-btn s2s-btn-dark" href="playground.html">Test in Interactive Lab</a>
+        <a class="s2s-btn s2s-btn-outline" href="whitepaper.html">Read Full Whitepaper</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Source Tracking note: review_status: "draft_awaiting_meaning_review" · claims_allowed: false · Pure-static local mastery check grounded directly in first-principles chapters; zero tracking or backend.</footer>
+</div>
+
+<script>
+(function () {
+  const QUESTIONS = [
+    {
+      chapter: "02",
+      href: "whitepaper.html#sec-02",
+      wall: "Adaptive Depth & Word Order",
+      prompt: "Your team tests a looped model that passes signals through a shared middle block twice to shrink stored model size. Accuracy jumps on hard multi-step math, yet total compute bills rise on routine customer-support factual lookups. Why?",
+      choices: [
+        "Reusing middle weights erases stored factual knowledge whenever a layer runs twice.",
+        "Fixed looping forces simple factual words to pay full extra layer depth they never needed, unless easy queries can exit early.",
+        "Passing signals through a shared middle block twice doubles the stored model file size.",
+        "Routine factual lookups always require deeper sequential thinking than multi-step math."
+      ],
+      answer: 1,
+      whyRight: "Weight reuse gives hard multi-step reasoning deeper sequential passes without growing stored file size, but fixed depth makes every simple factual word pay that extra compute pass unless early exits let easy words finish early.",
+      whyWrong: "Shared weights shrink stored memory rather than doubling it, and they do not erase facts. The physical wall is fixed compute per word: without early exits, simple lookups pay for extra depth they cannot use."
+    },
+    {
+      chapter: "03",
+      href: "whitepaper.html#sec-03",
+      wall: "Adaptive Depth & Word Order",
+      prompt: "A model trained on short four-page memos loses track of word order on a 120-page contract. Stretching every rotating position marker at the same uniform rate also damages nearby grammar. What keeps both local grammar and long-range order sharp?",
+      choices: [
+        "Remove all position markers so every word in the contract is read as an unordered list.",
+        "Leave fast nearby grammar markers untouched while smoothly stretching slow long-range markers across the full document.",
+        "Stretch only the fast nearby grammar markers while freezing slow long-range markers at four pages.",
+        "Split the contract into isolated single sentences and drop all cross-page links."
+      ],
+      answer: 1,
+      whyRight: "Selective band scaling leaves fast-turning nearby markers at their exact trained angles so local grammar stays sharp, while smoothly stretching slow-turning markers to span the full book-length document.",
+      whyWrong: "Dropping markers destroys word order entirely, and stretching fast markers blurs nearby syntax. Leaving slow markers unadjusted spins them into unseen angles past training length, breaking long-range attention."
+    },
+    {
+      chapter: "04",
+      href: "whitepaper.html#sec-04",
+      wall: "Real Work vs. Speed Traps",
+      prompt: "A new model jumps 18 points on public math and coding exams. After upgrading, your office team sees almost no gain on drafting nuanced policy notes or sorting ambiguous customer emails. What explains this gap?",
+      choices: [
+        "Exact math and code graders supply clean right-or-wrong feedback for massive training loops, while messy office writing lacks an automatic grader and leans mostly on base reading.",
+        "Nuanced policy notes use longer English words that exceed chip math precision.",
+        "Public math and coding exams deliberately ban step-by-step thinking chains.",
+        "Longer thinking chains are physically blocked whenever a model writes business emails."
+      ],
+      answer: 0,
+      whyRight: "Math proofs and unit-tested code offer instant right-or-wrong grading, letting labs run massive trial-and-error training loops there. Open-ended office work rarely has an exact automatic grader, so exam jumps routinely overstate daily office gains.",
+      whyWrong: "Chip precision does not break on policy vocabulary, and exams do use long thinking chains. The real wall is feedback structure: without an exact grader, verifiable-puzzle leaps transfer only modestly to ambiguous work."
+    },
+    {
+      chapter: "05",
+      href: "whitepaper.html#sec-05",
+      wall: "Real Work vs. Speed Traps",
+      prompt: "Model A (a sparse expert model) streams 160 words per second, while Model B (a concise dense model using draft-and-verify decoding) streams 75 words per second. Yet users receive verified correct answers faster from Model B. How can the slower-streaming model finish first?",
+      choices: [
+        "Dense models always haul fewer bytes from memory per word than sparse expert models.",
+        "Total waiting time equals total written words divided by word rate; Model A rambles through far more thinking words, wiping out its per-second speed lead.",
+        "Draft-and-verify decoding skips checking whether guessed words match the dense model.",
+        "Sparse expert models cannot stream text on chips with fast memory wires."
+      ],
+      answer: 1,
+      whyRight: "Users wait for a finished correct answer, not raw words per second. If a chatty sparse model burns several times as many thinking words, its speed lead vanishes against a concise model using draft-and-verify decoding to check several guessed words in one memory read.",
+      whyWrong: "Sparse models do move fewer bytes per word, and draft-and-verify still verifies guessed words cleanly. The logical wall is total clock time: raising word rate and reply length together cancels the real finish-time win."
+    },
+    {
+      chapter: "06",
+      href: "whitepaper.html#sec-06",
+      wall: "Memory Traffic & Saved History",
+      prompt: "Your model weights occupy under 40 percent of a large server chip's memory, yet serving just two users with long documents triggers an out-of-memory crash. What filled the chip, and what architectural shift fixes it?",
+      choices: [
+        "The server copied the model weights ten times; raising chip clock speed clears memory.",
+        "Standard attention saves a separate full set of past word notes per head for every word; grouping or compressing saved history into a compact summary vector lets many users share one chip.",
+        "Chip math units ran out of space to multiply two numbers; adding math cores fixes it.",
+        "Long documents permanently rewrite stored model weights into larger files during reading."
+      ],
+      answer: 1,
+      whyRight: "Model weights stay fixed, but saved attention history grows with every word and every user. Packing past word notes into shared head groups or a tiny compressed summary vector shrinks memory more than tenfold so many long-document users share one chip.",
+      whyWrong: "Clock speed and extra math cores do not shrink per-word saved history, and reading text never rewrites weights. The physical wall is uncompressed per-head history filling chip memory on tiny user counts."
+    },
+    {
+      chapter: "07",
+      href: "whitepaper.html#sec-07",
+      wall: "Tool Handoffs & Honest Checks",
+      prompt: "A reasoning model locks onto a wrong premise during a complex accounting check and burns 15,000 thinking words repeating circular steps before still printing the wrong sum. What fixes both accuracy and cost?",
+      choices: [
+        "Raise the thinking limit to 60,000 words so the model has more room to spot its own slip.",
+        "Add a thinking cap and loop monitor that halts stalled chains early and hands exact math steps to a code runner or calculator.",
+        "Disable step-by-step thinking completely on all multi-step accounting problems.",
+        "Ask the model to restate its wrong premise three times before computing the final total."
+      ],
+      answer: 1,
+      whyRight: "Once a thinking chain locks onto a wrong premise, extra prose spins in self-confirming circles. A lightweight loop monitor and budget cap stops runaway prose early and hands exact math or logic to a code runner that finishes in milliseconds.",
+      whyWrong: "Raising the word limit simply burns more money inside the same dead end, while banning all reasoning hurts genuine planning. The logical wall is self-confirming prose loops without an outside check or exact tool handoff."
+    },
+    {
+      chapter: "08",
+      href: "whitepaper.html#sec-08",
+      wall: "Memory Traffic & Saved History",
+      prompt: "A startup with spiky daytime traffic and quiet nights moves early from a pay-per-word hosted service to dedicated self-hosted open-weight chips sized for peak afternoon rushes. Their monthly bill doubles. Why?",
+      choices: [
+        "Dedicated server chips charge fixed hourly rent whether idle or busy, so sizing for rare peaks leaves expensive chips sitting idle most of the week.",
+        "Open-weight models require twice as many memory wires as hosted models of the same size.",
+        "Pay-per-word services secretly charge extra fees during quiet nights and weekends.",
+        "Self-hosted chips automatically slow down whenever daily user volume drops."
+      ],
+      answer: 0,
+      whyRight: "Pay-per-word services cost zero dollars during quiet nights and weekends, whereas rented dedicated chips charge fixed hourly rent nonstop. Self-hosting beats hosted margins only once steady baseline traffic keeps chips busy, with peak rushes sent to hosted services.",
+      whyWrong: "Open-weight models do not need extra memory wires, and pay-per-word services charge strictly for words used. The economic wall is chip utilization: idle dedicated rent ruins unit cost on low uneven traffic."
+    },
+    {
+      chapter: "09",
+      href: "whitepaper.html#sec-09",
+      wall: "Tool Handoffs & Honest Checks",
+      prompt: "After 400 live failures, an engineer reads 12 random error logs, fixes one prompt bug, and swaps to a newer model in the same week. Accuracy rises, so leadership credits the new model weights. What two mistakes did they make?",
+      choices: [
+        "They read too many logs and should have swapped server hardware in the same week too.",
+        "A 12-log manual sample misses rare systemic bugs, and changing software and model weights together hides how much reliability came from the surrounding software.",
+        "Failed runs should never be grouped because every user error has an unrelated cause.",
+        "Swapping model weights always breaks prompts, so accuracy could not rise."
+      ],
+      answer: 1,
+      whyRight: "Manual spot-checks catch only the loudest common error while leaving rare systemic bugs hidden until users complain. Grouping every failed run automatically surfaces all root causes, and holding model weights fixed proves how much lift lives in the surrounding software.",
+      whyWrong: "Bundling hardware, software, and model swaps destroys clean credit, and tiny samples hide rare bugs. The logical wall is mixed changes and tiny manual samples hiding both rare failures and true software gains."
+    }
+  ];
+
+  const LETTERS = ["A", "B", "C", "D"];
+  let idx = 0;
+  let results = [];
+
+  const quizStage = document.getElementById("quizStage");
+  const scoreStage = document.getElementById("scoreStage");
+  const progressLabel = document.getElementById("progressLabel");
+  const wallLabel = document.getElementById("wallLabel");
+  const progressFill = document.getElementById("progressFill");
+  const chapterLabel = document.getElementById("chapterLabel");
+  const questionText = document.getElementById("questionText");
+  const optionsBox = document.getElementById("optionsBox");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const fbPill = document.getElementById("fbPill");
+  const fbRight = document.getElementById("fbRight");
+  const fbWall = document.getElementById("fbWall");
+  const chapterLink = document.getElementById("chapterLink");
+  const nextBtn = document.getElementById("nextBtn");
+
+  function renderQuestion() {
+    const q = QUESTIONS[idx];
+    progressLabel.textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
+    wallLabel.textContent = q.wall;
+    progressFill.style.width = (((idx + 1) / QUESTIONS.length) * 100) + "%";
+    chapterLabel.textContent = "SCENARIO 0" + (idx + 1) + " · CHAPTER " + q.chapter;
+    questionText.textContent = q.prompt;
+
+    feedbackBox.classList.add("is-hidden");
+    feedbackBox.classList.remove("is-wrong");
+    optionsBox.innerHTML = "";
+
+    q.choices.forEach(function (text, optIdx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.setAttribute("data-opt", String(optIdx));
+      btn.innerHTML =
+        '<span class="quiz-opt-key">' + LETTERS[optIdx] + '</span>' +
+        '<span class="quiz-opt-body">' + text + '</span>';
+      btn.addEventListener("click", function () { handlePick(optIdx); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function handlePick(picked) {
+    const q = QUESTIONS[idx];
+    const isRight = picked === q.answer;
+    results[idx] = { picked: picked, isRight: isRight, q: q };
+
+    const buttons = optionsBox.querySelectorAll(".quiz-opt");
+    buttons.forEach(function (btn, i) {
+      btn.disabled = true;
+      const body = btn.querySelector(".quiz-opt-body");
+      if (i === picked && isRight) {
+        btn.classList.add("is-right-picked");
+      } else if (i === picked && !isRight) {
+        btn.classList.add("is-wrong-picked");
+        body.insertAdjacentHTML("beforeend", '<span class="quiz-opt-tag">Your pick</span>');
+      } else if (i === q.answer && !isRight) {
+        btn.classList.add("is-right-reveal");
+        body.insertAdjacentHTML("beforeend", '<span class="quiz-opt-tag">Right answer</span>');
+      } else {
+        btn.classList.add("is-muted");
+      }
+    });
+
+    feedbackBox.classList.remove("is-hidden");
+    feedbackBox.classList.toggle("is-wrong", !isRight);
+    fbPill.textContent = isRight ? "RIGHT · FIRST PRINCIPLES HOLD" : "HIT A WALL · SEE WHY";
+    fbRight.textContent = q.whyRight;
+    fbWall.textContent = q.whyWrong;
+    chapterLink.href = q.href;
+    chapterLink.textContent = "Read Chapter " + q.chapter;
+    nextBtn.textContent = idx === QUESTIONS.length - 1 ? "View Mastery Scorecard →" : "Next Question →";
+  }
+
+  function renderScorecard() {
+    quizStage.classList.add("is-hidden");
+    scoreStage.classList.remove("is-hidden");
+
+    const rightCount = results.filter(function (r) { return r && r.isRight; }).length;
+    const pct = Math.round((rightCount / QUESTIONS.length) * 100);
+    document.getElementById("scoreFraction").textContent = rightCount + " / " + QUESTIONS.length;
+    document.getElementById("scorePercent").textContent = pct + "% mastery";
+
+    const titleEl = document.getElementById("scoreTitle");
+    const sumEl = document.getElementById("scoreSummary");
+    if (rightCount === QUESTIONS.length) {
+      titleEl.textContent = "Full First-Principles Mastery";
+      sumEl.textContent = "Every root wall held across memory traffic, saved history, adaptive depth, and bounded tool checks.";
+    } else if (rightCount >= 6) {
+      titleEl.textContent = "Strong Grounding — Review Missed Walls";
+      sumEl.textContent = "You spotted most physical and logical walls cleanly. Revisit the highlighted chapters below to lock in the rest.";
+    } else if (rightCount >= 4) {
+      titleEl.textContent = "Halfway There — Revisit Core Walls";
+      sumEl.textContent = "Several memory and checking traps caught you. Walk the linked chapters and test the sliders in the Interactive Lab.";
+    } else {
+      titleEl.textContent = "Fresh Start — Walk the Chapters First";
+      sumEl.textContent = "Raw speed and size myths are tricky until you count bytes moved. Read the linked chapters, then retake this check.";
+    }
+
+    const wallMap = {};
+    results.forEach(function (r) {
+      if (!wallMap[r.q.wall]) wallMap[r.q.wall] = { name: r.q.wall, right: 0, total: 0 };
+      wallMap[r.q.wall].total += 1;
+      if (r.isRight) wallMap[r.q.wall].right += 1;
+    });
+
+    const strongBox = document.getElementById("strongWalls");
+    const weakBox = document.getElementById("weakWalls");
+    strongBox.innerHTML = "";
+    weakBox.innerHTML = "";
+
+    Object.keys(wallMap).forEach(function (key) {
+      const w = wallMap[key];
+      const item = document.createElement("div");
+      if (w.right === w.total) {
+        item.className = "wall-item";
+        item.innerHTML = "<b>" + w.name + "</b><span>" + w.right + " / " + w.total + " held</span>";
+        strongBox.appendChild(item);
+      } else {
+        item.className = "wall-item is-weak";
+        item.innerHTML = "<b>" + w.name + "</b><span>" + w.right + " / " + w.total + " held</span>";
+        weakBox.appendChild(item);
+      }
+    });
+
+    if (!strongBox.children.length) {
+      strongBox.innerHTML = '<div class="wall-item"><b>No root wall cleared fully yet</b><span>0 fully held</span></div>';
+    }
+    if (!weakBox.children.length) {
+      weakBox.innerHTML = '<div class="wall-item"><b>None — every root wall held cleanly</b><span>All clear</span></div>';
+    }
+
+    const reviewRows = document.getElementById("reviewRows");
+    reviewRows.innerHTML = "";
+    results.forEach(function (r, i) {
+      const row = document.createElement("div");
+      row.className = "review-row";
+      row.innerHTML =
+        '<div><span class="review-status ' + (r.isRight ? "is-pass" : "is-miss") + '">' +
+        (r.isRight ? "HELD" : "REVISIT") +
+        '</span> <strong>Q' + (i + 1) + ':</strong> ' + r.q.wall + '</div>' +
+        '<a href="' + r.q.href + '">Chapter ' + r.q.chapter + ' &rarr;</a>';
+      reviewRows.appendChild(row);
+    });
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (idx < QUESTIONS.length - 1) {
+      idx += 1;
+      renderQuestion();
+    } else {
+      renderScorecard();
+    }
+  });
+
+  document.getElementById("retakeBtn").addEventListener("click", function () {
+    idx = 0;
+    results = [];
+    scoreStage.classList.add("is-hidden");
+    quizStage.classList.remove("is-hidden");
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

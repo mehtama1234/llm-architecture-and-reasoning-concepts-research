@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Language Model Architecture and Verifiable Reasoning — 5-Min Audio Brief &amp; NotebookLM Script</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+
+  :root {
+    --p2c-page: #f4ede1;
+    --p2c-paper: #fbf8f2;
+    --p2c-sand: #ece4d5;
+    --p2c-line: #dccfba;
+    --p2c-ink: #211a16;
+    --p2c-esp: #3a2e26;
+    --p2c-esp-2: #4a3a2f;
+    --p2c-mute: #54493f;
+    --p2c-rust: #9b4019;
+    --p2c-peach: #e3b98f;
+    --p2c-tint: #f5e6d3;
+    --p2c-on-dark: #f4ede1;
+    --p2c-on-dark-mute: #c9b8a2;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--p2c-page);
+    color: var(--p2c-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .s2s-wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  /* Top navigation */
+  .s2s-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-mute);
+  }
+  .s2s-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .s2s-nav a {
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-nav a.is-active {
+    color: var(--p2c-esp);
+    background: var(--p2c-tint);
+    border: 1px solid var(--p2c-line);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* Hero */
+  .s2s-hero {
+    padding: 26px 0 22px;
+    border-bottom: 2px solid var(--p2c-esp);
+  }
+  .s2s-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 500;
+  }
+  .s2s-hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    color: var(--p2c-esp);
+  }
+  .s2s-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-esp);
+  }
+  .s2s-pill {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 999px;
+    padding: 4px 11px;
+  }
+
+  /* Espresso Audio Player Bar */
+  .s2s-player {
+    background: var(--p2c-esp);
+    color: var(--p2c-on-dark);
+    border: 1px solid var(--p2c-esp-2);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 24px 0 26px;
+  }
+  .s2s-player-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+  .s2s-player-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-peach);
+    font-weight: 500;
+  }
+  .s2s-player-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-on-dark-mute);
+  }
+  .s2s-progress-track {
+    height: 6px;
+    background: var(--p2c-esp-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .s2s-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--p2c-peach);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .s2s-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-pbtn {
+    appearance: none;
+    border: 1px solid rgba(227, 185, 143, 0.38);
+    background: var(--p2c-esp-2);
+    color: var(--p2c-on-dark);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .s2s-pbtn:hover {
+    border-color: var(--p2c-peach);
+  }
+  .s2s-pbtn-primary {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-pbtn-primary:hover {
+    background: #b04b20;
+    border-color: #b04b20;
+  }
+  .s2s-pbtn-crema {
+    background: var(--p2c-peach);
+    border-color: var(--p2c-peach);
+    color: var(--p2c-ink);
+  }
+  .s2s-speed-group {
+    display: inline-flex;
+    align-items: center;
+    background: #2c221c;
+    border: 1px solid rgba(227, 185, 143, 0.28);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .s2s-speed-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--p2c-on-dark-mute);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .s2s-speed-btn.is-active {
+    background: var(--p2c-peach);
+    color: var(--p2c-ink);
+    font-weight: 600;
+  }
+  .s2s-spacer {
+    flex: 1 1 auto;
+  }
+  .s2s-fallback-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--p2c-esp-2);
+    border-left: 3px solid var(--p2c-peach);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--p2c-on-dark);
+    display: none;
+  }
+  .s2s-fallback-note.is-visible {
+    display: block;
+  }
+
+  /* Chapter Cards */
+  .s2s-chapters-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .s2s-chapters-hint {
+    font-size: 13.5px;
+    color: var(--p2c-mute);
+    margin: 0;
+  }
+  .s2s-ch-card {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0 0 18px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .s2s-ch-card.is-speaking {
+    border-color: var(--p2c-rust);
+    box-shadow: 0 0 0 2px rgba(155, 64, 25, 0.16);
+  }
+  .s2s-ch-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .s2s-ch-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-ch-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 600;
+  }
+  .s2s-ch-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-mini-btn {
+    appearance: none;
+    background: var(--p2c-sand);
+    color: var(--p2c-esp);
+    border: 1px solid var(--p2c-line);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .s2s-mini-btn:hover {
+    border-color: var(--p2c-rust);
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-card.is-speaking .s2s-mini-btn {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-mini-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-mini-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-ch-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.24;
+    margin: 4px 0 8px;
+    color: var(--p2c-esp);
+    cursor: pointer;
+  }
+  .s2s-ch-title:hover {
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16.5px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-why-box {
+    background: var(--p2c-sand);
+    border-left: 4px solid var(--p2c-rust);
+    padding: 11px 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 14px;
+  }
+  .s2s-why-label {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--p2c-rust);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .s2s-why-box p {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16px;
+    color: var(--p2c-esp);
+  }
+  .s2s-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .s2s-card {
+    background: var(--p2c-page);
+    border: 1px solid var(--p2c-line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .s2s-card-rust {
+    border-left: 3px solid var(--p2c-rust);
+    background: var(--p2c-tint);
+  }
+  .s2s-card h3 {
+    margin: 0 0 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p2c-esp);
+  }
+  .s2s-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--p2c-ink);
+  }
+  .s2s-takeaway {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--p2c-esp);
+    color: var(--p2c-paper);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .s2s-takeaway strong {
+    color: var(--p2c-peach);
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-mute);
+  }
+
+  @media (max-width: 640px) {
+    .s2s-wrap { padding: 20px 16px 48px; }
+    .s2s-player { padding: 16px; }
+    .s2s-ch-card { padding: 18px 16px; }
+    .s2s-spacer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary Navigation">
+    <span>LANGUAGE MODEL ARCHITECTURE &amp; SERVING</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html" class="is-active" aria-current="page">Audio Brief</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">5-MIN AUDIO BRIEF &amp; NOTEBOOKLM SCRIPT</div>
+    <h1>Language Model Architecture and Verifiable Reasoning</h1>
+    <p class="s2s-sub"><em>Language model cost and reliability are governed by memory traffic, saved attention history, and bounded tool checks — not raw size counts alone.</em></p>
+    <div class="s2s-pills">
+      <span class="s2s-pill">10 Spoken Chapters</span>
+      <span class="s2s-pill">~5 Min Listen</span>
+      <span class="s2s-pill">Plain-Text Script Ready for NotebookLM</span>
+    </div>
+  </header>
+
+  <section class="s2s-player" aria-label="Browser Audio Player">
+    <div class="s2s-player-head">
+      <span class="s2s-player-kicker">BUILT-IN SPOKEN PLAYER · BROWSER VOICE</span>
+      <span class="s2s-player-status" id="s2sPlayerStatus">Ready · Chapter 01 of 10</span>
+    </div>
+    <div class="s2s-progress-track" aria-hidden="true">
+      <div class="s2s-progress-fill" id="s2sProgressFill"></div>
+    </div>
+    <div class="s2s-controls">
+      <button type="button" class="s2s-pbtn s2s-pbtn-primary" id="s2sPlayBtn">Listen Aloud</button>
+      <button type="button" class="s2s-pbtn" id="s2sStopBtn">Stop</button>
+      <div class="s2s-speed-group" role="group" aria-label="Playback Speed">
+        <button type="button" class="s2s-speed-btn" data-rate="0.9">0.9x</button>
+        <button type="button" class="s2s-speed-btn is-active" data-rate="1.0">1.0x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.25">1.25x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.5">1.5x</button>
+      </div>
+      <span class="s2s-spacer"></span>
+      <a class="s2s-pbtn" href="downloads/llm-architecture-reasoning-notebooklm-brief.txt" download>Download Script (.txt)</a>
+      <button type="button" class="s2s-pbtn" id="s2sCopyBtn">Copy Full Script</button>
+    </div>
+    <p class="s2s-fallback-note" id="s2sFallbackNote" role="status">
+      Your browser does not provide built-in speech playback here. Use Download Script (.txt) or Copy Full Script above to drop this brief into NotebookLM Audio Overviews or read offline.
+    </p>
+  </section>
+
+  <section aria-label="Spoken Chapters">
+    <div class="s2s-chapters-head">
+      <span class="s2s-kicker">CHAPTER-BY-CHAPTER SPOKEN SCRIPT</span>
+      <p class="s2s-chapters-hint">Click any chapter title or button to start listening from that point.</p>
+    </div>
+    <article class="s2s-ch-card" id="brief-01" data-ch-index="0">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 01</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="0">Listen from Chapter 01</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-01">Read Chapter 01 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="0">Five Plain Steps Explain What Actually Governs Language Model Speed and Cost</h2>
+      <p class="s2s-ch-sub"><em>Language model cost and reliability are governed by memory traffic, saved attention history, and bounded tool checks — not raw size counts alone.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a beginner need to understand memory movement and checking before comparing model size counts or headline speed scores?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Every design choice trades memory traffic, history size, and reply length against finished task time and dollar cost.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Ignoring memory traffic and rambling replies leads teams to buy expensive chips that sit idle waiting for data.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Judge every language model by total real seconds and dollars per verified solved task.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-02" data-ch-index="1">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 02</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="1">Listen from Chapter 02</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-02">Read Chapter 02 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="1">Reusing Middle Model Layers Saves Memory While Adding Extra Depth Per Word</h2>
+      <p class="s2s-ch-sub"><em>Passing signals through shared middle layers twice shrinks stored model size, helping hard multi-step math while spending extra work on simple factual lookups.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does running the same middle layers twice help hard multi-step math while wasting extra work on routine factual questions?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Hidden signals pass through a shared middle block of layers multiple times, trading extra compute passes per word for smaller stored size.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Fixed looping forces simple factual words to pay full extra layer depth when no extra reasoning was needed.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Weight reuse pays off on hard multi-step reasoning, but needs early exits to avoid wasting compute on simple words.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-03" data-ch-index="2">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 03</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="2">Listen from Chapter 03</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-03">Read Chapter 03 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="2">Selective Position Scaling Keeps Word Order Sharp Across Huge Documents</h2>
+      <p class="s2s-ch-sub"><em>Stretching slow long-range position markers while keeping fast nearby markers intact lets models read far past their training length without losing grammar.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a language model trained on short pages suddenly lose track of word order when given a huge book-length document?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Selective position scaling stretches slow long-range markers across long documents while leaving fast local grammar markers unchanged.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Pushing unadjusted position markers far past the training length breaks relative word-distance signals completely.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Long-document reliability requires band-selective position scaling; naive stretching breaks sharply past training length.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-04" data-ch-index="3">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 04</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="3">Listen from Chapter 04</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-04">Read Chapter 04 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="3">Verifiable Math and Code Checkers Lift Public Exams Faster Than Messy Office Work</h2>
+      <p class="s2s-ch-sub"><em>Exact math and code graders supply rich training feedback on exams, creating a wide gap between headline test scores and messy everyday business work.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do headline math and coding leaderboard jumps often feel much larger than the real improvement teams see on messy daily office tasks?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Exact-checker training and long thinking chains drive rapid gains on verifiable puzzles while open-ended office tasks improve more slowly.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Public leaderboards overweight verifiable puzzles and hide the smaller lift on everyday ungraded workflows.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Always test new models on your own real internal work, never solely on verifiable public leaderboards.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-05" data-ch-index="4">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 05</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="4">Listen from Chapter 05</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-05">Read Chapter 05 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="4">Printing Words Faster Per Second Can Still Lose on Total Time to Answer</h2>
+      <p class="s2s-ch-sub"><em>Sparse expert models stream words much faster per second, yet rambling through far more thinking words can erase that entire lead against concise draft-verified models.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why can a sparse expert model print words far faster per second and still lose to a dense model on total time to finish?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Sparse activation boosts raw word printing speed, while rambling reply length multiplies total words needed and erases real time savings.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Total waiting time equals total written words divided by word rate; raising both at once cancels the speed win.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Measure total clock seconds and dollars to a finished correct answer — never raw words per second alone.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-06" data-ch-index="5">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 06</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="5">Listen from Chapter 06</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-06">Read Chapter 06 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="5">Shrinking Saved Attention History Enables Multi-User Long Documents on Real Chips</h2>
+      <p class="s2s-ch-sub"><em>Standard attention saves huge per-word history that fills chip memory on a single long file; grouped and compressed history shrinks memory so many users share one chip.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a long conversation crash a large server chip with out-of-memory errors even when the model weights take up less than half the chip?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Packing past word notes into shared groups or compact summary vectors shrinks per-word chip memory dramatically.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Uncompressed history fills chip memory on a single user and leaves math units sitting idle on batch size one.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Long-document serving bills depend directly on compressing saved attention history so many users share each chip.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-07" data-ch-index="6">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 07</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="6">Listen from Chapter 07</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-07">Read Chapter 07 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="6">Capping Thinking Chains and Calling Exact Tools Stops Runaway Word Loops</h2>
+      <p class="s2s-ch-sub"><em>Letting a reasoning model think endlessly wastes huge compute on circular loops; spotting stalls early and handing exact steps to calculators or code tools finishes cleanly.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does letting a reasoning model think for tens of thousands of extra words often waste huge compute without solving the problem?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>A lightweight monitor watches reply length and loops, halting stalled chains early and handing exact steps to repeatable tools.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Without an outside loop detector or tool handoff, thinking chains spin inside self-confirming dead ends.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Cap thinking budgets and hand stalled exact steps to code or math tools rather than paying for endless word loops.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-08" data-ch-index="7">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 08</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="7">Listen from Chapter 08</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-08">Read Chapter 08 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="7">Self-Hosting Open Models Saves Money Only When Steady Traffic Keeps Chips Busy</h2>
+      <p class="s2s-ch-sub"><em>Rented server chips charge the same hourly bill whether idle or busy; hosted services win on uneven low traffic, while self-hosted open models cut bills once steady traffic arrives.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do teams often lose money when they switch from a pay-per-word service to self-hosted open-weight chips too early?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Dedicated chip rent divides across actual traffic volume, making pay-per-word cheaper at low uneven usage and self-hosting cheaper at steady volume.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Sizing dedicated clusters for rare peak rushes leaves expensive chips idle most of the week and ruins unit economics.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Use pay-per-word services for uneven low traffic, and self-host open models once steady baseline volume keeps chips busy.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-09" data-ch-index="8">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 09</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="8">Listen from Chapter 09</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-09">Read Chapter 09 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="8">Automated Failure Grouping Catches Rare Bugs and Separates Software Lift From Model Weights</h2>
+      <p class="s2s-ch-sub"><em>Reading a dozen random error logs misses rare systemic bugs; grouping every failed run and testing software changes with fixed weights shows what actually drove the win.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do manual spot-checks miss rare production bugs, and why do teams mistakenly credit model weights for gains created by their surrounding software?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Automated trace grouping sorts all failed runs into root-cause buckets, while fixed-weight testing separates software gains from model gains.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Reading only a tiny manual sample of logs leaves rare systemic bugs invisible until users report them.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Group every failed trace automatically and measure surrounding software lift before paying for a heavier model.</div>
+    </article>
+    <article class="s2s-ch-card" id="brief-10" data-ch-index="9">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 10</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="9">Listen from Chapter 10</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-10">Read Chapter 10 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="9">Lean Memory Serving and Bounded Tool Checks Will Govern Reasoning Through 2031</h2>
+      <p class="s2s-ch-sub"><em>[3-5 Year Outlook] Between 2027 and 2031, cost per verified answer will depend more on compressed history, adaptive depth, and tool handoffs than on raw model size.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why will memory-lean design and bounded tool checks beat raw model size for lowering real-world AI cost over the next five years?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Production stacks pair compressed history, bounded tool-assisted reasoning, and hybrid self-hosted-plus-cloud routing to cut cost per verified answer.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Shipping rambling, uncompressed models makes memory bills grow faster than real user value.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Cut bytes moved and use exact tool handoffs per verified answer — that is where lasting design advantage lives.</div>
+    </article>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition & Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">Language Models & Reasoning</span><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI & Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses & Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology & Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models & Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Quiet Source Tracking: review_status: &quot;draft_awaiting_meaning_review&quot; · claims_allowed: false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+
+<script>
+(function() {
+  var CHAPTERS = [{"num": "01", "title": "Five Plain Steps Explain What Actually Governs Language Model Speed and Cost", "spoken": "Chapter 1. Five Plain Steps Explain What Actually Governs Language Model Speed and Cost. Language model cost and reliability are governed by memory traffic, saved attention history, and bounded tool checks — not raw size counts alone. The core question. Why does a beginner need to understand memory movement and checking before comparing model size counts or headline speed scores? What happens. Every design choice trades memory traffic, history size, and reply length against finished task time and dollar cost. Why it breaks. Ignoring memory traffic and rambling replies leads teams to buy expensive chips that sit idle waiting for data. Takeaway. Judge every language model by total real seconds and dollars per verified solved task."}, {"num": "02", "title": "Reusing Middle Model Layers Saves Memory While Adding Extra Depth Per Word", "spoken": "Chapter 2. Reusing Middle Model Layers Saves Memory While Adding Extra Depth Per Word. Passing signals through shared middle layers twice shrinks stored model size, helping hard multi-step math while spending extra work on simple factual lookups. The core question. Why does running the same middle layers twice help hard multi-step math while wasting extra work on routine factual questions? What happens. Hidden signals pass through a shared middle block of layers multiple times, trading extra compute passes per word for smaller stored size. Why it breaks. Fixed looping forces simple factual words to pay full extra layer depth when no extra reasoning was needed. Takeaway. Weight reuse pays off on hard multi-step reasoning, but needs early exits to avoid wasting compute on simple words."}, {"num": "03", "title": "Selective Position Scaling Keeps Word Order Sharp Across Huge Documents", "spoken": "Chapter 3. Selective Position Scaling Keeps Word Order Sharp Across Huge Documents. Stretching slow long-range position markers while keeping fast nearby markers intact lets models read far past their training length without losing grammar. The core question. Why does a language model trained on short pages suddenly lose track of word order when given a huge book-length document? What happens. Selective position scaling stretches slow long-range markers across long documents while leaving fast local grammar markers unchanged. Why it breaks. Pushing unadjusted position markers far past the training length breaks relative word-distance signals completely. Takeaway. Long-document reliability requires band-selective position scaling; naive stretching breaks sharply past training length."}, {"num": "04", "title": "Verifiable Math and Code Checkers Lift Public Exams Faster Than Messy Office Work", "spoken": "Chapter 4. Verifiable Math and Code Checkers Lift Public Exams Faster Than Messy Office Work. Exact math and code graders supply rich training feedback on exams, creating a wide gap between headline test scores and messy everyday business work. The core question. Why do headline math and coding leaderboard jumps often feel much larger than the real improvement teams see on messy daily office tasks? What happens. Exact-checker training and long thinking chains drive rapid gains on verifiable puzzles while open-ended office tasks improve more slowly. Why it breaks. Public leaderboards overweight verifiable puzzles and hide the smaller lift on everyday ungraded workflows. Takeaway. Always test new models on your own real internal work, never solely on verifiable public leaderboards."}, {"num": "05", "title": "Printing Words Faster Per Second Can Still Lose on Total Time to Answer", "spoken": "Chapter 5. Printing Words Faster Per Second Can Still Lose on Total Time to Answer. Sparse expert models stream words much faster per second, yet rambling through far more thinking words can erase that entire lead against concise draft-verified models. The core question. Why can a sparse expert model print words far faster per second and still lose to a dense model on total time to finish? What happens. Sparse activation boosts raw word printing speed, while rambling reply length multiplies total words needed and erases real time savings. Why it breaks. Total waiting time equals total written words divided by word rate; raising both at once cancels the speed win. Takeaway. Measure total clock seconds and dollars to a finished correct answer — never raw words per second alone."}, {"num": "06", "title": "Shrinking Saved Attention History Enables Multi-User Long Documents on Real Chips", "spoken": "Chapter 6. Shrinking Saved Attention History Enables Multi-User Long Documents on Real Chips. Standard attention saves huge per-word history that fills chip memory on a single long file; grouped and compressed history shrinks memory so many users share one chip. The core question. Why does a long conversation crash a large server chip with out-of-memory errors even when the model weights take up less than half the chip? What happens. Packing past word notes into shared groups or compact summary vectors shrinks per-word chip memory dramatically. Why it breaks. Uncompressed history fills chip memory on a single user and leaves math units sitting idle on batch size one. Takeaway. Long-document serving bills depend directly on compressing saved attention history so many users share each chip."}, {"num": "07", "title": "Capping Thinking Chains and Calling Exact Tools Stops Runaway Word Loops", "spoken": "Chapter 7. Capping Thinking Chains and Calling Exact Tools Stops Runaway Word Loops. Letting a reasoning model think endlessly wastes huge compute on circular loops; spotting stalls early and handing exact steps to calculators or code tools finishes cleanly. The core question. Why does letting a reasoning model think for tens of thousands of extra words often waste huge compute without solving the problem? What happens. A lightweight monitor watches reply length and loops, halting stalled chains early and handing exact steps to repeatable tools. Why it breaks. Without an outside loop detector or tool handoff, thinking chains spin inside self-confirming dead ends. Takeaway. Cap thinking budgets and hand stalled exact steps to code or math tools rather than paying for endless word loops."}, {"num": "08", "title": "Self-Hosting Open Models Saves Money Only When Steady Traffic Keeps Chips Busy", "spoken": "Chapter 8. Self-Hosting Open Models Saves Money Only When Steady Traffic Keeps Chips Busy. Rented server chips charge the same hourly bill whether idle or busy; hosted services win on uneven low traffic, while self-hosted open models cut bills once steady traffic arrives. The core question. Why do teams often lose money when they switch from a pay-per-word service to self-hosted open-weight chips too early? What happens. Dedicated chip rent divides across actual traffic volume, making pay-per-word cheaper at low uneven usage and self-hosting cheaper at steady volume. Why it breaks. Sizing dedicated clusters for rare peak rushes leaves expensive chips idle most of the week and ruins unit economics. Takeaway. Use pay-per-word services for uneven low traffic, and self-host open models once steady baseline volume keeps chips busy."}, {"num": "09", "title": "Automated Failure Grouping Catches Rare Bugs and Separates Software Lift From Model Weights", "spoken": "Chapter 9. Automated Failure Grouping Catches Rare Bugs and Separates Software Lift From Model Weights. Reading a dozen random error logs misses rare systemic bugs; grouping every failed run and testing software changes with fixed weights shows what actually drove the win. The core question. Why do manual spot-checks miss rare production bugs, and why do teams mistakenly credit model weights for gains created by their surrounding software? What happens. Automated trace grouping sorts all failed runs into root-cause buckets, while fixed-weight testing separates software gains from model gains. Why it breaks. Reading only a tiny manual sample of logs leaves rare systemic bugs invisible until users report them. Takeaway. Group every failed trace automatically and measure surrounding software lift before paying for a heavier model."}, {"num": "10", "title": "Lean Memory Serving and Bounded Tool Checks Will Govern Reasoning Through 2031", "spoken": "Chapter 10. Lean Memory Serving and Bounded Tool Checks Will Govern Reasoning Through 2031. [3-5 Year Outlook] Between 2027 and 2031, cost per verified answer will depend more on compressed history, adaptive depth, and tool handoffs than on raw model size. The core question. Why will memory-lean design and bounded tool checks beat raw model size for lowering real-world AI cost over the next five years? What happens. Production stacks pair compressed history, bounded tool-assisted reasoning, and hybrid self-hosted-plus-cloud routing to cut cost per verified answer. Why it breaks. Shipping rambling, uncompressed models makes memory bills grow faster than real user value. Takeaway. Cut bytes moved and use exact tool handoffs per verified answer — that is where lasting design advantage lives."}];
+  var FULL_SCRIPT = "Language Model Architecture and Verifiable Reasoning — 5-Min Audio Brief & NotebookLM Script\nReview Gate: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false\nChapters: 10 | Format: Plain-English spoken study script\n========================================================================\n\nWelcome to the spoken brief for Language Model Architecture and Verifiable Reasoning.\nThis script walks through all 10 chapters in plain English: the core question, what happens, why it breaks, and the takeaway.\n\nCHAPTER 01: Five Plain Steps Explain What Actually Governs Language Model Speed and Cost\nLanguage model cost and reliability are governed by memory traffic, saved attention history, and bounded tool checks — not raw size counts alone.\n\nWhy-Question: Why does a beginner need to understand memory movement and checking before comparing model size counts or headline speed scores?\nWhat happens: Every design choice trades memory traffic, history size, and reply length against finished task time and dollar cost.\nWhy it breaks: Ignoring memory traffic and rambling replies leads teams to buy expensive chips that sit idle waiting for data.\nTakeaway: Judge every language model by total real seconds and dollars per verified solved task.\n\n------------------------------------------------------------------------\n\nCHAPTER 02: Reusing Middle Model Layers Saves Memory While Adding Extra Depth Per Word\nPassing signals through shared middle layers twice shrinks stored model size, helping hard multi-step math while spending extra work on simple factual lookups.\n\nWhy-Question: Why does running the same middle layers twice help hard multi-step math while wasting extra work on routine factual questions?\nWhat happens: Hidden signals pass through a shared middle block of layers multiple times, trading extra compute passes per word for smaller stored size.\nWhy it breaks: Fixed looping forces simple factual words to pay full extra layer depth when no extra reasoning was needed.\nTakeaway: Weight reuse pays off on hard multi-step reasoning, but needs early exits to avoid wasting compute on simple words.\n\n------------------------------------------------------------------------\n\nCHAPTER 03: Selective Position Scaling Keeps Word Order Sharp Across Huge Documents\nStretching slow long-range position markers while keeping fast nearby markers intact lets models read far past their training length without losing grammar.\n\nWhy-Question: Why does a language model trained on short pages suddenly lose track of word order when given a huge book-length document?\nWhat happens: Selective position scaling stretches slow long-range markers across long documents while leaving fast local grammar markers unchanged.\nWhy it breaks: Pushing unadjusted position markers far past the training length breaks relative word-distance signals completely.\nTakeaway: Long-document reliability requires band-selective position scaling; naive stretching breaks sharply past training length.\n\n------------------------------------------------------------------------\n\nCHAPTER 04: Verifiable Math and Code Checkers Lift Public Exams Faster Than Messy Office Work\nExact math and code graders supply rich training feedback on exams, creating a wide gap between headline test scores and messy everyday business work.\n\nWhy-Question: Why do headline math and coding leaderboard jumps often feel much larger than the real improvement teams see on messy daily office tasks?\nWhat happens: Exact-checker training and long thinking chains drive rapid gains on verifiable puzzles while open-ended office tasks improve more slowly.\nWhy it breaks: Public leaderboards overweight verifiable puzzles and hide the smaller lift on everyday ungraded workflows.\nTakeaway: Always test new models on your own real internal work, never solely on verifiable public leaderboards.\n\n------------------------------------------------------------------------\n\nCHAPTER 05: Printing Words Faster Per Second Can Still Lose on Total Time to Answer\nSparse expert models stream words much faster per second, yet rambling through far more thinking words can erase that entire lead against concise draft-verified models.\n\nWhy-Question: Why can a sparse expert model print words far faster per second and still lose to a dense model on total time to finish?\nWhat happens: Sparse activation boosts raw word printing speed, while rambling reply length multiplies total words needed and erases real time savings.\nWhy it breaks: Total waiting time equals total written words divided by word rate; raising both at once cancels the speed win.\nTakeaway: Measure total clock seconds and dollars to a finished correct answer — never raw words per second alone.\n\n------------------------------------------------------------------------\n\nCHAPTER 06: Shrinking Saved Attention History Enables Multi-User Long Documents on Real Chips\nStandard attention saves huge per-word history that fills chip memory on a single long file; grouped and compressed history shrinks memory so many users share one chip.\n\nWhy-Question: Why does a long conversation crash a large server chip with out-of-memory errors even when the model weights take up less than half the chip?\nWhat happens: Packing past word notes into shared groups or compact summary vectors shrinks per-word chip memory dramatically.\nWhy it breaks: Uncompressed history fills chip memory on a single user and leaves math units sitting idle on batch size one.\nTakeaway: Long-document serving bills depend directly on compressing saved attention history so many users share each chip.\n\n------------------------------------------------------------------------\n\nCHAPTER 07: Capping Thinking Chains and Calling Exact Tools Stops Runaway Word Loops\nLetting a reasoning model think endlessly wastes huge compute on circular loops; spotting stalls early and handing exact steps to calculators or code tools finishes cleanly.\n\nWhy-Question: Why does letting a reasoning model think for tens of thousands of extra words often waste huge compute without solving the problem?\nWhat happens: A lightweight monitor watches reply length and loops, halting stalled chains early and handing exact steps to repeatable tools.\nWhy it breaks: Without an outside loop detector or tool handoff, thinking chains spin inside self-confirming dead ends.\nTakeaway: Cap thinking budgets and hand stalled exact steps to code or math tools rather than paying for endless word loops.\n\n------------------------------------------------------------------------\n\nCHAPTER 08: Self-Hosting Open Models Saves Money Only When Steady Traffic Keeps Chips Busy\nRented server chips charge the same hourly bill whether idle or busy; hosted services win on uneven low traffic, while self-hosted open models cut bills once steady traffic arrives.\n\nWhy-Question: Why do teams often lose money when they switch from a pay-per-word service to self-hosted open-weight chips too early?\nWhat happens: Dedicated chip rent divides across actual traffic volume, making pay-per-word cheaper at low uneven usage and self-hosting cheaper at steady volume.\nWhy it breaks: Sizing dedicated clusters for rare peak rushes leaves expensive chips idle most of the week and ruins unit economics.\nTakeaway: Use pay-per-word services for uneven low traffic, and self-host open models once steady baseline volume keeps chips busy.\n\n------------------------------------------------------------------------\n\nCHAPTER 09: Automated Failure Grouping Catches Rare Bugs and Separates Software Lift From Model Weights\nReading a dozen random error logs misses rare systemic bugs; grouping every failed run and testing software changes with fixed weights shows what actually drove the win.\n\nWhy-Question: Why do manual spot-checks miss rare production bugs, and why do teams mistakenly credit model weights for gains created by their surrounding software?\nWhat happens: Automated trace grouping sorts all failed runs into root-cause buckets, while fixed-weight testing separates software gains from model gains.\nWhy it breaks: Reading only a tiny manual sample of logs leaves rare systemic bugs invisible until users report them.\nTakeaway: Group every failed trace automatically and measure surrounding software lift before paying for a heavier model.\n\n------------------------------------------------------------------------\n\nCHAPTER 10: Lean Memory Serving and Bounded Tool Checks Will Govern Reasoning Through 2031\n[3-5 Year Outlook] Between 2027 and 2031, cost per verified answer will depend more on compressed history, adaptive depth, and tool handoffs than on raw model size.\n\nWhy-Question: Why will memory-lean design and bounded tool checks beat raw model size for lowering real-world AI cost over the next five years?\nWhat happens: Production stacks pair compressed history, bounded tool-assisted reasoning, and hybrid self-hosted-plus-cloud routing to cut cost per verified answer.\nWhy it breaks: Shipping rambling, uncompressed models makes memory bills grow faster than real user value.\nTakeaway: Cut bytes moved and use exact tool handoffs per verified answer — that is where lasting design advantage lives.\n\n------------------------------------------------------------------------\n\nEnd of spoken brief. Source Tracking note: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false.\n";
+
+  var playBtn = document.getElementById("s2sPlayBtn");
+  var stopBtn = document.getElementById("s2sStopBtn");
+  var copyBtn = document.getElementById("s2sCopyBtn");
+  var statusEl = document.getElementById("s2sPlayerStatus");
+  var progressEl = document.getElementById("s2sProgressFill");
+  var fallbackEl = document.getElementById("s2sFallbackNote");
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll(".s2s-speed-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".s2s-ch-card"));
+
+  var hasSpeech = (typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined");
+  var currentIndex = 0;
+  var rate = 1.0;
+  var isSpeaking = false;
+  var isPaused = false;
+  var runToken = 0;
+
+  if (!hasSpeech) {
+    fallbackEl.classList.add("is-visible");
+    playBtn.setAttribute("aria-disabled", "true");
+    statusEl.textContent = "Speech unavailable · Script ready to download or copy";
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function updateUI() {
+    var total = CHAPTERS.length;
+    for (var i = 0; i < cards.length; i++) {
+      var active = isSpeaking && i === currentIndex;
+      cards[i].classList.toggle("is-speaking", active);
+      var st = cards[i].querySelector(".s2s-ch-status");
+      if (st) {
+        st.textContent = active ? (isPaused ? "PAUSED" : "SPEAKING NOW") : "";
+      }
+    }
+    if (!hasSpeech) return;
+    if (isSpeaking) {
+      var pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressEl.style.width = pct + "%";
+      statusEl.textContent = (isPaused ? "Paused" : "Speaking") + " · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total) + " (" + rate + "x)";
+      playBtn.textContent = isPaused ? "Resume" : "Pause";
+    } else {
+      progressEl.style.width = "0%";
+      statusEl.textContent = "Ready · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total);
+      playBtn.textContent = "Listen Aloud";
+    }
+  }
+
+  function speakFrom(index) {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (index < 0 || index >= CHAPTERS.length) {
+      stopSpeech();
+      return;
+    }
+    runToken += 1;
+    var token = runToken;
+    window.speechSynthesis.cancel();
+    currentIndex = index;
+    isSpeaking = true;
+    isPaused = false;
+    updateUI();
+
+    var utt = new SpeechSynthesisUtterance(CHAPTERS[index].spoken);
+    utt.rate = rate;
+    utt.onend = function() {
+      if (token !== runToken) return;
+      if (currentIndex + 1 < CHAPTERS.length) {
+        speakFrom(currentIndex + 1);
+      } else {
+        isSpeaking = false;
+        isPaused = false;
+        currentIndex = 0;
+        updateUI();
+        statusEl.textContent = "Finished · All " + pad2(CHAPTERS.length) + " chapters spoken";
+        progressEl.style.width = "100%";
+      }
+    };
+    utt.onerror = function() {
+      if (token !== runToken) return;
+      isSpeaking = false;
+      isPaused = false;
+      updateUI();
+    };
+    window.speechSynthesis.speak(utt);
+  }
+
+  function stopSpeech() {
+    runToken += 1;
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    isPaused = false;
+    currentIndex = 0;
+    updateUI();
+  }
+
+  playBtn.addEventListener("click", function() {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (!isSpeaking) {
+      speakFrom(currentIndex);
+    } else if (!isPaused) {
+      window.speechSynthesis.pause();
+      isPaused = true;
+      updateUI();
+    } else {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      updateUI();
+    }
+  });
+
+  stopBtn.addEventListener("click", stopSpeech);
+
+  speedBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      rate = parseFloat(btn.getAttribute("data-rate")) || 1.0;
+      speedBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      if (isSpeaking && !isPaused) {
+        speakFrom(currentIndex);
+      } else {
+        updateUI();
+      }
+    });
+  });
+
+  document.querySelectorAll(".s2s-play-ch, .s2s-ch-title").forEach(function(el) {
+    el.addEventListener("click", function() {
+      var idx = parseInt(el.getAttribute("data-ch-index"), 10);
+      if (!isNaN(idx)) {
+        speakFrom(idx);
+      }
+    });
+  });
+
+  function showCopied() {
+    copyBtn.textContent = "Copied";
+    copyBtn.classList.add("s2s-pbtn-crema");
+    window.setTimeout(function() {
+      copyBtn.textContent = "Copy Full Script";
+      copyBtn.classList.remove("s2s-pbtn-crema");
+    }, 1800);
+  }
+
+  copyBtn.addEventListener("click", function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FULL_SCRIPT).then(showCopied, function() {
+        fallbackCopy();
+      });
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  function fallbackCopy() {
+    var ta = document.createElement("textarea");
+    ta.value = FULL_SCRIPT;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showCopied();
+  }
+
+  window.addEventListener("beforeunload", function() {
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>

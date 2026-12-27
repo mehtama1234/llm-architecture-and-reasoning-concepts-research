@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Language Model Architecture and Verifiable Reasoning — Sources &amp; Evidence</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+
+  :root {
+    --p2c-page:#f4ede1; --p2c-paper:#fbf8f2; --p2c-sand:#ece4d5; --p2c-line:#dccfba;
+    --p2c-ink:#211a16; --p2c-esp:#3a2e26; --p2c-esp-2:#4a3a2f; --p2c-mute:#54493f;
+    --p2c-rust:#9b4019; --p2c-peach:#e3b98f; --p2c-peach-deep:#d3a273; --p2c-tint:#f5e6d3;
+    --p2c-mid:#8f7d69; --p2c-on-dark:#f4ede1; --p2c-on-dark-mute:#c9b8a2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-nav a { color:var(--p2c-rust); text-decoration:none; font-weight:500; }
+  .s2s-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav a.s2s-nav-active { color:var(--p2c-esp); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:3px 9px; border-radius:999px; }
+
+  .s2s-hero { padding:26px 0 22px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,42px); line-height:1.12; margin:10px 0 10px; color:var(--p2c-esp); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute); margin:0 0 16px; line-height:1.42; max-width:780px; }
+
+  .src-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-top:16px; }
+  .src-stat { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:8px; padding:12px 15px; }
+  .src-stat-lbl { display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); }
+  .src-stat-val { display:block; font-family:"Fraunces",Georgia,serif; font-size:24px; color:var(--p2c-esp); line-height:1.2; margin-top:4px; font-variant-numeric:tabular-nums; }
+
+  .ev-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:24px 26px; margin:24px 0; border:1px solid var(--p2c-esp-2); }
+  .ev-band .s2s-kicker { color:var(--p2c-peach); }
+  .ev-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 8px; font-size:23px; font-weight:400; line-height:1.22; }
+  .ev-band p { color:var(--p2c-on-dark-mute); margin:0 0 16px; font-size:15px; line-height:1.5; max-width:780px; }
+  .ev-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .ev-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
+  .ev-tag { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:var(--p2c-esp); background:var(--p2c-peach); padding:2px 8px; border-radius:4px; margin-bottom:8px; }
+  .ev-tile h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17px; color:var(--p2c-on-dark); margin:0 0 6px; line-height:1.25; }
+  .ev-tile small { display:block; font-size:13.5px; color:var(--p2c-on-dark-mute); line-height:1.45; }
+
+  .src-section { margin:28px 0; }
+  .src-section-head { margin-bottom:14px; }
+  .src-section-head h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:25px; color:var(--p2c-esp); margin:6px 0 6px; line-height:1.2; }
+  .src-section-head p { margin:0; font-size:15px; color:var(--p2c-mute); max-width:780px; }
+
+  .src-list { display:flex; flex-direction:column; gap:12px; }
+  .src-item { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:16px 18px; }
+  .src-item-head { display:flex; align-items:flex-start; gap:14px; }
+  .src-num { flex:0 0 32px; height:32px; border-radius:6px; background:var(--p2c-sand); border:1px solid var(--p2c-line); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500; color:var(--p2c-rust); }
+  .src-item-main { flex:1 1 auto; min-width:0; }
+  .src-item-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; }
+  .src-item h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:18.5px; color:var(--p2c-esp); margin:0; line-height:1.25; }
+  .src-tag { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .src-meta { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-mute); margin:5px 0 8px; overflow-wrap:anywhere; }
+  .src-desc { margin:0; font-size:14.8px; color:var(--p2c-ink); line-height:1.5; }
+  .src-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .src-link-pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500; color:var(--p2c-rust); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:4px 10px; border-radius:6px; text-decoration:none; }
+  .src-link-pill:hover { border-color:var(--p2c-rust); text-decoration:underline; text-underline-offset:3px; }
+
+  .src-table-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:18px 20px; }
+  .src-note { margin:0 0 12px; font-size:14px; color:var(--p2c-mute); }
+  .vz-tab-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .vz-tab { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .vz-tab th, .vz-tab td { text-align:left; padding:9px 10px; border-top:1px solid var(--p2c-line); vertical-align:middle; }
+  .vz-tab thead th { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); background:var(--p2c-sand); border-top:none; white-space:nowrap; }
+  .col-name { min-width:220px; color:var(--p2c-ink); }
+  .col-name strong { font-weight:500; }
+  .col-group { white-space:nowrap; }
+  .src-group-pill { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+  .col-size { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); white-space:nowrap; }
+  .col-sha { white-space:nowrap; }
+  .sha-chip { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-rust); background:var(--p2c-page); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+
+  footer { margin-top:34px; padding-top:14px; border-top:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); line-height:1.55; }
+
+  @media (max-width:720px) {
+    .s2s-wrap { padding:20px 16px 48px; }
+    .ev-band { padding:18px 16px; }
+    .src-table-card { padding:14px 12px; }
+    .src-item-head { flex-direction:column; gap:8px; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span>LANGUAGE MODEL ARCHITECTURE &amp; SERVING</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html" class="s2s-nav-active" aria-current="page">Sources</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">SOURCES &amp; EVIDENCE LEDGER</div>
+    <h1>Language Model Architecture and Verifiable Reasoning</h1>
+    <p class="s2s-sub"><em>Primary architecture papers, serving engineering references, and exact SHA-256 fingerprints of all local source files.</em></p>
+    <div class="src-stats">
+      <div class="src-stat"><span class="src-stat-lbl">Primary Papers &amp; Courses</span><span class="src-stat-val">8</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">SHA-256 Pinned Records</span><span class="src-stat-val">13</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">Total Raw-Material Files</span><span class="src-stat-val">70</span></div>
+    </div>
+  </header>
+
+  <section class="ev-band" aria-label="Evidence Separation">
+    <div class="s2s-kicker">EVIDENCE SEPARATION</div>
+    <h2>Three Clear Labels Keep Facts, Local Scripts, and Forecasts Apart</h2>
+    <p>Every number and claim across the overview, whitepaper, deck, interactive lab, and mastery check carries one of three plain labels so you always know where a result came from.</p>
+    <div class="ev-grid">
+      <div class="ev-tile">
+        <span class="ev-tag">[Published Paper]</span>
+        <h3>External University or Lab Work</h3>
+        <small>Peer-reviewed papers, public university courses, and documented engineering reports with clickable links and author credits.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[Local Check]</span>
+        <h3>Reproducible Scripts in This Repo</h3>
+        <small>Small Python checks and interactive models built locally to verify core math and physical trade-offs. Never presented as external lab measurements.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[3–5 Year Outlook]</span>
+        <h3>Forward-Looking Engineering View</h3>
+        <small>Structured 2026–2031 expectations showing where hardware limits and software practice are heading, clearly marked as informed judgment rather than settled fact.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Verified Primary Papers and Course Anchors">
+    <div class="src-section-head">
+      <div class="s2s-kicker">PRIMARY ANCHORS</div>
+      <h2>Verified Primary Papers &amp; Course Anchors</h2>
+      <p>External research papers, university lecture series, and engineering reports cited across this guide.</p>
+    </div>
+    <div class="src-list">
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">01</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Universal Transformers &amp; Looped Depth Reuse</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Mostafa Dehghani et al. (2018) &amp; Looped Transformer Studies (2023) · arXiv:1807.03819, arXiv:2311.12424</div>
+            <p class="src-desc">Reuses the same neural network layers across multiple passes to trade extra compute steps for deeper reasoning without adding stored weights.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/1807.03819" target="_blank" rel="noopener">arXiv:1807.03819</a> <a class="src-link-pill" href="https://arxiv.org/abs/2311.12424" target="_blank" rel="noopener">arXiv:2311.12424</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">02</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Rotary Position Embeddings (RoPE) &amp; YaRN Long-Context Scaling</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Jianlin Su et al. (2021) &amp; Bowen Peng et al. (2023) · arXiv:2104.09864, arXiv:2309.00071</div>
+            <p class="src-desc">Encodes relative word distance with rotation angles and rescales frequency bands to stretch context windows up to one million tokens.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoPE arXiv:2104.09864</a> <a class="src-link-pill" href="https://arxiv.org/abs/2309.00071" target="_blank" rel="noopener">YaRN arXiv:2309.00071</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">03</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Chinchilla Compute-Balanced Pre-Training Scaling Laws</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Jordan Hoffmann et al. (DeepMind) · 2022 · arXiv:2203.15556</div>
+            <p class="src-desc">Establishes how model size and training token count must grow together for a fixed compute budget.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">arXiv:2203.15556</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">04</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Grouped-Query Attention (GQA) &amp; Multi-Head Compressed Attention (MLA)</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Joshua Ainslie et al. (2023) &amp; DeepSeek-V2 (2024) · arXiv:2305.13245, arXiv:2405.04434</div>
+            <p class="src-desc">Shrinks the growing conversation memory cache by 8x to 20x so long sessions fit inside GPU memory.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">GQA arXiv:2305.13245</a> <a class="src-link-pill" href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener">MLA arXiv:2405.04434</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">05</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>DeepSeekMath &amp; Group Relative Policy Updates (GRPO)</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Zhihong Shao et al. · 2024 · arXiv:2402.03300</div>
+            <p class="src-desc">Replaces subjective human preference scorers with objective answer checkers during post-training.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">arXiv:2402.03300</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">06</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Scaling Test-Time Compute Responsibly</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Charlie Snell, Jaehoon Lee, Kelvin Xu, Aviral Kumar · 2024 · arXiv:2408.03314</div>
+            <p class="src-desc">Measures when spending extra thinking time at answer time beats simply training a bigger base model.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener">arXiv:2408.03314</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">07</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>DeepSeek-R1: Reasoning Models via Verifiable Rewards</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">DeepSeek-AI · 2025 · arXiv:2501.12948</div>
+            <p class="src-desc">Documents how verifiable grading shifts compute from one-pass answers to multi-step checking, making total wall-clock seconds more important than raw token speed.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">arXiv:2501.12948</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">08</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Ahead of AI — Language Model Architecture Engineering Reference</h3>
+              <span class="src-tag">Practitioner Reference</span>
+            </div>
+            <div class="src-meta">Sebastian Raschka · Archived Local Snapshot</div>
+            <p class="src-desc">Detailed engineering breakdowns comparing dense models, sparse expert routing, and self-hosted serving costs.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://magazine.sebastianraschka.com/" target="_blank" rel="noopener">magazine.sebastianraschka.com</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Pinned Local Files and SHA-256 Fingerprints">
+    <div class="src-section-head">
+      <div class="s2s-kicker">LOCAL FILE FINGERPRINTS</div>
+      <h2>Pinned Local Files &amp; Exact SHA-256 Fingerprints</h2>
+      <p>Every SHA-256 fingerprint below is computed directly from the local file stored in this repository. Hover any title for the exact file path or any fingerprint for all 64 hex characters.</p>
+    </div>
+    <div class="src-table-card">
+      <p class="src-note">In addition to the pinned primary briefs and reference snapshot below, 58 archived practitioner notes are indexed in raw-material/uploaded/linkedin/index.json.</p>
+      <div class="vz-tab-wrap">
+        <table class="vz-tab">
+          <thead>
+            <tr>
+              <th>Pinned Local File</th>
+              <th>Archive Group</th>
+              <th>Size</th>
+              <th>Exact SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-path="raw-material/frontier-sources/automated-failure-analysis-and-harness-eval-2026.md" data-sha256="c9c563c11c10049450c7794f4bcba604376b3e36fd692aa3f04a5fa725f5038c">
+            <td class="col-name" title="raw-material/frontier-sources/automated-failure-analysis-and-harness-eval-2026.md"><strong>Automated Failure Analysis &amp; Evaluation Harness Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,504 bytes">1.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="c9c563c11c10049450c7794f4bcba604376b3e36fd692aa3f04a5fa725f5038c">c9c563c11c…25f5038c</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/dense-vs-moe-and-wall-clock-token-trap-2026.md" data-sha256="0ad2dfb37cd52db4251cbf31623563bd00beef3ca2d9a2c5d1d226aa64000ce5">
+            <td class="col-name" title="raw-material/frontier-sources/dense-vs-moe-and-wall-clock-token-trap-2026.md"><strong>Dense vs. Sparse Expert Serving &amp; Wall-Clock Speed Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,765 bytes">1.7 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="0ad2dfb37cd52db4251cbf31623563bd00beef3ca2d9a2c5d1d226aa64000ce5">0ad2dfb37c…64000ce5</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/kv-cache-compression-and-long-context-memory-2026.md" data-sha256="5d1c4f35c542309c3e8d1f72a240693e9c50e02ab4d3686d41c7d7ac8b59cada">
+            <td class="col-name" title="raw-material/frontier-sources/kv-cache-compression-and-long-context-memory-2026.md"><strong>Conversation Memory Cache Compression Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,640 bytes">1.6 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="5d1c4f35c542309c3e8d1f72a240693e9c50e02ab4d3686d41c7d7ac8b59cada">5d1c4f35c5…8b59cada</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/looped-transformers-and-depth-reuse-2026.md" data-sha256="889f97f52643fedc83d7efc6a945329cfd207e3687fc9fee6c5ac716482bd98f">
+            <td class="col-name" title="raw-material/frontier-sources/looped-transformers-and-depth-reuse-2026.md"><strong>Looped Transformers &amp; Weight-Reuse Depth Scaling Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="2,183 bytes">2.1 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="889f97f52643fedc83d7efc6a945329cfd207e3687fc9fee6c5ac716482bd98f">889f97f526…482bd98f</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/open-weight-lag-and-self-hosted-economics-2026.md" data-sha256="d157140e3ab19a4619767c9605272666a72a0eaf0b6dae94e8f998fa69f2d93f">
+            <td class="col-name" title="raw-material/frontier-sources/open-weight-lag-and-self-hosted-economics-2026.md"><strong>Open-Weight Release Lag &amp; Self-Hosted Cost Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,545 bytes">1.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="d157140e3ab19a4619767c9605272666a72a0eaf0b6dae94e8f998fa69f2d93f">d157140e3a…69f2d93f</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/positional-embeddings-rope-to-1m-context-2026.md" data-sha256="b08d0b3b228bc0ba9894c86e9fa11c167506b013eaeecaed93f7133f37f35b60">
+            <td class="col-name" title="raw-material/frontier-sources/positional-embeddings-rope-to-1m-context-2026.md"><strong>Positional Embeddings from RoPE to 1M-Token Context Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,554 bytes">1.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="b08d0b3b228bc0ba9894c86e9fa11c167506b013eaeecaed93f7133f37f35b60">b08d0b3b22…37f35b60</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/pretraining-scaling-vs-rlvr-inflection-2026.md" data-sha256="37e7c9e1f62b7b5e69f92dbbc0f7346db69084a68d14bd1de8f721fb448f6383">
+            <td class="col-name" title="raw-material/frontier-sources/pretraining-scaling-vs-rlvr-inflection-2026.md"><strong>Pre-Training Scaling Laws vs. Verifiable Reward Shift Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,768 bytes">1.7 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="37e7c9e1f62b7b5e69f92dbbc0f7346db69084a68d14bd1de8f721fb448f6383">37e7c9e1f6…448f6383</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/rlvr-verifiable-rewards-and-test-time-compute-2026.md" data-sha256="79fa0abeb7ae70ebee156e524bef9204a6eb99aa71b2418425b670621566e03e">
+            <td class="col-name" title="raw-material/frontier-sources/rlvr-verifiable-rewards-and-test-time-compute-2026.md"><strong>Verifiable Rewards, Group Updates &amp; Test-Time Compute Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="1,840 bytes">1.8 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="79fa0abeb7ae70ebee156e524bef9204a6eb99aa71b2418425b670621566e03e">79fa0abeb7…1566e03e</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/index.json" data-sha256="b99e4e0acee09400193fad945f508aa3b30e864b1274589a9dd275900d0c0a8e">
+            <td class="col-name" title="raw-material/frontier-sources/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Brief Index</span></td>
+            <td class="col-size s2s-num" title="3,141 bytes">3.1 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="b99e4e0acee09400193fad945f508aa3b30e864b1274589a9dd275900d0c0a8e">b99e4e0ace…0d0c0a8e</code></td>
+          </tr>
+          <tr data-path="raw-material/auto-ingested/https-magazine-sebastianraschka-com.txt" data-sha256="61c7eb40c908e31e3365ffd28cb140f3cf6232dffef10fc0abea086399579aaf">
+            <td class="col-name" title="raw-material/auto-ingested/https-magazine-sebastianraschka-com.txt"><strong>Sebastian Raschka Architecture Reference Snapshot (Text Archive)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Course Archive</span></td>
+            <td class="col-size s2s-num" title="915 bytes">915 B</td>
+            <td class="col-sha"><code class="sha-chip" title="61c7eb40c908e31e3365ffd28cb140f3cf6232dffef10fc0abea086399579aaf">61c7eb40c9…99579aaf</code></td>
+          </tr>
+          <tr data-path="raw-material/auto-ingested/index.json" data-sha256="c68989d72c420d3e5b55f17b6fbb4ed4737c329a5237b02c221fc57d88893360">
+            <td class="col-name" title="raw-material/auto-ingested/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Archive Index</span></td>
+            <td class="col-size s2s-num" title="307 bytes">307 B</td>
+            <td class="col-sha"><code class="sha-chip" title="c68989d72c420d3e5b55f17b6fbb4ed4737c329a5237b02c221fc57d88893360">c68989d72c…88893360</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/linkedin/index.json" data-sha256="8b3ab7fe080b3d6dd673622f0dcc2764ebb0cbf2a047c4d4b060c51cd5d78a97">
+            <td class="col-name" title="raw-material/uploaded/linkedin/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Notes Index (58)</span></td>
+            <td class="col-size s2s-num" title="16,728 bytes">16.3 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="8b3ab7fe080b3d6dd673622f0dcc2764ebb0cbf2a047c4d4b060c51cd5d78a97">8b3ab7fe08…d5d78a97</code></td>
+          </tr>
+          <tr data-path="data/exports/lab-verification-results.json" data-sha256="c96a4ac25ff1d948ffc6f13e1f370a3fe0af5f5e9880dfb9283889b79140b5d0">
+            <td class="col-name" title="data/exports/lab-verification-results.json"><strong>Local Verification Script Results (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Local Check JSON</span></td>
+            <td class="col-size s2s-num" title="6,360 bytes">6.2 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="c96a4ac25ff1d948ffc6f13e1f370a3fe0af5f5e9880dfb9283889b79140b5d0">c96a4ac25f…9140b5d0</code></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition & Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">Language Models & Reasoning</span><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI & Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses & Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology & Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models & Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+</body>
+</html>

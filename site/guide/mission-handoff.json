@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-llm-architecture-and-reasoning-concepts-research-drawing-set",
+    "source_repo": "llm-architecture-and-reasoning-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "109c368a02637e5dc9ded78c2815a5ee39454b784243cd82e1d7bdb907f84c67",
+    "target_product": "citedesk",
+    "fundamental_limit": "waiting_or_movement",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for llm-architecture-and-reasoning-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "d7b69b91a61fc4bbe4e6aad38c24ce35f267873050e06e9d623c6bf9abaa16e1"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6IndhaXRpbmdfb3JfbW92ZW1lbnQiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLWxsbS1hcmNoaXRlY3R1cmUtYW5kLXJlYXNvbmluZy1jb25jZXB0cy1yZXNlYXJjaC1kcmF3aW5nLXNldCIsIm9iamVjdGl2ZSI6IkZvdXIgaW50ZXJsb2NraW5nIHByb2R1Y3RzIGJ1aWx0IG9uIG9uZSBzaGFyZWQgZXZpZGVuY2UtcGlubmVkIGtlcm5lbCBmb3IgbGxtLWFyY2hpdGVjdHVyZS1hbmQtcmVhc29uaW5nLWNvbmNlcHRzLXJlc2VhcmNoLiIsInBheWxvYWRfc2hhMjU2IjoiZDdiNjliOTFhNjFmYzRiYmU0ZTZhYWQzOGMyNGNlMzVmMjY3ODczMDUwZTA2ZTlkNjIzYzZiZjlhYmFhMTZlMSIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InNpZ25hbC1kZXNrLmpzb24iLCJzb3VyY2VfcmVwbyI6ImxsbS1hcmNoaXRlY3R1cmUtYW5kLXJlYXNvbmluZy1jb25jZXB0cy1yZXNlYXJjaCIsInNvdXJjZV9zaGEyNTYiOiIxMDljMzY4YTAyNjM3ZTVkYzlkZWQ3OGMyODE1YTVlZTM5NDU0Yjc4NDI0M2NkODJlMWQ3YmRiOTA3Zjg0YzY3IiwidGFyZ2V0X3Byb2R1Y3QiOiJjaXRlZGVzayJ9",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

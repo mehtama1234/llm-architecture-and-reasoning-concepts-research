@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 03 · Review Queue · llm-architecture-and-reasoning-concepts-research Drawing Set</title>
+<meta name="description" content="Interactive human review queue for llm-architecture-and-reasoning-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DWG</span>
+      <span>LLM-ARCHITECTURE-AND-REASONING-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="test.html">Test</a></li>
+        
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-app">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 03 · Human Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft waits for human sign-off</em></h1>
+    <p class="lead">Check each draft summary, verify its core claim and disproof test, and record your decision (Accept, Revise, or Reject). Your review choices stay saved in this browser and can be downloaded as a file.</p>
+
+    <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="btn-row" id="rq-filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-f="accept" aria-pressed="false">Accepted</button>
+        <button class="chip" type="button" data-f="revise" aria-pressed="false">Revise</button>
+        <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
+      </div>
+      <div class="btn-row">
+        <button class="cta rust" id="rq-export" type="button">Download Review Record</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Decisions</button>
+      </div>
+    </div>
+
+    <div class="grid g2" id="rq-list"></div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">llm-architecture-and-reasoning-concepts-research · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>llm-architecture-and-reasoning-concepts-research</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/platform.js" defer></script>
+<script>
+(function(){
+  const PACKETS = [{"id": "domain_synthesis:automated-failure-analysis-and-harness-eval", "slug": "automated-failure-analysis-and-harness-eval", "title": "Why does reading fifteen failed logs miss the real reason an AI agent breaks?", "file": "mml/automated-failure-analysis-and-harness-eval.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Missing or conflicting facts", "what_changed": "Replacing manual log spot-checking with automated failure-mode clustering (NVIDIA AutoFA) and fixed-base stage attribution (Base -> SFT -> RLVR -> Harness).", "why_it_helps": "Full-trace clustering eliminates sampling blind spots across rare root causes, while stage attribution prevents teams from mistaking prompt or tool-harness fixes for weight improvements.", "why_that_matters": "Production agents fail silently on messy domain workflows when teams rely on small manual spot-checks and unattributed aggregate scores.", "disproof_test": "Compare 15-trace manual sampling against automated full-trace clustering on 500 failed runs containing 6 unequal root-cause groups; if manual sampling finds all rare clusters reliably, automated clustering adds no coverage.", "plain_answer": "When an AI agent fails five hundred times, reading fifteen random logs catches common errors but misses rarer failure groups that cause outages. Automated failure analysis scans every failed trace and groups matching root causes together. Running fixed-base checks across base weights, post-training, and tool harnesses shows which layer actually drove each improvement.", "sha256": "", "source": ""}, {"id": "domain_synthesis:dense-vs-moe-and-wall-clock-token-trap", "slug": "dense-vs-moe-and-wall-clock-token-trap", "title": "Why can a model that streams four times faster still finish a task slower?", "file": "mml/dense-vs-moe-and-wall-clock-token-trap.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Waiting on memory or data moves", "what_changed": "Evaluating local dense versus sparse Mixture-of-Experts (MoE) models by wall-clock seconds per solved task (including verbosity and speculative decoding) instead of raw tokens per second.", "why_it_helps": "Wall-clock seconds per correct answer accounts for both memory-bandwidth read speed and total generated reasoning tokens, exposing verbosity traps hidden by raw streaming speed.", "why_that_matters": "Engineering teams deploying local agents waste latency and context capacity when they select verbose sparse models solely on raw tokens-per-second charts.", "disproof_test": "Run a dense model and a sparse MoE model on the same 10 multi-step tasks and log both raw tok/s and wall-clock seconds to exact match; if higher raw tok/s always finishes faster with equal accuracy, verbosity does not matter.", "plain_answer": "On a local machine, generating each token waits on reading model weights from memory. A sparse model reads fewer active weights and streams four times faster per second. However, if it writes four times more reasoning words to reach an answer, the user waits just as long. Adding a small fast draft checker can make the concise dense model finish first.", "sha256": "", "source": ""}, {"id": "domain_synthesis:kv-cache-compression-and-long-context-memory", "slug": "kv-cache-compression-and-long-context-memory", "title": "Why do long conversations run out of GPU memory before compute maxes out?", "file": "mml/kv-cache-compression-and-long-context-memory.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Waiting on memory or data moves", "what_changed": "Replacing uncompressed Multi-Head Attention (MHA) caches with Grouped-Query Attention (GQA) and low-rank Multi-Head Latent Attention (MLA) projections.", "why_it_helps": "Compressing per-token KV storage by 8x to 28x keeps long-context sequences inside fast High-Bandwidth Memory (HBM), preventing out-of-memory failures and unlocking higher batch sizes.", "why_that_matters": "Without KV compression, serving 128K to 1M token contexts forces batch size to zero or stalls on slow host-RAM offloading over PCIe.", "disproof_test": "Compute per-sequence KV bytes at 128K and 1M tokens on an 80 GB GPU with 48 GB free for KV across MHA, GQA, and MLA; if MHA fits equal concurrent sequences without OOM, compression is unnecessary.", "plain_answer": "To avoid recomputing past words on every step, models save key and value tables in GPU memory. As prompts grow to hundreds of thousands of tokens, uncompressed tables grow larger than the chip itself. Sharing heads or compressing keys and values into a small latent vector shrinks memory over twenty times. That frees room to serve many users at once.", "sha256": "", "source": ""}, {"id": "domain_synthesis:looped-transformers-and-depth-reuse", "slug": "looped-transformers-and-depth-reuse", "title": "Why does running the same middle layers twice sometimes save work and sometimes waste it?", "file": "mml/looped-transformers-and-depth-reuse.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Waiting on memory or data moves", "what_changed": "Replacing strictly linear decoder stacks with looped transformers (such as GLM-5.4 running 28 middle layers twice for 106 passes from 78 weight layers) that reuse stored weights across passes.", "why_it_helps": "Weight reuse holds memory footprint fixed while applying additional sequential transformations per token, allowing harder reasoning steps to settle in fewer output tokens.", "why_that_matters": "Because every token now carries deeper compute cost, measuring only output token count hides real serving work; teams must budget looped models by total layer passes per correct answer.", "disproof_test": "Compare a looped and unlooped model of equal parameter count on total layer applications per correct answer across five benchmarks; if the looped model spends more layer passes per solved problem on every task, fixed looping fails.", "plain_answer": "Running the same middle layers twice adds extra thinking steps without storing extra weights. Each token now requires more layer work before leaving the model. This saves total compute only when extra depth cuts output length or raises accuracy enough to offset the deeper pass. Otherwise, total work per solved problem goes up.", "sha256": "", "source": ""}, {"id": "domain_synthesis:open-weight-lag-and-self-hosted-economics", "slug": "open-weight-lag-and-self-hosted-economics", "title": "When does self-hosting an open-weight model beat paying a closed frontier API?", "file": "mml/open-weight-lag-and-self-hosted-economics.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Too few real examples", "what_changed": "Evaluating open-weight adoption by pairing release-date frontier lag (71 to 177 days) with utilization-dependent cost per million tokens and data-residency constraints.", "why_it_helps": "Modeling fixed hourly GPU rent against variable API spend reveals the exact utilization breakeven point where self-hosting wins financially.", "why_that_matters": "Teams either overpay for idle dedicated GPUs at low traffic or overpay for metered APIs at high steady volume.", "disproof_test": "Compute effective dollars per million tokens for an 8-GPU node across 5% to 60% average utilization versus metered API pricing; if self-hosting is cheaper at 5% utilization, fixed-rent idle drag does not apply.", "plain_answer": "Over two and a half years, leading open-weight models have consistently launched two to six months behind the top closed models. Paying for your own GPU server loses money when traffic is low because idle hardware still costs money every hour. Once sustained traffic crosses roughly twenty-eight percent utilization, self-hosting undercuts API prices and keeps private data in-house.", "sha256": "", "source": ""}, {"id": "domain_synthesis:positional-embeddings-rope-to-1m-context", "slug": "positional-embeddings-rope-to-1m-context", "title": "Why do language models lose track of word order past their training length?", "file": "mml/positional-embeddings-rope-to-1m-context.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Hard safety or physical limits", "what_changed": "Moving from learned additive position tables to Rotary Position Embedding (RoPE) and band-split frequency scaling (YaRN) to extend 8K-trained models to 128K and 1M tokens.", "why_it_helps": "Separating high-frequency local bands from low-frequency long-range bands prevents phase wrap-around collisions while preserving crisp nearby syntax matching.", "why_that_matters": "Long-document coding and governance workflows break silently when unscaled position angles wrap around past the training context boundary.", "disproof_test": "Evaluate exact key-value retrieval at 128K and 1M tokens on an 8K-trained model with unscaled RoPE versus YaRN band scaling; if unscaled RoPE maintains equal retrieval fidelity past 16x length, frequency scaling is unnecessary.", "plain_answer": "Attention compares word vectors without knowing where they sit in a document. Adding fixed position numbers breaks as soon as text grows longer than training examples. Rotating vector pairs by angle encodes relative distance between words. Stretching slow rotation bands while protecting fast local bands keeps order readable up to one million tokens.", "sha256": "", "source": ""}, {"id": "domain_synthesis:pretraining-scaling-vs-rlvr-inflection", "slug": "pretraining-scaling-vs-rlvr-inflection", "title": "Why did reasoning benchmarks jump faster than base model loss after GPT-4o?", "file": "mml/pretraining-scaling-vs-rlvr-inflection.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Easy tests that reward shortcuts", "what_changed": "Decomposing total benchmark gains into base pre-training log-perplexity, verifiable-reward weight updates (RLVR), and inference-time decode token expansion.", "why_it_helps": "Separating base-model loss from post-training and token budget reveals whether a score jump transfers to unscored real-world workflows or stays narrow to scored math and coding tests.", "why_that_matters": "Organizations that buy models strictly on composite verifiable benchmarks risk overpaying when their actual workload lacks automated checkers.", "disproof_test": "Hold a base checkpoint fixed and evaluate Base, SFT, RLVR at matched tokens, and RLVR at 25x tokens on both verifiable coding tests and unscored enterprise case files; if unscored gains match verifiable gains equally, proxy skew is absent.", "plain_answer": "Pre-training loss measures how accurately a base model predicts the next word across broad text. After GPT-4o, reasoning models added verifiable-reward training and spent ten to fifty times more decode tokens per problem. Benchmarks with exact checkers jumped sharply, while unscored everyday tasks improved much more slowly. Separating these three forces prevents false buying decisions.", "sha256": "", "source": ""}, {"id": "domain_synthesis:rlvr-verifiable-rewards-and-test-time-compute", "slug": "rlvr-verifiable-rewards-and-test-time-compute", "title": "Why do reasoning models sometimes burn 256,000 tokens and still fail a simple puzzle?", "file": "mml/rlvr-verifiable-rewards-and-test-time-compute.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Slow or missing checks", "what_changed": "Combining verifiable-reward training (GRPO/RLVR) with bounded test-time budgets, stuck detectors, and deterministic solver delegation.", "why_it_helps": "Exact verifier signals eliminate subjective reward hacking during training, while runtime stuck cutoffs halt non-productive token loops and route hard constraint search to fast exact tools.", "why_that_matters": "Unbounded reasoning chains waste massive GPU budgets on tasks that classical constraint solvers finish in milliseconds.", "disproof_test": "Compare unbounded 256K-token reasoning rollouts against a 12K-token stuck detector with deterministic solver handoff on 100 constraint puzzles; if unbounded chains match both solve rate and compute cost, stuck cutoffs are unnecessary.", "plain_answer": "Verifiable reward training grades candidate solutions with exact code tests or math checkers instead of human guesses. Giving a model extra thinking tokens helps when each step narrows the search. When a model enters a repetitive dead end, extra tokens burn hours without solving the puzzle. Stopping stuck chains early and calling a deterministic solver saves compute and raises accuracy.", "sha256": "", "source": ""}];
+  const STORE_KEY = "drawing_set_review_queue::llm-architecture-and-reasoning-concepts-research";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+  let filter = "all";
+  const list = document.getElementById("rq-list");
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+  function esc(s){ return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function render(){
+    if (!PACKETS.length) {
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No draft packets wired yet</span></div>';
+      return;
+    }
+    const items = PACKETS.filter(p => {
+      const d = (decisions[p.slug] || {}).decision || "pending";
+      return filter === "all" || d === filter;
+    });
+    if (!items.length) {
+      list.innerHTML = '<div class="card"><p>No items match this filter.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(p => {
+      const cur = decisions[p.slug] || { decision: "pending", note: "" };
+      const statusLbl = cur.decision === "pending" ? "Pending human review" : cur.decision.toUpperCase() + " (local)";
+      return `<article class="card ${cur.decision === 'accept' ? '' : 'focus'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="badge rust">${esc(p.limit)}</span>
+          <span class="badge">${esc(statusLbl)}</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="mono" style="font-size:12px">${esc(p.file)} · file-id:${esc(p.sha256 || "n/a")}</p>
+        <p><strong>What changed:</strong> ${esc(p.what_changed || "—")}</p>
+        <p><strong>Why it helps:</strong> ${esc(p.why_it_helps || "—")}</p>
+        <p style="color:var(--rust)"><strong>What would prove it wrong:</strong> ${esc(p.disproof_test || "—")}</p>
+        <div style="margin-top:8px">
+          <input type="text" data-note="${esc(p.slug)}" value="${esc(cur.note)}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${esc(p.title)}">
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip" type="button" data-act="accept" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'accept'}">Accept</button>
+          <button class="chip" type="button" data-act="revise" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'revise'}">Revise</button>
+          <button class="chip" type="button" data-act="reject" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'reject'}">Reject</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-slug");
+        const act = btn.getAttribute("data-act");
+        const noteEl = list.querySelector(`[data-note="${slug}"]`);
+        decisions[slug] = { decision: act, note: noteEl ? noteEl.value : "", decided_at: new Date().toISOString() };
+        save();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll("#rq-filters [data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.getAttribute("data-f");
+      document.querySelectorAll("#rq-filters [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.getElementById("rq-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ repo: "llm-architecture-and-reasoning-concepts-research", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "llm-architecture-and-reasoning-concepts-research-meaning-review-ledger.json";
+    a.click();
+  });
+
+  document.getElementById("rq-reset").addEventListener("click", () => {
+    decisions = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

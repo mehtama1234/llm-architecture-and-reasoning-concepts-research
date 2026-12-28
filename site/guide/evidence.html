@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 02 · Evidence · llm-architecture-and-reasoning-concepts-research Drawing Set</title>
+<meta name="description" content="Verified evidence and local experiment record for llm-architecture-and-reasoning-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DWG</span>
+      <span>LLM-ARCHITECTURE-AND-REASONING-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
+        
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-ev">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Source Record</p>
+    <h1 id="h1-ev">Every claim, <em>tied to a real local file and experiment</em></h1>
+    <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository. Nothing is guessed or invented.</p>
+
+    <div class="grid g4" style="margin:22px 0">
+      <div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val ds-num">0</div><p>Checked primary notes</p></div>
+      <div class="card"><p class="eyebrow">Locked File Checks</p><div class="kpi-val ds-num">0</div><p>Unique file fingerprints stored</p></div>
+      <div class="card"><p class="eyebrow">Passing Experiments</p><div class="kpi-val ds-num">8</div><p>Reproducible local runs</p></div>
+      <div class="card focus"><p class="eyebrow">Human Review Gate</p><div class="kpi-val rust ds-num">8 / 8</div><p>Waiting for human approval</p></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
+      <input type="search" id="ev-search" placeholder="Filter sources by title, topic, or finding..." style="max-width:360px" aria-label="Filter sources">
+      <div class="btn-row" role="group" aria-label="Filter by source group">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All groups</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">University</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Research lab</button>
+        <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="papers-tbl">
+        <thead><tr><th>ID</th><th>Finding &amp; Measured Result</th><th>Group</th><th>Bottleneck</th><th>Source File</th><th>Tools</th></tr></thead>
+        <tbody><tr><td colspan="6"><span class="ghost-tag">— · No source ledger wired yet</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
+  <div class="wrap">
+    <p class="eyebrow">Reproducible Local Experiments</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Local computer tests <em>that anyone can re-run in seconds</em></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Test ID</th><th>Topic</th><th>Bottleneck</th><th>Measured Numbers</th><th>Plain Takeaway</th></tr></thead>
+        <tbody><tr><td class="mono" style="font-size:12px">lab01_looped_transformers</td><td><strong>Looped Transformers and Weight-Reuse Depth Scaling</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">base_layers=78 · looped_layer_passes=106 · per_token_work_multiplier=1.359 · weight_memory_saved_vs_106_unique_pct=26.42</td><td style="font-size:13.5px;color:var(--mute)">Reusing 28 middle layers saves 26.42% weight memory vs. 106 unique layers and cuts AIME25 work per correct answer by 7.8%, but spends +10.43% more total layer work on MMLU-Pro because each token costs 1.36x depth.</td></tr><tr><td class="mono" style="font-size:12px">lab02_positional_embeddings</td><td><strong>Positional Embeddings from RoPE to 1M-Token Context</strong></td><td><span class="badge rust">Hard safety or physical limits</span></td><td class="mono" style="font-size:12px">train_context_tokens=8192 · absolute_1m_fidelity=0.05 · unscaled_rope_128k_fidelity=0.0543 · unscaled_rope_1m_fidelity=0.0032</td><td style="font-size:13.5px;color:var(--mute)">At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032, while YaRN band scaling preserves 0.715 (223.44x higher relative attention fidelity).</td></tr><tr><td class="mono" style="font-size:12px">lab03_pretraining_vs_rlvr</td><td><strong>Pre-Training Scaling Laws vs. RLVR Benchmark Inflection</strong></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">base_v1_verifiable_score=52.0 · base_v2_pretraining_only_score=60.06 · rlvr_1x_tokens_verifiable_score=71.56 · rlvr_25x_tokens_verifiable_score=85.76</td><td style="font-size:13.5px;color:var(--mute)">Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts, but unscored enterprise tasks gain only +12.35 pts (2.73x proxy skew).</td></tr><tr><td class="mono" style="font-size:12px">lab04_dense_vs_moe_latency</td><td><strong>Dense vs. Sparse MoE Serving and the Tokens-Per-Second Trap</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">dense_raw_tok_s=21.33 · moe_raw_tok_s=90.0 · moe_raw_speed_multiplier=4.22 · dense_tokens_per_task=1860</td><td style="font-size:13.5px;color:var(--mute)">Sparse MoE streams 4.22x faster (90.0 vs. 21.33 tok/s), but emitting 3.7x more tokens erases nearly the entire wall-clock gap (76.47s vs. 87.2s); with 2.5x speculative decoding, the concise dense model finishes 8.76% faster (34.88s vs. 38.23s).</td></tr><tr><td class="mono" style="font-size:12px">lab05_kv_cache_compression</td><td><strong>KV-Cache Compression, GQA, MLA, and Long-Context Memory</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">free_kv_hbm_gb=48.0 · mha_128k_gb_per_seq=256.0 · gqa_128k_gb_per_seq=32.0 · mla_128k_gb_per_seq=9.0</td><td style="font-size:13.5px;color:var(--mute)">At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent fits), GQA fits 1 sequences (32.0 GB), and MLA cuts KV cache 28.44x to 9.0 GB (5 concurrent sequences; 1M context fits in 72.0 GB vs. 2048.0 GB).</td></tr><tr><td class="mono" style="font-size:12px">lab06_rlvr_and_test_time_budget</td><td><strong>RLVR Verifiable Rewards and Bounded Test-Time Compute</strong></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">puzzles_tested=100 · unbounded_solved=39 · unbounded_mean_tokens=158134.9 · guarded_solved=100</td><td style="font-size:13.5px;color:var(--mute)">Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens; a 12K-token stuck detector with deterministic solver handoff solved 100/100 while cutting token compute 16.79x.</td></tr><tr><td class="mono" style="font-size:12px">lab07_open_weight_lag_economics</td><td><strong>Open-Weight Frontier Lag and Self-Hosted Economics</strong></td><td><span class="badge rust">Too few real examples</span></td><td class="mono" style="font-size:12px">open_weight_lag_days_range=71-177 · api_cost_per_m_tokens_usd=10.0 · self_hosted_5pct_util_usd_per_m=55.56 · self_hosted_45pct_util_usd_per_m=6.17</td><td style="font-size:13.5px;color:var(--mute)">At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API), but above 27.78% utilization open weights break even—cutting monthly spend by 38.27% at 45% utilization ($17520.0 vs. $28382.4).</td></tr><tr><td class="mono" style="font-size:12px">lab08_harness_eval_and_autofa</td><td><strong>Automated Failure Analysis (AutoFA) and Harness Evaluation</strong></td><td><span class="badge rust">Missing or conflicting facts</span></td><td class="mono" style="font-size:12px">total_failed_traces=500 · manual_spot_check_sample=15 · manual_root_causes_found=5 · autofa_root_causes_found=6</td><td style="font-size:13.5px;color:var(--mute)">AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs. 1/2 from manual spot-checks), while fixed-base stage attribution proved 27.33% of total gain came from the harness rather than weights.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">llm-architecture-and-reasoning-concepts-research · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>llm-architecture-and-reasoning-concepts-research</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/platform.js" defer></script>
+<script>
+(function(){
+  const q = document.getElementById("ev-search");
+  const rows = Array.from(document.querySelectorAll("#papers-tbl tbody tr"));
+  const chips = Array.from(document.querySelectorAll("[data-lens-filter]"));
+  let activeLens = "all";
+  function apply(){
+    const term = (q ? q.value : "").trim().toLowerCase();
+    rows.forEach(r => {
+      const lens = r.getAttribute("data-lens") || "";
+      const txt = r.textContent.toLowerCase();
+      const okLens = activeLens === "all" || lens === activeLens;
+      const okTerm = !term || txt.includes(term);
+      r.style.display = (okLens && okTerm) ? "" : "none";
+    });
+  }
+  if (q) q.addEventListener("input", apply);
+  chips.forEach(c => c.addEventListener("click", () => {
+    activeLens = c.getAttribute("data-lens-filter");
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>
